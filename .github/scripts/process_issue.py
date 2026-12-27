@@ -159,6 +159,12 @@ def build_pr_body(new_issue_numbers: list[int], existing_pr_body: str = "") -> s
     )
 
 
+def _detect_records_indent(existing_text: str) -> str:
+    """Detect the leading indentation used by `- id:` entries under `records:`."""
+    matches = re.findall(r"(?m)^([ \t]*)-\s+id:", existing_text)
+    return matches[-1] if matches else ""
+
+
 def _write_validated_data_yml(
     data_file: Path,
     existing_text: str,
@@ -172,6 +178,12 @@ def _write_validated_data_yml(
     buf = StringIO()
     yaml_rt.dump(new_records, buf)
     yaml_string = buf.getvalue()
+
+    indent = _detect_records_indent(existing_text)
+    if indent:
+        yaml_string = "\n".join(
+            f"{indent}{line}" if line else line for line in yaml_string.splitlines()
+        ) + "\n"
 
     separator = "\n" if existing_text and not existing_text.endswith("\n") else ""
     candidate_text = f"{existing_text}{separator}{yaml_string}"
