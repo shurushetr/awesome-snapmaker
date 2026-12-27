@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+dist/
+node_modules/
+pr_body.txt
+.wrangler/
+.dev.vars
+.pytest_cache/
+coverage/
