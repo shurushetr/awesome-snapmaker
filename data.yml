@@ -5845,3 +5845,131 @@ records:
     - dashboard
     - monitoring
     - camera
+- id: 
+    how-to-quote-a-multi-part-fdm-print-order-worked-example-and-offline-checker-95
+  title: How to quote a multi-part FDM print order (worked example and offline 
+    checker)
+  description: A worked quote for a 21-piece FDM order, with a free two-page PDF
+    and a Python checker. Use slicer weights and times to account for partial 
+    plates, expected reprints, labor and order fees. The example shows 
+    break-even and target prices. No printer connection, sign-in or customer STL
+    upload is required. We wrote the guide at Benchfold Studio. The README 
+    discloses our optional paid spreadsheet.
+  author_name: Benchfold Studio
+  author_link: https://github.com/masa2codex
+  original_link: https://github.com/masa2codex/fdm-quote-worked-example
+  date_added: '2026-12-27'
+  difficulty: BEGINNER
+  cost: FREE
+  language: EN
+  tags:
+    machine_type:
+    - UNIVERSAL
+    machine_tool_type:
+    - FDM
+    record_type:
+    - ARTICLE
+    - DOWNLOAD
+    official_flag:
+    - UNOFFICIAL
+    free_tags:
+    - Print Farm Management
+    - Quoting
+    - Cost Estimation
+  extra_buttons:
+  - label: Download worked example (PDF)
+    link: 
+      https://raw.githubusercontent.com/masa2codex/fdm-quote-worked-example/main/how-to-quote-a-multi-part-fdm-print-order.pdf
+- id: stlworkbench-free-local-browser-stl-editor-repair-model-splitter-96
+  title: STLWorkbench - Free Local Browser STL Editor, Repair & Model Splitter
+  description: Free, no-login browser pre-slicer toolkit for 3D printing (runs 
+    100% locally with zero file uploads). Includes millimeter scaling, lay-flat 
+    orientation, surface measurement, capped plane cropping, manifold mesh 
+    repair with 3D hole highlighting, oversized model splitting for Snapmaker 
+    build plates (with alignment dowels/pegs), and lossless 3MF <-> Binary STL 
+    conversion.
+  author_name: STLWorkbench
+  author_link: https://stlworkbench.com/
+  original_link: https://stlworkbench.com/
+  date_added: '2026-12-27'
+  difficulty: BEGINNER
+  cost: FREE
+  language: EN
+  tags:
+    machine_type:
+    - UNIVERSAL
+    machine_tool_type:
+    - FDM
+    record_type:
+    - ONLINE TOOL
+    official_flag:
+    - UNOFFICIAL
+    free_tags:
+    - UNOFFICIAL
+    - STL
+    - 3MF
+    - mesh repair
+    - model splitter
+    - pre-slicer
+- id: image-to-3mf-picture-to-multicolor-3mf-in-the-browser-97
+  title: Image to 3MF - picture to multicolor 3MF in the browser
+  description: Image to 3MF turns a picture into a multicolor 3MF in the 
+    browser. It reduces the picture to 2 to 6 colors and makes one part per 
+    color on a thin base, with a filament color stored per part, so the slicer 
+    sees separate parts to assign to toolheads. The picture is not uploaded and 
+    no account is needed. It is a general tool, not made for Snapmaker and not 
+    tested on a Snapmaker printer; the 3MF is a plain multi-part file.
+  author_name: Printaro Tools
+  author_link: https://printaro-tools.com/about
+  original_link: https://printaro-tools.com/convert/image-to-3mf
+  date_added: '2026-12-27'
+  difficulty: BEGINNER
+  cost: FREE
+  language: EN
+  tags:
+    machine_type:
+    - SM_2.0
+    - U1
+    - J1/J1s
+    - UNIVERSAL
+    machine_tool_type:
+    - FDM
+    record_type:
+    - CREATE
+    - ONLINE TOOL
+    official_flag:
+    - UNOFFICIAL
+    free_tags:
+    - UNOFFICIAL
+    - Multi-color print
+    - image to 3MF
+- id: 
+    gridfinity-gen-free-browser-generator-for-gridfinity-bins-and-baseplates-98
+  title: 'Gridfinity Gen: free browser generator for Gridfinity bins and baseplates'
+  description: Gridfinity Gen is a free browser generator for Gridfinity bins 
+    and baseplates, built on ostat's Gridfinity Extended OpenSCAD library. Set 
+    the size in grid units or millimetres, check it in 3D and download the STL. 
+    The drawer planner sizes a baseplate to a real drawer and splits it to fit 
+    your print bed. No account and no OpenSCAD install.
+  author_name: Gridfinity Gen
+  author_link: https://gridfinitygen.com/
+  original_link: https://gridfinitygen.com/
+  date_added: '2026-12-27'
+  difficulty: BEGINNER
+  cost: FREE
+  language: EN
+  tags:
+    machine_type:
+    - UNIVERSAL
+    machine_tool_type:
+    - FDM
+    record_type:
+    - ONLINE TOOL
+    official_flag:
+    - UNOFFICIAL
+    free_tags:
+    - UNOFFICIAL
+    - Gridfinity
+    - storage
+    - generator
+    - STL
