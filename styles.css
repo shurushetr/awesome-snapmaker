@@ -23,8 +23,13 @@
 }
 
 /* Dark Theme Support via System Preference OR Explicit Override */
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
+        color-scheme: dark;
         --bg-color: #121212;
         --text-color: #e6e8ec;
         --card-bg: #1c1f24;
@@ -47,6 +52,7 @@
 }
 
 :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg-color: #121212;
     --text-color: #e6e8ec;
     --card-bg: #1c1f24;
@@ -524,22 +530,6 @@ select {
     gap: 1rem;
 }
 
-@media (max-width: 600px) {
-    .card {
-        padding: 1rem;
-    }
-
-    .card-header {
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-
-    .card-meta {
-        text-align: start;
-        white-space: normal;
-    }
-}
-
 .card-title {
     font-size: 1.2rem;
     margin-block-end: 0;
@@ -560,6 +550,24 @@ select {
     color: var(--secondary-text);
     text-align: end;
     white-space: nowrap;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+    .card {
+        padding: 1rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .card-meta {
+        text-align: start;
+        white-space: normal;
+    }
 }
 
 .card-footer {
@@ -1066,6 +1074,457 @@ select {
     margin-block-start: 1.25rem;
 }
 
+/* Visually hidden accessible utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Native Modal Dialog: Non-GitHub Resource Submission */
+dialog.submit-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.submit-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.62);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+dialog.submit-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    width: min(640px, calc(100% - 1.5rem));
+    max-height: min(92dvh, 880px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+}
+
+dialog.submit-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.submit-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--card-border);
+    flex-shrink: 0;
+}
+
+.submit-dialog-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.submit-dialog-heading h2 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    color: var(--text-color);
+    margin-block-end: 0.25rem;
+}
+
+.submit-dialog-subtitle {
+    font-size: 0.92rem;
+    color: var(--secondary-text);
+}
+
+.dialog-close-btn {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    line-height: 1;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s, border-color 0.15s;
+    touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .dialog-close-btn:hover {
+        background-color: var(--secondary-bg);
+    }
+}
+
+.submit-github-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1.5rem;
+    background-color: var(--secondary-bg);
+    border-bottom: 1px solid var(--card-border);
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.submit-github-banner a {
+    font-weight: 700;
+    text-decoration: underline;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.submit-dialog-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem 1.5rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    flex: 1;
+    min-height: 0;
+}
+
+.hp-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+
+.submit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.form-field label,
+.form-fieldset legend {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.field-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.char-counter {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+.form-field input[type="text"],
+.form-field input[type="url"],
+.form-field textarea,
+.form-field select {
+    width: 100%;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    padding: 0.65rem 0.75rem;
+    min-height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"],
+.form-field select[aria-invalid="true"] {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 1px var(--danger-color);
+}
+
+.field-hint {
+    font-size: 0.84rem;
+    color: var(--secondary-text);
+}
+
+.field-error {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--danger-color);
+}
+
+.form-row-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.form-row-three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .submit-dialog-header,
+    .submit-github-banner,
+    .submit-dialog-body {
+        padding-inline: 1rem;
+    }
+
+    .form-row-two,
+    .form-row-three {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.form-fieldset {
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.form-fieldset.is-invalid {
+    border-color: var(--danger-color);
+}
+
+.form-fieldset legend {
+    padding-inline: 0.35rem;
+}
+
+.checkbox-pill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    min-height: 40px;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.checkbox-pill input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.checkbox-pill:has(input:checked) {
+    background-color: var(--success-bg);
+    border-color: var(--success-color);
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.form-checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+}
+
+.form-checkbox-inline input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--primary-color);
+    flex-shrink: 0;
+}
+
+.form-checkbox-inline label {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-optional-details {
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-color);
+}
+
+.form-optional-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-color);
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+.form-details-body {
+    margin-block-start: 0.85rem;
+}
+
+.turnstile-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-block-start: 0.25rem;
+}
+
+.submit-alert {
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--danger-color);
+    background-color: var(--danger-bg);
+    color: var(--danger-color);
+    font-weight: 600;
+    margin-block-end: 1rem;
+    font-size: 0.95rem;
+}
+
+.submit-notice {
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--card-border);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.submit-notice[hidden] {
+    display: none;
+}
+
+.submit-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.9rem 1.5rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    flex-shrink: 0;
+}
+
+.submit-dialog-footer[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .submit-notice,
+    .submit-dialog-footer {
+        padding-inline: 1rem;
+    }
+}
+
+/* Compact-height continuity (320x568 & landscape): avoid dual-pinned chrome squeeze */
+@media (max-height: 680px) {
+    dialog.submit-dialog[open] {
+        overflow-y: auto;
+        max-height: 94dvh;
+    }
+
+    .submit-dialog-body {
+        overflow-y: visible;
+        flex: 0 0 auto;
+    }
+
+    .submit-dialog-header {
+        padding-block: 0.9rem 0.75rem;
+    }
+
+    .submit-dialog-footer {
+        padding-block: 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+.submit-dialog-footer .btn {
+    min-height: 44px;
+    padding-inline: 1.25rem;
+}
+
+.submit-dialog-footer .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.submit-success {
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.submit-success[hidden] {
+    display: none;
+}
+
+.submit-success h3 {
+    font-size: 1.3rem;
+    color: var(--success-color);
+}
+
+.submit-success p {
+    max-width: 48ch;
+    color: var(--text-color);
+}
+
+.submit-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-block-start: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .submit-dialog-footer,
+    .submit-success-actions {
+        flex-direction: column-reverse;
+    }
+
+    .submit-dialog-footer .btn,
+    .submit-success-actions .btn {
+        width: 100%;
+    }
+}
+
 /* Reduced Motion & Forced Colors Support */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -1082,7 +1541,9 @@ select {
     .card,
     .controls,
     .btn,
-    .filter-btn {
+    .filter-btn,
+    dialog.submit-dialog,
+    .checkbox-pill {
         border: 1px solid ButtonText;
     }
 }
