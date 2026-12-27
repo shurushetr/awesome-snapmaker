@@ -3,8 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Awesome Snapmaker List & Resources - 3D Printing, Laser, CNC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
+    <title>Awesome Snapmaker List &amp; Resources - 3D Printing, Laser, CNC</title>
     <meta name="description"
         content="A curated list of awesome Snapmaker resources, mods, and guides. Explore 3D printing, laser, and CNC projects.">
     <meta name="keywords"
@@ -13,26 +15,39 @@
     <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- JS Dependencies (from CDN) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    
+    <!-- Pinned JS & CSS Dependencies with Verified SHA-384 SRI -->
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"
+        integrity="sha384-+pxiN6T7yvpryuJmE1gM9PX7yQit15auDb+ZwwvJOd/4be2Cie5/IuVXgQb/S9du"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.2.0/dist/fuse.min.js"
+        integrity="sha384-fjX7DeaZ/XFhVUVbuJ4tJCCRWoC6LtyhHqvsNRsJBcfs1VksovPjnUUGM3+Ii9st"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"
+        integrity="sha384-jNEnTuqSGgoM4cVRjeXME34uTqvv20hwdAqBzDjqmbTZwzOIJeKLFnuBpgC8yIYU"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js"
+        integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL"
+        crossorigin="anonymous"></script>
+
     <!-- Driver.js Tour Library -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css"/>
-    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css"
+        integrity="sha384-bovbcpDBo0pTIhd7ws6ebPh1PG31ubAHcX2pv8Tcu5EtFHNl5FBciYFtS/e2SN66"
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"
+        integrity="sha384-yPK823YWGKpXfBT8wLqUXmrB5ejcI7sgGBIary/01UavNc1bD92AOUBCBzjXQS/s"
+        crossorigin="anonymous"></script>
+
     <!-- Auto-Generated Open Graph Meta Tags -->
     <meta property="og:title" content="Awesome Snapmaker List">
-    <meta property="og:description" content="A curated list of awesome Snapmaker resources, mods, and guides. Currently tracking 223 awesome mods, tools, and guides.">
+    <meta property="og:description" content="A curated list of awesome Snapmaker resources, mods, and guides. Currently tracking 222 awesome mods, tools, and guides.">
     <meta property="og:image" content="https://awesome-sm-list.xyz/images/AwesomeList_TopImage.jpg">
     <meta property="og:url" content="https://awesome-sm-list.xyz/">
     <meta property="og:type" content="website">
-    
+
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Awesome Snapmaker List">
-    <meta name="twitter:description" content="A curated list of awesome Snapmaker resources, mods, and guides. Currently tracking 223 awesome mods, tools, and guides.">
+    <meta name="twitter:description" content="A curated list of awesome Snapmaker resources, mods, and guides. Currently tracking 222 awesome mods, tools, and guides.">
     <meta name="twitter:image" content="https://awesome-sm-list.xyz/images/AwesomeList_TopImage.jpg">
     <!-- End Auto-Generated Meta Tags -->
 </head>
@@ -42,26 +57,26 @@
     <!-- Header Section -->
     <header id="site-header" class="header">
         <div class="header-content">
-            <h1 id="site-title" data-i18n="ui_title">Awesome Snapmaker List</h1>
+            <h1 id="site-title"><a id="site-title-link" href="/" data-i18n="ui_title">Awesome Snapmaker List</a></h1>
             <p id="site-description" data-i18n="ui_subtitle">A curated list of awesome Snapmaker resources, mods, and guides.</p>
             <div class="header-links">
-                <a id="author-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ui_contact_author">Contact Author</a>
-                <span style="margin: 0 8px; color: rgba(255,255,255,0.6);">|</span>
-                <a id="repo-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ui_contribute">Contribute</a>
-                <span style="margin: 0 8px; color: rgba(255,255,255,0.6);">|</span>
-                <a id="forum-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ui_discuss">Discuss</a>
-                <span style="margin: 0 8px; color: rgba(255,255,255,0.6);">|</span>
-                <a href="https://translate.codeberg.org/projects/awesome-sm-list-xyz/" target="_blank" rel="noopener noreferrer" data-i18n="ui_translate_site">Help Translate</a>
+                <a id="author-link" href="https://github.com/shurushetr/awesome-snapmaker/graphs/contributors" target="_blank" rel="noopener noreferrer" data-i18n="ui_contact_author">By Maintainers</a>
+                <span class="header-link-sep" aria-hidden="true">|</span>
+                <a id="repo-link" href="https://github.com/shurushetr/awesome-snapmaker" target="_blank" rel="noopener noreferrer" data-i18n="ui_contribute">Contribute</a>
+                <span class="header-link-sep" aria-hidden="true">|</span>
+                <a id="forum-link" href="https://forum.snapmaker.com/t/awesome-snapmaker-list/31346" target="_blank" rel="noopener noreferrer" data-i18n="ui_discuss">Discuss</a>
+                <span class="header-link-sep" aria-hidden="true">|</span>
+                <a id="translate-link" href="https://github.com/shurushetr/awesome-snapmaker/blob/main/locales/en.yml" target="_blank" rel="noopener noreferrer" data-i18n="ui_translate_site" data-i18n-title="ui_translate_title" title="Help translate this site on GitHub (see locales/STATUS.md for progress)">Help Translate</a>
             </div>
             <div class="header-actions">
-                <a href="https://github.com/shurushetr/awesome-snapmaker/issues/new/choose"
-                    class="btn primary-btn submit-btn" target="_blank" rel="noopener noreferrer" data-i18n="ui_btn_submit">Submit a New Item</a>
-                <select id="lang-dropdown" class="btn secondary-btn submit-btn theme-btn" aria-label="Select Language">
+                <a id="submit-resource-link" href="https://github.com/shurushetr/awesome-snapmaker/issues/new?template=01-submit-resource-en.yml"
+                    class="btn primary-btn submit-btn" target="_blank" rel="noopener noreferrer" data-i18n="ui_btn_submit">Add New Record</a>
+                <select id="lang-dropdown" class="btn secondary-btn submit-btn theme-btn" aria-label="Select language" data-i18n-aria-label="ui_aria_select_language">
                 </select>
-                <button id="theme-toggle" class="btn secondary-btn submit-btn theme-btn"
-                    aria-label="Toggle Dark Mode">🌓</button>
-                <button id="tour-btn" class="btn secondary-btn submit-btn theme-btn"
-                    title="Replay Interactive Tour" aria-label="Replay Tour">❓</button>
+                <button type="button" id="theme-toggle" class="btn secondary-btn submit-btn theme-btn"
+                    aria-label="Toggle light and dark theme" data-i18n-aria-label="ui_aria_toggle_theme" data-i18n-title="ui_aria_toggle_theme" title="Toggle light and dark theme">🌓</button>
+                <button type="button" id="tour-btn" class="btn secondary-btn submit-btn theme-btn"
+                    title="Start interactive tour" aria-label="Start interactive tour" data-i18n-aria-label="ui_aria_replay_tour" data-i18n-title="ui_aria_replay_tour">❓</button>
             </div>
         </div>
     </header>
@@ -70,14 +85,12 @@
     <main class="container">
         <!-- Search Engine & NoScript Fallback -->
         <noscript>
-            <div
-                style="background: var(--card-bg, #1e293b); color: var(--text-color, #f8fafc); padding: 1.5rem; border: 1px solid var(--card-border, #334155); border-radius: 8px; margin-bottom: 2rem;">
-                <h2 style="margin-top: 0;">JavaScript Required for Interactive Filtering</h2>
+            <div class="noscript-notice">
+                <h2>JavaScript Required for Interactive Filtering</h2>
                 <p>This page uses JavaScript to load and filter the interactive database of Snapmaker resources.</p>
                 <p>Search engines and users without JavaScript can view the complete, text-based list of all 3D
                     printing, laser, and CNC resources directly on the GitHub repository.</p>
-                <a href="https://github.com/shurushetr/awesome-snapmaker" class="btn primary-btn"
-                    style="display: inline-block; margin-top: 0.5rem;">View Full Resource List on GitHub</a>
+                <a href="https://github.com/shurushetr/awesome-snapmaker" class="btn primary-btn noscript-link">View Full Resource List on GitHub</a>
             </div>
         </noscript>
 
@@ -85,68 +98,74 @@
         <section class="controls" aria-label="Search and filter controls">
             <div class="search-bar">
                 <input type="search" id="search-input"
-                    placeholder="Search the awesome list using description, title, tags..." aria-label="Search items" data-i18n-placeholder="ui_search_placeholder">
+                    placeholder="Search the awesome list using description, title, tags..."
+                    aria-label="Search resources"
+                    enterkeyhint="search"
+                    autocorrect="off"
+                    spellcheck="false"
+                    data-i18n-placeholder="ui_search_placeholder"
+                    data-i18n-aria-label="ui_aria_search">
             </div>
 
             <div class="filters">
-                <p
-                    style="grid-column: 1 / -1; margin-bottom: 0.5rem; text-align: center; color: var(--secondary-text); font-size: 0.95rem;">
-                    <span data-i18n="ui_filter_tips"><strong>Filter Tips:</strong> Tap a tag once to <span style="color: #10b981; font-weight: bold;">Include</span> it (green). Tap it again to <span style="color: #ef4444; font-weight: bold; text-decoration: line-through;">Exclude</span> it (red).</span>
+                <p class="filter-tips">
+                    <strong data-i18n="ui_filter_tips_label">Filter Tips:</strong>
+                    <span data-i18n="ui_filter_tips">Select a tag once to include it (green). Select it again to exclude it (red), or a third time to reset.</span>
                 </p>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_machine">Filter by Machine:</label>
+                    <span class="filter-label" data-i18n="ui_filter_machine">Filter by Machine:</span>
                     <div id="filter-machine" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_tool">Filter by Tool:</label>
+                    <span class="filter-label" data-i18n="ui_filter_tool">Filter by Tool:</span>
                     <div id="filter-tool" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_type">Filter by Type:</label>
+                    <span class="filter-label" data-i18n="ui_filter_type">Filter by Type:</span>
                     <div id="filter-type" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_official">Filter by Official:</label>
+                    <span class="filter-label" data-i18n="ui_filter_official">Filter by Official:</span>
                     <div id="filter-official" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_difficulty">Filter by Difficulty:</label>
+                    <span class="filter-label" data-i18n="ui_filter_difficulty">Filter by Difficulty:</span>
                     <div id="filter-difficulty" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_cost">Filter by Cost:</label>
+                    <span class="filter-label" data-i18n="ui_filter_cost">Filter by Cost:</span>
                     <div id="filter-cost" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
                 <div class="filter-group">
-                    <label data-i18n="ui_filter_lang">Filter by Language:</label>
+                    <span class="filter-label" data-i18n="ui_filter_lang">Filter by Language:</span>
                     <div id="filter-language" class="tag-filters">
-                        <!-- Checkboxes generated by JS -->
+                        <!-- Buttons generated by JS -->
                     </div>
                 </div>
 
-                <div class="filter-actions" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; flex-grow: 1;">
-                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <label for="sort-select" style="font-weight: bold;" data-i18n="ui_sort_label">Sort By:</label>
+                <div class="filter-actions">
+                    <div class="filter-actions-controls">
+                        <div class="control-inline">
+                            <label for="sort-select" class="control-label" data-i18n="ui_sort_label">Sort by:</label>
                             <select id="sort-select">
                                 <option value="relevance" data-i18n="ui_sort_relevance">Relevance</option>
                                 <option value="newest" data-i18n="ui_sort_newest">Newest to Oldest</option>
@@ -154,22 +173,21 @@
                             </select>
                         </div>
 
-                        <div style="display: flex; align-items: center; gap: 0.5rem;">
-                            <label for="limit-input" style="font-weight: bold;" data-i18n="ui_show_limit">Show count limit:</label>
-                            <input type="number" id="limit-input" min="1" placeholder="All" data-i18n-placeholder="ui_limit_all"
-                                aria-label="Limit number of results"
-                                style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--card-border); background-color: var(--bg-color); color: var(--text-color); width: 140px; min-width: 80px;">
+                        <div class="control-inline">
+                            <label for="limit-input" class="control-label" data-i18n="ui_show_limit">Show count limit:</label>
+                            <input type="text" id="limit-input" inputmode="numeric" pattern="[0-9]*"
+                                placeholder="All" data-i18n-placeholder="ui_limit_all"
+                                aria-label="Limit number of results" data-i18n-aria-label="ui_aria_limit"
+                                class="limit-input">
                         </div>
                     </div>
 
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <button id="share-view-btn" class="btn secondary-btn"
-                            style="color: #3b82f6; font-weight: bold;" data-i18n="ui_btn_share">Share View</button>
-                        <button id="show-favorites" class="btn secondary-btn" data-active="false"
-                            style="color: #f59e0b; font-weight: bold;" data-i18n="ui_btn_show_favs">★ Show Favorites</button>
-                        <button id="clear-filters" class="btn secondary-btn" data-i18n="ui_btn_clear_filters">Clear All Filters</button>
+                    <div class="filter-actions-buttons">
+                        <button type="button" id="share-view-btn" class="btn secondary-btn btn-share" data-i18n="ui_btn_share">Share View</button>
+                        <button type="button" id="show-favorites" class="btn secondary-btn btn-favs" data-active="false" aria-pressed="false" data-i18n="ui_btn_show_favs">★ Show Favorites</button>
+                        <button type="button" id="clear-filters" class="btn secondary-btn" data-i18n="ui_btn_clear_filters">Clear All Filters</button>
                     </div>
-                    <span id="result-count" class="result-count">0 items found</span>
+                    <span id="result-count" class="result-count" role="status" aria-live="polite">0 items found</span>
                 </div>
             </div>
         </section>
@@ -181,20 +199,20 @@
     </main>
 
     <!-- Tour Prompt Overlay -->
-    <div id="tour-prompt-overlay" class="modal-overlay" style="display: none;">
-        <div class="modal-content">
-            <h2 data-i18n="tour_prompt_title">Welcome to Awesome Snapmaker List!</h2>
+    <div id="tour-prompt-overlay" class="modal-overlay" hidden>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tour-prompt-heading">
+            <h2 id="tour-prompt-heading" data-i18n="tour_prompt_title">Welcome to Awesome Snapmaker List!</h2>
             <p data-i18n="tour_prompt_desc">It seems like you are accessing the website for the first time. Would you like a quick tour to learn how to find what you need?</p>
-            <p style="font-size: 0.9em; color: var(--secondary-text); margin-bottom: 1.5rem;" data-i18n="tour_prompt_note">You can always start it later by pressing the ❓ button at the top.</p>
+            <p class="tour-prompt-note" data-i18n="tour_prompt_note">You can always start it later by pressing the ❓ button at the top.</p>
             <div class="modal-actions">
-                <button id="tour-prompt-skip" class="btn secondary-btn" data-i18n="tour_btn_skip">Skip</button>
-                <button id="tour-prompt-take" class="btn primary-btn" data-i18n="tour_btn_take_tour">Take the tour</button>
+                <button type="button" id="tour-prompt-skip" class="btn secondary-btn" data-i18n="tour_btn_skip">Skip</button>
+                <button type="button" id="tour-prompt-take" class="btn primary-btn" data-i18n="tour_btn_take_tour">Take the tour</button>
             </div>
         </div>
     </div>
 
     <!-- Floating Action Button -->
-    <button id="jump-top" aria-label="Jump to top of page" title="Jump to top">↑</button>
+    <button type="button" id="jump-top" aria-label="Back to top" title="Back to top" data-i18n-aria-label="ui_aria_jump_top" data-i18n-title="ui_aria_jump_top">↑</button>
 
     <!-- App Logic -->
     <script src="app.js"></script>
