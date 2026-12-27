@@ -75,6 +75,10 @@ jobs:
           python .github/scripts/generate_issue_templates.py
           python .github/scripts/generate_og_tags.py
 
+      - name: Validate repository before creating Pull Request
+        if: env.ISSUES_PROCESSED == 'true'
+        run: python .github/scripts/validate_repo.py
+
       - name: Create or update Pull Request
         if: env.ISSUES_PROCESSED == 'true'
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
