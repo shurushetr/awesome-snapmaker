@@ -17,8 +17,10 @@ body:
     attributes:
       label: Ressourcenbeschreibung
       description: Gib eine kurze Zusammenfassung, worum es bei dieser Ressource
-        geht.
-      placeholder: Diese Anleitung behandelt die besten Einstellungen für…
+        geht. (Max. 500 Zeichen; längerer Text wird gekürzt.)
+      placeholder: Schritt-für-Schritt-Anleitung zum Kalibrieren von Input 
+        Shaper und Pressure Advance auf dem Snapmaker U1 für sauberere 
+        High-Speed-Drucke.
     validations:
       required: true
   - type: input

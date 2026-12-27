@@ -1,6 +1,6 @@
 # Awesome Snapmaker List
 
-![Hero Image](https://github.com/shurushetr/awesome-snapmaker/raw/main/images/Cropped_Lineup.jpg)
+![Hero Image](/images/Cropped_Lineup.jpg)
 
 A curated list of awesome Snapmaker resources, mods, and guides.
 
@@ -16,7 +16,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ## Table of Contents
 - [ARTISAN](#artisan)
-- [J1/J1s](#j1/j1s)
+- [J1/J1s](#j1j1s)
 - [RAY](#ray)
 - [SM_2.0](#sm_20)
 - [U1](#u1)
@@ -187,7 +187,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of CNC Settings (Feeds and Rates)](https://awesome-sm-list.xyz/)
+#### [Collection of CNC Settings (Feeds and Rates)](https://awesome-sm-list.xyz/r/collection-of-cnc-settings-feeds-and-rates-21/)
 > | Material | Operation | Tool | Tool RPM | Feed rate <br/> (mm/min) | Stepdown <br/> (mm)| Notes | Source |
 > | --- | --- | :---:  | --- | :---:  | :---:  | --- | --- |
 > | Clear Acrylic | Milling | Standard 1.5mm 1 flute bit from Snapmaker | 12000 | 1000 | 0.5 | In plastic you are better off moving fast and taking small cuts otherwise you will get that melted blob of doom | [Facebook post](https://www.facebook.com/groups/371401856611467/user/100027477288104/)|
@@ -226,7 +226,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -355,7 +355,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -714,7 +714,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/)
+#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/r/collection-of-3d-printing-settins-and-profiles-20/)
 > | Supported <br/> printers | Slicer | Support for Dual extruder (DE) <br> Single extruder (SE) | Author | Profiles download link | Link to publication post | Notes |
 > | --- | --- | :---:  | --- | --- | --- | --- |
 > |Snapmaker 2.0 A350|Ulltimaker Cura|SE|[@Kaouthia](https://github.com/Kaouthia)|[GitHub](https://github.com/Kaouthia/Snapmaker-2)|N/A||
@@ -795,7 +795,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -876,12 +876,12 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Tray generator](https://deckinabox.sgenoud.com/)
-> Make up any tray in a few minutes with or without lids.
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
 
 **Content Author:** sgenoud | **Added:** 2026-03-08
 
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -1131,7 +1131,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of Laser settings recommended by Community Members](n/a)
+#### [Collection of Laser settings recommended by Community Members](https://awesome-sm-list.xyz/r/collection-of-laser-settings-recommended-by-community-members-19/)
 > Air assist is recommended for any laser module you use. Some mods are listed in here.
 > 
 > | Material | Laser Module | Operation | Thickness <br/> (mm) | Method | Work Speed <br/> (mm/min) | Power <br/> (%) | Notes | Source |
@@ -1189,7 +1189,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -1297,6 +1297,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
+
+**Content Author:** sgenoud | **Added:** 2026-03-08
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
+
+---
+
 #### [Create boxes and more! - One site to rule them all](https://boxes.hackerspace-bamberg.de/)
 > One site to rule them all - amazing online vector generator for designing boxes, shelves, bins, patterns and much more for laser cutting.
 
@@ -1348,15 +1357,6 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Oliver Boorman | **Added:** 2026-03-08
 
 **Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL
-
----
-
-#### [Paper box generator](https://deckinabox.sgenoud.com/)
-> Ever wanted to cut a foldable box?
-
-**Content Author:** Steve Genoud | **Added:** 2026-03-08
-
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, RAY, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -1425,7 +1425,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -1528,7 +1528,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -1593,7 +1593,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -1889,7 +1889,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/)
+#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/r/collection-of-3d-printing-settins-and-profiles-20/)
 > | Supported <br/> printers | Slicer | Support for Dual extruder (DE) <br> Single extruder (SE) | Author | Profiles download link | Link to publication post | Notes |
 > | --- | --- | :---:  | --- | --- | --- | --- |
 > |Snapmaker 2.0 A350|Ulltimaker Cura|SE|[@Kaouthia](https://github.com/Kaouthia)|[GitHub](https://github.com/Kaouthia/Snapmaker-2)|N/A||
@@ -1997,7 +1997,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2078,12 +2078,12 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Tray generator](https://deckinabox.sgenoud.com/)
-> Make up any tray in a few minutes with or without lids.
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
 
 **Content Author:** sgenoud | **Added:** 2026-03-08
 
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -2188,7 +2188,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2212,6 +2212,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Snapmaker | **Added:** 2026-03-08
 
 **Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, UNIVERSAL, FDM, LASER, CNC, ROTARY, COMBINED, DISCUSSION, OFFICIAL, Official Communities
+
+---
+
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
+
+**Content Author:** sgenoud | **Added:** 2026-03-08
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -2244,7 +2253,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2348,7 +2357,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2441,7 +2450,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2533,7 +2542,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2557,6 +2566,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Snapmaker | **Added:** 2026-03-08
 
 **Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, UNIVERSAL, FDM, LASER, CNC, ROTARY, COMBINED, DISCUSSION, OFFICIAL, Official Communities
+
+---
+
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
+
+**Content Author:** sgenoud | **Added:** 2026-03-08
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -2704,7 +2722,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of Laser settings recommended by Community Members](n/a)
+#### [Collection of Laser settings recommended by Community Members](https://awesome-sm-list.xyz/r/collection-of-laser-settings-recommended-by-community-members-19/)
 > Air assist is recommended for any laser module you use. Some mods are listed in here.
 > 
 > | Material | Laser Module | Operation | Thickness <br/> (mm) | Method | Work Speed <br/> (mm/min) | Power <br/> (%) | Notes | Source |
@@ -2771,7 +2789,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -2861,6 +2879,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
+
+**Content Author:** sgenoud | **Added:** 2026-03-08
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
+
+---
+
 #### [Create boxes and more! - One site to rule them all](https://boxes.hackerspace-bamberg.de/)
 > One site to rule them all - amazing online vector generator for designing boxes, shelves, bins, patterns and much more for laser cutting.
 
@@ -2915,15 +2942,6 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Paper box generator](https://deckinabox.sgenoud.com/)
-> Ever wanted to cut a foldable box?
-
-**Content Author:** Steve Genoud | **Added:** 2026-03-08
-
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, RAY, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
-
----
-
 #### [Slopes - Wave pattern generator](https://tinkersynth.com/slopes)
 > Get an SVG with wave pattern. Also has 8bit cat...
 
@@ -2962,7 +2980,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -3297,7 +3315,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of CNC Settings (Feeds and Rates)](https://awesome-sm-list.xyz/)
+#### [Collection of CNC Settings (Feeds and Rates)](https://awesome-sm-list.xyz/r/collection-of-cnc-settings-feeds-and-rates-21/)
 > | Material | Operation | Tool | Tool RPM | Feed rate <br/> (mm/min) | Stepdown <br/> (mm)| Notes | Source |
 > | --- | --- | :---:  | --- | :---:  | :---:  | --- | --- |
 > | Clear Acrylic | Milling | Standard 1.5mm 1 flute bit from Snapmaker | 12000 | 1000 | 0.5 | In plastic you are better off moving fast and taking small cuts otherwise you will get that melted blob of doom | [Facebook post](https://www.facebook.com/groups/371401856611467/user/100027477288104/)|
@@ -3336,7 +3354,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -3453,7 +3471,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker 2.0 LCD Pinout - if the plug is borken](snapmaker.com)
+#### [Snapmaker 2.0 LCD Pinout - if the plug is borken](https://github.com/shurushetr/awesome-snapmaker/tree/main/images/Snapmaker_Parts/SP_2.0/LCD_Connector)
 > The following table was complied based on images shared by Snapmaker Team. You can find the images after the table.
 > 
 > | No | Wire Insulation Color | Signal | Connector A Pin | Connector B Pin |
@@ -3593,7 +3611,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -4159,7 +4177,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/)
+#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/r/collection-of-3d-printing-settins-and-profiles-20/)
 > | Supported <br/> printers | Slicer | Support for Dual extruder (DE) <br> Single extruder (SE) | Author | Profiles download link | Link to publication post | Notes |
 > | --- | --- | :---:  | --- | --- | --- | --- |
 > |Snapmaker 2.0 A350|Ulltimaker Cura|SE|[@Kaouthia](https://github.com/Kaouthia)|[GitHub](https://github.com/Kaouthia/Snapmaker-2)|N/A||
@@ -4240,7 +4258,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -4357,12 +4375,12 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Tray generator](https://deckinabox.sgenoud.com/)
-> Make up any tray in a few minutes with or without lids.
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
 
 **Content Author:** sgenoud | **Added:** 2026-03-08
 
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -4438,7 +4456,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker 2.0 LCD Pinout - if the plug is borken](snapmaker.com)
+#### [Snapmaker 2.0 LCD Pinout - if the plug is borken](https://github.com/shurushetr/awesome-snapmaker/tree/main/images/Snapmaker_Parts/SP_2.0/LCD_Connector)
 > The following table was complied based on images shared by Snapmaker Team. You can find the images after the table.
 > 
 > | No | Wire Insulation Color | Signal | Connector A Pin | Connector B Pin |
@@ -4912,7 +4930,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of Laser settings recommended by Community Members](n/a)
+#### [Collection of Laser settings recommended by Community Members](https://awesome-sm-list.xyz/r/collection-of-laser-settings-recommended-by-community-members-19/)
 > Air assist is recommended for any laser module you use. Some mods are listed in here.
 > 
 > | Material | Laser Module | Operation | Thickness <br/> (mm) | Method | Work Speed <br/> (mm/min) | Power <br/> (%) | Notes | Source |
@@ -4970,7 +4988,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -5132,6 +5150,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
+
+**Content Author:** sgenoud | **Added:** 2026-03-08
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
+
+---
+
 #### [Create boxes and more! - One site to rule them all](https://boxes.hackerspace-bamberg.de/)
 > One site to rule them all - amazing online vector generator for designing boxes, shelves, bins, patterns and much more for laser cutting.
 
@@ -5186,15 +5213,6 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Paper box generator](https://deckinabox.sgenoud.com/)
-> Ever wanted to cut a foldable box?
-
-**Content Author:** Steve Genoud | **Added:** 2026-03-08
-
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, RAY, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
-
----
-
 #### [Slopes - Wave pattern generator](https://tinkersynth.com/slopes)
 > Get an SVG with wave pattern. Also has 8bit cat...
 
@@ -5222,7 +5240,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker 2.0 LCD Pinout - if the plug is borken](snapmaker.com)
+#### [Snapmaker 2.0 LCD Pinout - if the plug is borken](https://github.com/shurushetr/awesome-snapmaker/tree/main/images/Snapmaker_Parts/SP_2.0/LCD_Connector)
 > The following table was complied based on images shared by Snapmaker Team. You can find the images after the table.
 > 
 > | No | Wire Insulation Color | Signal | Connector A Pin | Connector B Pin |
@@ -5343,7 +5361,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -5455,7 +5473,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -5502,7 +5520,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -5604,6 +5622,17 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Unemployed Architect Unemployed Architect | **Added:** 2026-07-28
 
 **Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, casefinity, gridfinity
+
+---
+
+#### [LED Mod for Snapmaker U1 to get better lights in DIY top cover](https://www.reddit.com/r/snapmaker/comments/1u5gj2m/comment/orkx2be/)
+> This mod allows to connect additional LED Strip to the built in supply.  
+> 
+> <img width="959" height="848" alt="Image" src="https://github.com/user-attachments/assets/2648c94c-c0dd-4c2c-a423-afc1d4ba8a65" />
+
+**Content Author:** sfernan888 | **Added:** 2026-07-28
+
+**Tags:** ADVANCED, FREE, U1, FDM, MODS, UNOFFICIAL, LED Mod, DIY
 
 ---
 
@@ -6078,7 +6107,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/)
+#### [Collection of 3D Printing Settings and Profiles](https://awesome-sm-list.xyz/r/collection-of-3d-printing-settins-and-profiles-20/)
 > | Supported <br/> printers | Slicer | Support for Dual extruder (DE) <br> Single extruder (SE) | Author | Profiles download link | Link to publication post | Notes |
 > | --- | --- | :---:  | --- | --- | --- | --- |
 > |Snapmaker 2.0 A350|Ulltimaker Cura|SE|[@Kaouthia](https://github.com/Kaouthia)|[GitHub](https://github.com/Kaouthia/Snapmaker-2)|N/A||
@@ -6124,7 +6153,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 ---
 
 #### [Full Spectrum layer blending with OrcaSlicer Fork](https://github.com/ratdoux/OrcaSlicer-FullSpectrum)
-> <img src="images/Cards_Files/id-full-spectrum-layer-blending-with-orcaslicer-fork-12/1.jpg" alt="Mug" class="float-right" />
+> <img src="/images/Cards_Files/id-full-spectrum-layer-blending-with-orcaslicer-fork-12/1.jpg" alt="Mug" class="float-right" />
 > Full Spectrum is an open source slicer for FDM printers based on 
 > Snapmaker Orca and OrcaSlicer, optimized for Snapmaker's U1 multi-color 3D 
 > printer with independent tool heads. This fork adds support for virtual 
@@ -6190,7 +6219,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6271,12 +6300,12 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Tray generator](https://deckinabox.sgenoud.com/)
-> Make up any tray in a few minutes with or without lids.
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
 
 **Content Author:** sgenoud | **Added:** 2026-03-08
 
-**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
 
 ---
 
@@ -6313,19 +6342,6 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Snapmaker | **Added:** 2026-03-07
 
 **Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, UNIVERSAL, FDM, ARTICLE, OFFICIAL, Academy
-
----
-
-### General
-
-#### [LED Mod for Snapmaker U1 to get better lights in DIY top cover](https://www.reddit.com/r/snapmaker/comments/1u5gj2m/comment/orkx2be/)
-> This mod allows to connect additional LED Strip to the built in supply.  
-> 
-> <img width="959" height="848" alt="Image" src="https://github.com/user-attachments/assets/2648c94c-c0dd-4c2c-a423-afc1d4ba8a65" />
-
-**Content Author:** sfernan888 | **Added:** 2026-07-28
-
-**Tags:** ADVANCED, FREE, U1, MODS, UNOFFICIAL, LED Mod, DIY
 
 ---
 
@@ -6376,7 +6392,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6403,6 +6419,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
+#### [Tray & Paper Box Generator (Deck in a Box)](https://deckinabox.sgenoud.com/)
+> Generate custom 3D-printable trays (with or without lids) and foldable cardboard or paper boxes in minutes.
+
+**Content Author:** sgenoud | **Added:** 2026-03-08
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, RAY, FDM, LASER, CREATE, DOWNLOAD, ONLINE TOOL, UNOFFICIAL, CARDBOARD
+
+---
+
 ### ROTARY
 
 #### [Autodesk Fusion360](https://www.autodesk.com/products/fusion-360/personal-form)
@@ -6414,7 +6439,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6445,6 +6470,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### CNC
 
+#### [STL2STEP converter - Universal STL (mesh) to STEP (B-Rep solid) conversion engine.](https://github.com/BlinkingSun/stl2step)
+> Geometry definition — what converts well. stl2step works best on purely geometric shapes: parts built from planes, cylinders, arcs, fillets and other analytic surfaces — the kind of geometry a CAD kernel authored in the first place. Organic, freeform, sculpted or 3D-scanned meshes still convert and still produce a valid solid, but their curved surfaces stay faceted, because a parametric surface can only be recovered where one actually existed. The set of shapes recognised analytically is getting...
+
+**Content Author:** BlinkingSun | **Added:** 2026-11-23
+
+**Tags:** BEGINNER, FREE, UNIVERSAL, FDM, CNC, ONLINE TOOL, UNOFFICIAL, Converter
+
+---
+
 #### [Autodesk Fusion360](https://www.autodesk.com/products/fusion-360/personal-form)
 > CAD system. CNC toolpath generating. 3D Modeling.
 
@@ -6463,7 +6497,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6528,7 +6562,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6611,6 +6645,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### FDM
 
+#### [STL2STEP converter - Universal STL (mesh) to STEP (B-Rep solid) conversion engine.](https://github.com/BlinkingSun/stl2step)
+> Geometry definition — what converts well. stl2step works best on purely geometric shapes: parts built from planes, cylinders, arcs, fillets and other analytic surfaces — the kind of geometry a CAD kernel authored in the first place. Organic, freeform, sculpted or 3D-scanned meshes still convert and still produce a valid solid, but their curved surfaces stay faceted, because a parametric surface can only be recovered where one actually existed. The set of shapes recognised analytically is getting...
+
+**Content Author:** BlinkingSun | **Added:** 2026-11-23
+
+**Tags:** BEGINNER, FREE, UNIVERSAL, FDM, CNC, ONLINE TOOL, UNOFFICIAL, Converter
+
+---
+
 #### [Add Color Gradient to and 3MF file!](https://studioymr.com/colorizer/)
 > Browser-based editor that lets you design multicolor gradients directly from 3MF files.
 > The gradients are generated using a layer-based alpha system per color.
@@ -6657,7 +6700,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6720,17 +6763,6 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-### General
-
-#### [STL2STEP converter - Universal STL (mesh) to STEP (B-Rep solid) conversion engine.](https://github.com/BlinkingSun/stl2step)
-> Geometry definition — what converts well. stl2step works best on purely geometric shapes: parts built from planes, cylinders, arcs, fillets and other analytic surfaces — the kind of geometry a CAD kernel authored in the first place. Organic, freeform, sculpted or 3D-scanned meshes still convert and still produce a valid solid, but their curved surfaces stay faceted, because a parametric surface can only be recovered where one actually existed. The set of shapes recognised analytically is getting...
-
-**Content Author:** BlinkingSun | **Added:** 2026-11-23
-
-**Tags:** BEGINNER, FREE, UNIVERSAL, ONLINE TOOL, UNOFFICIAL, Converter
-
----
-
 ### LASER
 
 #### [Autodesk Fusion360](https://www.autodesk.com/products/fusion-360/personal-form)
@@ -6760,7 +6792,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08
@@ -6816,7 +6848,7 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ---
 
-#### [Snapmaker Forum](forum.snapmaker.com)
+#### [Snapmaker Forum](https://forum.snapmaker.com/)
 > Official Community from Snapmaker
 
 **Content Author:** Snapmaker | **Added:** 2026-03-08

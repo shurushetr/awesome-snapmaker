@@ -15,8 +15,10 @@ body:
     id: description
     attributes:
       label: Описание ресурса
-      description: Дайте краткое описание, о чём этот ресурс.
-      placeholder: ПРИМЕР - Это руководство охватывает лучшие настройки для…
+      description: Дайте краткое описание, о чём этот ресурс. (Максимум 500 
+        символов; более длинный текст будет обрезан.)
+      placeholder: Пошаговое руководство по калибровке Input Shaper и Pressure 
+        Advance на Snapmaker U1 для чистой быстрой печати.
     validations:
       required: true
   - type: input

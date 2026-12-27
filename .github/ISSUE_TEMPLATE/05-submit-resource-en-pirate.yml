@@ -15,8 +15,10 @@ body:
     id: description
     attributes:
       label: Treasure Description
-      description: Give a brief account of what this treasure be about.
-      placeholder: This here guide covers the best settings fer…
+      description: Give a brief account o' what this treasure be about. (Max 500
+        letters; longer tales get trimmed.)
+      placeholder: Step-by-step log fer tunin' input shaper and pressure advance
+        on the Snapmaker U1 fer crisp high-speed prints.
     validations:
       required: true
   - type: input
@@ -46,7 +48,7 @@ body:
   - type: dropdown
     id: difficulty
     attributes:
-      label: Difficulty Level
+      label: Roughness o' the Seas
       options:
         - LANDLUBBER
         - SEA DOG
@@ -56,7 +58,7 @@ body:
   - type: dropdown
     id: cost
     attributes:
-      label: Cost
+      label: Doubloons Required
       options:
         - FREE BOOTY
         - COSTS DOUBLOONS
@@ -112,7 +114,7 @@ body:
   - type: checkboxes
     id: record_type
     attributes:
-      label: Record Type(s)
+      label: Kind o' Plunder
       description: What manner of treasure is this? (Mark all that be true)
       options:
         - label: SCROLL
@@ -139,16 +141,16 @@ body:
   - type: input
     id: free_tags
     attributes:
-      label: Free Tags
-      description: Comma-separated tags (e.g. OFFICIAL, UNOFFICIAL, enclosure, 
-        cooling)
+      label: Extra Deck Tags
+      description: Comma-separated tags, matey (e.g. OFFICIAL, UNOFFICIAL, 
+        enclosure, cooling)
       placeholder: UNOFFICIAL, cooling, petg
     validations:
       required: false
   - type: input
     id: extra_button_1_label
     attributes:
-      label: (Optional) Extra Button 1 - Label
+      label: (Optional) Extra Spyglass 1 - Label
       description: Handy fer direct PDF/STL plunder.
       placeholder: Download STL
     validations:
@@ -156,7 +158,7 @@ body:
   - type: input
     id: extra_button_1_link
     attributes:
-      label: (Optional) Extra Button 1 - Link
+      label: (Optional) Extra Spyglass 1 - Link
       placeholder: https://...
     validations:
       required: false

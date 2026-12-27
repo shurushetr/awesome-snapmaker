@@ -13,8 +13,10 @@ body:
     id: description
     attributes:
       label: תיאור המשאב
-      description: ספק סיכום קצר של מה שמשאב זה עוסק בו.
-      placeholder: מדריך זה מכסה את ההגדרות הטובות ביותר עבור…
+      description: ספקו סיכום קצר של מה שמשאב זה עוסק בו (עד 500 תווים; טקסט 
+        ארוך יותר ייקטע).
+      placeholder: מדריך צעד-אחר-צעד לכיול Input Shaper ו-Pressure Advance 
+        ב-Snapmaker U1 להדפסות מהירות ונקיות יותר.
     validations:
       required: true
   - type: input

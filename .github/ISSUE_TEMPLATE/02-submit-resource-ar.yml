@@ -14,8 +14,10 @@ body:
     id: description
     attributes:
       label: وصف المورد
-      description: قدم ملخصًا موجزًا لما يتعلق به هذا المورد.
-      placeholder: يغطي هذا الدليل أفضل الإعدادات لـ…
+      description: قدّم ملخصًا موجزًا لما يتعلق به هذا المورد (بحد أقصى 500 حرف؛
+        سيتم اختصار النص الأطول).
+      placeholder: دليل عملي لمعايرة Input Shaper و Pressure Advance على طابعة 
+        Snapmaker U1 لطباعة سريعة ونظيفة.
     validations:
       required: true
   - type: input
