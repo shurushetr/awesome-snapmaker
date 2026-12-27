@@ -45,7 +45,7 @@ export interface ProblemDetails {
   fields?: Record<string, string>;
 }
 
-/** Cloudflare Pages Function runtime environment bindings. */
+/** Cloudflare Worker runtime environment bindings. */
 export interface Env {
   ALLOWED_ORIGIN?: string;
   TURNSTILE_SECRET_KEY?: string;
@@ -56,6 +56,7 @@ export interface Env {
   GITHUB_APP_PRIVATE_KEY?: string;
   GITHUB_REPO?: string;
   MAX_OPEN_WEB_ISSUES?: string;
+  ASSETS?: Fetcher;
 }
 
 /** Strictly validated, sanitized submission ready for Turnstile and GitHub. */

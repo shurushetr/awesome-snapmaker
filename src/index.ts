@@ -5,16 +5,16 @@ import {
   createGitHubIssue,
   mintInstallationToken,
   parseGitHubRepo,
-} from "../_lib/github-app";
-import { jsonResponse, problemResponse } from "../_lib/problem";
-import { verifyTurnstileToken } from "../_lib/turnstile";
-import type { Env } from "../_lib/types";
+} from "./_lib/github-app";
+import { jsonResponse, problemResponse } from "./_lib/problem";
+import { verifyTurnstileToken } from "./_lib/turnstile";
+import type { Env } from "./_lib/types";
 import {
   MAX_BODY_BYTES,
   hasHoneypotValue,
   readJsonBodyWithCap,
   validateSubmissionPayload,
-} from "../_lib/validation";
+} from "./_lib/validation";
 
 const DEFAULT_ALLOWED_ORIGIN = "https://awesome-sm-list.xyz";
 const DEFAULT_TURNSTILE_HOSTNAME = "awesome-sm-list.xyz";
@@ -239,6 +239,37 @@ export async function handleSubmitRequest(
   }
 }
 
-export const onRequest: PagesFunction<Env> = async (context) => {
-  return handleSubmitRequest(context.request, context.env);
+/** Route incoming Worker requests (`/api/submit` and RFC 9457 404 fallback). */
+export async function handleWorkerRequest(
+  request: Request,
+  env: Env,
+  fetchImpl: typeof fetch = fetch,
+): Promise<Response> {
+  const { pathname } = new URL(request.url);
+
+  if (pathname === "/api/submit") {
+    return handleSubmitRequest(request, env, fetchImpl);
+  }
+
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    return problemResponse(404, "Not Found", "API route not found.", {
+      slug: "not-found",
+    });
+  }
+
+  if (env.ASSETS) {
+    return env.ASSETS.fetch(request);
+  }
+
+  return problemResponse(404, "Not Found", "Resource not found.", {
+    slug: "not-found",
+  });
+}
+
+const worker: ExportedHandler<Env> = {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    return handleWorkerRequest(request, env);
+  },
 };
+
+export default worker;

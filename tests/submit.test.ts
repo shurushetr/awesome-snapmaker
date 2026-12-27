@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { formatGitHubIssue, signGitHubAppJwt } from "../functions/_lib/github-app";
-import type { Env, ProblemDetails, SubmitResourceRequest } from "../functions/_lib/types";
-import { sanitizeText, validateSubmittedUrl } from "../functions/_lib/validation";
-import { handleSubmitRequest } from "../functions/api/submit";
+import { formatGitHubIssue, signGitHubAppJwt } from "../src/_lib/github-app";
+import type { Env, ProblemDetails, SubmitResourceRequest } from "../src/_lib/types";
+import { sanitizeText, validateSubmittedUrl } from "../src/_lib/validation";
+import worker, { handleSubmitRequest, handleWorkerRequest } from "../src/index";
 
 const ALLOWED_ORIGIN = "https://awesome-sm-list.xyz";
 const TEST_APP_ID = "123456";
@@ -292,6 +292,63 @@ beforeAll(async () => {
     pkcs8Pem: wrapPem("PRIVATE KEY", pkcs8Der),
     pkcs1Pem: wrapPem("RSA PRIVATE KEY", pkcs1Der),
   };
+});
+
+describe("Cloudflare Worker Routing (src/index.ts)", () => {
+  it("routes /api/submit via default worker.fetch and rejects non-POST with RFC 9457 405 + Allow: POST", async () => {
+    const fetchHandler = worker.fetch;
+    if (!fetchHandler) {
+      throw new Error("Expected worker.fetch handler");
+    }
+    const response = await fetchHandler(
+      new Request(`${ALLOWED_ORIGIN}/api/submit`, { method: "GET" }) as Parameters<
+        typeof fetchHandler
+      >[0],
+      makeEnv(),
+      {} as ExecutionContext,
+    );
+    expect(response.status).toBe(405);
+    expect(response.headers.get("Allow")).toBe("POST");
+    expect(response.headers.get("Content-Type")).toContain("application/problem+json");
+    const problem = (await response.json()) as ProblemDetails;
+    expect(problem.status).toBe(405);
+    expect(problem.title).toBe("Method Not Allowed");
+  });
+
+  it("returns RFC 9457 404 for unknown /api/* paths without calling upstream APIs", async () => {
+    for (const path of ["/api/other", "/api/submit/extra", "/api"]) {
+      const { fetchMock } = createMockFetch();
+      const response = await handleWorkerRequest(
+        new Request(`${ALLOWED_ORIGIN}${path}`, {
+          method: "POST",
+          headers: {
+            Origin: ALLOWED_ORIGIN,
+            "Sec-Fetch-Site": "same-origin",
+            "Content-Type": "application/json",
+          },
+          body: "{}",
+        }),
+        makeEnv(),
+        fetchMock,
+      );
+      expect(response.status).toBe(404);
+      expect(response.headers.get("Content-Type")).toContain("application/problem+json");
+      const problem = (await response.json()) as ProblemDetails;
+      expect(problem.status).toBe(404);
+      expect(problem.title).toBe("Not Found");
+      expect(fetchMock).not.toHaveBeenCalled();
+    }
+  });
+
+  it("routes valid POST /api/submit through handleWorkerRequest to 201 Created", async () => {
+    const { fetchMock } = createMockFetch();
+    const response = await handleWorkerRequest(
+      makeRequest(makeValidPayload()),
+      makeEnv(),
+      fetchMock,
+    );
+    expect(response.status).toBe(201);
+  });
 });
 
 describe("POST /api/submit — Positive & RS256 Auth Flows", () => {
