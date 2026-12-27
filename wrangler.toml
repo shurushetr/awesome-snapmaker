@@ -13,5 +13,7 @@ run_worker_first = ["/api/*"]
 ALLOWED_ORIGIN = "https://awesome-sm-list.xyz"
 TURNSTILE_EXPECTED_HOSTNAME = "awesome-sm-list.xyz"
 TURNSTILE_EXPECTED_ACTION = "submit-resource"
+GITHUB_APP_ID = "6420744"
+GITHUB_APP_INSTALLATION_ID = "198196323"
 GITHUB_REPO = "shurushetr/awesome-snapmaker"
 MAX_OPEN_WEB_ISSUES = "25"
