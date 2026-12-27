@@ -1,6 +1,0 @@
-This PR automatically accumulates approved records to avoid merge conflicts.
-When you merge this, all pending records will be added to `data.yml`.
-
-Latest additions:
-
-Closes #92

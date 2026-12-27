@@ -15,8 +15,10 @@ body:
     id: description
     attributes:
       label: Descrizione della risorsa
-      description: Fornisci un breve riassunto di cosa tratta questa risorsa.
-      placeholder: Questa guida illustra le impostazioni migliori per…
+      description: Fornisci un breve riassunto di cosa tratta questa risorsa. 
+        (Max 500 caratteri; il testo più lungo verrà troncato.)
+      placeholder: Guida passo passo per calibrare Input Shaper e Pressure 
+        Advance su Snapmaker U1 per stampe ad alta velocità più pulite.
     validations:
       required: true
   - type: input

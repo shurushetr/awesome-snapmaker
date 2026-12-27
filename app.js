@@ -1,17 +1,54 @@
 /**
  * app.js
- * 
+ *
  * Core frontend logic for the Awesome Snapmaker List SPA.
- * Handles YAML data fetching, multi-lingual DOM mapping via HTML data-i18n attributes, 
- * dynamic search/filtering, local storage persistence, and URL state routing.
+ * Handles YAML data fetching, strict DOMPurify/DOM-node XSS-safe rendering,
+ * multi-lingual i18n, dynamic search/filtering, local storage persistence,
+ * and URL state routing.
  */
+
+// Single Canonical Locale Manifest (all lowercase codes)
+const LOCALE_MANIFEST = [
+    { code: 'en', label: '🌐 English (EN)', template: '01-submit-resource-en.yml', rtl: false },
+    { code: 'ar', label: 'العربية (AR)', template: '02-submit-resource-ar.yml', rtl: true },
+    { code: 'da', label: 'Dansk (DA)', template: '03-submit-resource-da.yml', rtl: false },
+    { code: 'de', label: 'Deutsch (DE)', template: '04-submit-resource-de.yml', rtl: false },
+    { code: 'en-pirate', label: '🏴‍☠️ English Pirate', template: '05-submit-resource-en-pirate.yml', rtl: false },
+    { code: 'es', label: 'Español (ES)', template: '06-submit-resource-es.yml', rtl: false },
+    { code: 'fr', label: 'Français (FR)', template: '07-submit-resource-fr.yml', rtl: false },
+    { code: 'he', label: 'עברית (HE)', template: '08-submit-resource-he.yml', rtl: true },
+    { code: 'it', label: 'Italiano (IT)', template: '09-submit-resource-it.yml', rtl: false },
+    { code: 'pl', label: 'Polski (PL)', template: '10-submit-resource-pl.yml', rtl: false },
+    { code: 'ru', label: 'Русский (RU)', template: '11-submit-resource-ru.yml', rtl: false },
+    { code: 'zh-cn', label: '简体中文 (ZH-CN)', template: '12-submit-resource-zh-cn.yml', rtl: false },
+    { code: 'zh-hk', label: '繁體中文 (ZH-HK)', template: '13-submit-resource-zh-hk.yml', rtl: false }
+];
+
+const LOCALE_MAP = Object.fromEntries(LOCALE_MANIFEST.map(item => [item.code, item]));
+const DEFAULT_REPO_URL = 'https://github.com/shurushetr/awesome-snapmaker';
+const ALLOWED_IMG_CLASSES = new Set(['float-left', 'float-right']);
+const DOMPURIFY_CONFIG = {
+    ALLOWED_TAGS: [
+        'p', 'br', 'strong', 'em', 'b', 'i', 'code', 'pre',
+        'ul', 'ol', 'li', 'a', 'img', 'blockquote',
+        'table', 'thead', 'tbody', 'tr', 'th', 'td',
+        'h1', 'h2', 'h3', 'h4', 'h5', 'h6'
+    ],
+    ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'class', 'target', 'rel', 'width', 'height'],
+    ALLOW_DATA_ATTR: false,
+    RETURN_DOM_FRAGMENT: true
+};
 
 // Global State
 let allRecords = [];
 let fuse;
 let translations = {};
 let currentLang = 'en';
-let activeFilters = {
+let projectInfo = null;
+let hadSearchQuery = false;
+let domPurifyHookRegistered = false;
+
+const activeFilters = {
     machine: new Set(),
     tool: new Set(),
     type: new Set(),
@@ -20,7 +57,7 @@ let activeFilters = {
     cost: new Set(),
     language: new Set()
 };
-let excludedFilters = {
+const excludedFilters = {
     machine: new Set(),
     tool: new Set(),
     type: new Set(),
@@ -33,11 +70,31 @@ let excludedFilters = {
 // DOM Elements
 const DOM = {
     title: document.getElementById('site-title'),
+    titleLink: document.getElementById('site-title-link'),
     description: document.getElementById('site-description'),
-    headerInfo: document.querySelector('.header-content'),
     authorLink: document.getElementById('author-link'),
     repoLink: document.getElementById('repo-link'),
     forumLink: document.getElementById('forum-link'),
+    translateLink: document.getElementById('translate-link'),
+    openSubmitModalBtn: document.getElementById('open-submit-modal'),
+    submitModal: document.getElementById('submit-modal'),
+    submitModalCloseBtn: document.getElementById('submit-modal-close'),
+    submitGithubLink: document.getElementById('submit-github-template-link'),
+    submitForm: document.getElementById('submit-resource-form'),
+    submitAlert: document.getElementById('submit-alert'),
+    submitStatusLive: document.getElementById('submit-status-live'),
+    submitSendBtn: document.getElementById('submit-send-btn'),
+    submitCancelBtn: document.getElementById('submit-cancel-btn'),
+    submitDialogFooter: document.getElementById('submit-dialog-footer'),
+    submitUnavailableNotice: document.getElementById('submit-unavailable-notice'),
+    submitTurnstileWrapper: document.getElementById('submit-turnstile-wrapper'),
+    submitTurnstileContainer: document.getElementById('submit-turnstile-container'),
+    submitSuccessPanel: document.getElementById('submit-success-panel'),
+    submitSuccessHeading: document.getElementById('submit-success-heading'),
+    submitSuccessMessage: document.getElementById('submit-success-message'),
+    submitSuccessLink: document.getElementById('submit-success-link'),
+    submitAnotherBtn: document.getElementById('submit-another-btn'),
+    submitDoneCloseBtn: document.getElementById('submit-done-close-btn'),
     headerBg: document.getElementById('site-header'),
     recordsContainer: document.getElementById('records-container'),
     searchInput: document.getElementById('search-input'),
@@ -58,38 +115,239 @@ const DOM = {
     replayTourBtn: document.getElementById('tour-btn')
 };
 
-// Available Tags (Based on Schema)
+// Available Tags (Populated dynamically from data.yml allowed_tags)
 const TAGS = {
-    machine: ["SM_2.0", "Artisan", "U1", "J1", "RAY", "Universal"],
-    tool: ["FDM", "LASER", "CNC", "ROTARY", "COMBINED"],
-    type: ["Watch", "Discuss", "Read", "Download", "Shop"],
-    official: ["OFFICIAL", "UNOFFICIAL"],
+    machine: [],
+    tool: [],
+    type: [],
+    official: [],
     difficulty: [],
     cost: [],
     language: []
 };
 
+function t(key, fallback = '') {
+    const dict = translations[currentLang] || translations.en || {};
+    if (Object.prototype.hasOwnProperty.call(dict, key) && typeof dict[key] === 'string') {
+        return dict[key];
+    }
+    if (translations.en && typeof translations.en[key] === 'string') {
+        return translations.en[key];
+    }
+    return fallback;
+}
+
+// Strict URL Validators (Block javascript:, data:, vbscript:, credentials, etc.)
+function safeExternalUrl(raw) {
+    if (typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+        if (parsed.username || parsed.password) return null;
+        return parsed.href;
+    } catch {
+        return null;
+    }
+}
+
+function safeMarkdownHref(raw) {
+    if (typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    if (/^mailto:[^\s<>]+$/i.test(trimmed)) return trimmed;
+    return safeExternalUrl(trimmed);
+}
+
+function safeImageSrc(raw) {
+    if (typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    // Allow root-relative /images/... paths without traversal
+    if (trimmed.startsWith('/images/') && !trimmed.includes('..') && !trimmed.startsWith('//')) {
+        if (window.location.protocol === 'file:') {
+            const prefix = document.querySelector('meta[name="is-localized"]') ? '../' : '';
+            return prefix + trimmed.slice(1);
+        }
+        return trimmed;
+    }
+    return safeExternalUrl(trimmed);
+}
+
+// Configure DOMPurify hook once to restrict classes and validate URLs
+function configureDomPurify() {
+    if (domPurifyHookRegistered || !window.DOMPurify) return;
+    window.DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+
+        if (node.hasAttribute('class')) {
+            if (node.tagName === 'IMG') {
+                const kept = node.getAttribute('class')
+                    .split(/\s+/)
+                    .filter(cls => ALLOWED_IMG_CLASSES.has(cls));
+                if (kept.length > 0) {
+                    node.setAttribute('class', kept.join(' '));
+                } else {
+                    node.removeAttribute('class');
+                }
+            } else {
+                node.removeAttribute('class');
+            }
+        }
+
+        if (node.tagName === 'A') {
+            const cleanHref = safeMarkdownHref(node.getAttribute('href'));
+            if (!cleanHref) {
+                node.removeAttribute('href');
+                node.removeAttribute('target');
+                node.removeAttribute('rel');
+            } else {
+                node.setAttribute('href', cleanHref);
+                node.setAttribute('target', '_blank');
+                node.setAttribute('rel', 'noopener noreferrer');
+            }
+        }
+
+        if (node.tagName === 'IMG') {
+            const cleanSrc = safeImageSrc(node.getAttribute('src'));
+            if (!cleanSrc) {
+                node.remove();
+                return;
+            }
+            node.setAttribute('src', cleanSrc);
+            node.setAttribute('loading', 'lazy');
+            node.setAttribute('decoding', 'async');
+            for (const dim of ['width', 'height']) {
+                if (node.hasAttribute(dim) && !/^\d{1,4}$/.test(node.getAttribute(dim))) {
+                    node.removeAttribute(dim);
+                }
+            }
+        }
+    });
+    domPurifyHookRegistered = true;
+}
+
+// Pre-compile and sanitize Markdown description once per record
+function compileRecordDescription(markdownText) {
+    if (!markdownText || typeof markdownText !== 'string') return null;
+    const tpl = document.createElement('template');
+    if (window.marked && window.DOMPurify) {
+        const rawHtml = window.marked.parse(markdownText, { gfm: true, breaks: false });
+        const cleanFragment = window.DOMPurify.sanitize(rawHtml, DOMPURIFY_CONFIG);
+        tpl.content.appendChild(cleanFragment);
+    } else {
+        // Fail closed: render plain text if sanitizer library is unavailable
+        const p = document.createElement('p');
+        p.textContent = markdownText;
+        tpl.content.appendChild(p);
+    }
+    return tpl;
+}
+
+// Normalize BCP-47 locale tags to lowercase manifest keys
+function normalizeLocaleCode(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    const lower = raw.trim().toLowerCase().replace(/_/g, '-');
+    if (LOCALE_MAP[lower]) return lower;
+    if (lower === 'zh-tw' || lower === 'zh-mo' || lower.startsWith('zh-hant')) return 'zh-hk';
+    if (lower === 'zh' || lower === 'zh-sg' || lower.startsWith('zh-hans')) return 'zh-cn';
+    const base = lower.split('-')[0];
+    if (LOCALE_MAP[base]) return base;
+    return null;
+}
+
+function detectLocale() {
+    const pathSegments = window.location.pathname.split('/').filter(Boolean);
+    const pathLang = pathSegments.length > 0 ? normalizeLocaleCode(pathSegments[0]) : null;
+    if (pathLang) {
+        localStorage.setItem('lang', pathLang);
+        return pathLang;
+    }
+
+    const savedLang = normalizeLocaleCode(localStorage.getItem('lang'));
+    if (savedLang) {
+        if (localStorage.getItem('lang') !== savedLang) {
+            localStorage.setItem('lang', savedLang);
+        }
+        return savedLang;
+    }
+
+    const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+        ? navigator.languages
+        : [navigator.language];
+    for (const candidate of candidates) {
+        const matched = normalizeLocaleCode(candidate);
+        if (matched) return matched;
+    }
+    return 'en';
+}
+
+function getRepoBaseUrl() {
+    const candidate = projectInfo && projectInfo.repo_url ? safeExternalUrl(projectInfo.repo_url) : null;
+    const base = candidate || DEFAULT_REPO_URL;
+    return base.endsWith('/') ? base.slice(0, -1) : base;
+}
+
+function getLocalizedIssueTemplateUrl() {
+    const localeEntry = LOCALE_MAP[currentLang] || LOCALE_MAP.en;
+    return `${getRepoBaseUrl()}/issues/new?template=${localeEntry.template}`;
+}
+
+function getLocalizedTranslateUrl() {
+    const localeEntry = LOCALE_MAP[currentLang] || LOCALE_MAP.en;
+    return `${getRepoBaseUrl()}/blob/main/locales/${localeEntry.code}.yml`;
+}
+
 // Initialize the Application
 async function init() {
     try {
+        configureDomPurify();
         const prefix = document.querySelector('meta[name="is-localized"]') ? '../' : '';
-        const [dataResponse, enResponse] = await Promise.all([
+
+        // Detect locale before rendering so localized header links and redirects work cleanly
+        currentLang = detectLocale();
+
+        if (currentLang !== 'en' && (window.location.pathname === '/' || window.location.pathname.endsWith('/index.html'))) {
+            if (window.location.protocol.startsWith('http')) {
+                window.location.href = `/${currentLang}/` + window.location.search + window.location.hash;
+                return;
+            }
+        }
+
+        const requests = [
             fetch(prefix + 'data.yml'),
             fetch(prefix + 'locales/en.yml')
-        ]);
+        ];
+        if (currentLang !== 'en') {
+            requests.push(fetch(prefix + `locales/${currentLang}.yml`));
+        }
+
+        const [dataResponse, enResponse, targetResponse] = await Promise.all(requests);
         if (!dataResponse.ok) throw new Error('data.yml network response was not ok');
         if (!enResponse.ok) throw new Error('locales/en.yml network response was not ok');
-        
-        const dataYamlText = await dataResponse.text();
-        const enYamlText = await enResponse.text();
-        
+
+        const [dataYamlText, enYamlText] = await Promise.all([
+            dataResponse.text(),
+            enResponse.text()
+        ]);
+
         const data = jsyaml.load(dataYamlText);
-        const enDict = jsyaml.load(enYamlText);
-        translations['en'] = enDict || {};
+        const enDict = jsyaml.load(enYamlText) || {};
+        translations.en = enDict;
 
-        setupProjectInfo(data.project_info);
+        if (currentLang !== 'en') {
+            if (targetResponse && targetResponse.ok) {
+                const targetDict = jsyaml.load(await targetResponse.text()) || {};
+                translations[currentLang] = Object.assign({}, enDict, targetDict);
+            } else {
+                translations[currentLang] = enDict;
+            }
+        }
 
-        // Dynamically set TAGS from data.yml so it's a single source of truth
+        projectInfo = data.project_info || null;
+
+        // Dynamically set TAGS from data.yml so it remains the single source of truth
         if (data.allowed_tags) {
             TAGS.machine = data.allowed_tags.machine_type || [];
             TAGS.tool = data.allowed_tags.machine_tool_type || [];
@@ -100,99 +358,42 @@ async function init() {
             TAGS.language = data.allowed_tags.language || [];
         }
 
-        allRecords = data.records || [];
+        // Pre-compile sanitized Markdown descriptions once at data load
+        allRecords = (data.records || []).map(record => {
+            record._descTemplate = compileRecordDescription(record.description);
+            return record;
+        });
 
-        // Extract unique difficulty and cost as a fallback if not defined in allowed_tags
-        if (TAGS.difficulty.length === 0 || TAGS.cost.length === 0) {
-            let difficulties = new Set();
-            let costs = new Set();
-            allRecords.forEach(r => {
-                if (r.difficulty && r.difficulty !== 'N/A') difficulties.add(r.difficulty);
-                if (r.cost && r.cost !== 'N/A') costs.add(r.cost);
-            });
-            if (TAGS.difficulty.length === 0) TAGS.difficulty = Array.from(difficulties).sort();
-            if (TAGS.cost.length === 0) TAGS.cost = Array.from(costs).sort();
-        }
-
-        // Detect Language & Fetch Target Locales
-        const languageNames = {
-            'en': '🌐 English (EN)', 'de': 'Deutsch (DE)', 'es': 'Español (ES)', 
-            'it': 'Italiano (IT)', 'pl': 'Polski (PL)', 'fr': 'Français (FR)', 
-            'he': 'עברית (HE)', 'ar': 'العربية (AR)', 'da': 'Dansk (DA)', 
-            'ru': 'Русский (RU)', 'zh-CN': '简体中文 (ZH-CN)', 
-            'zh-HK': '繁體中文 (ZH-HK)', 'en-pirate': 'English Pirate'
-        };
-        
-        let detectedLang = 'en';
-        const savedLang = localStorage.getItem('lang');
-        const pathSegments = window.location.pathname.split('/').filter(Boolean);
-        const pathLang = pathSegments.length > 0 && languageNames[pathSegments[0]] ? pathSegments[0] : null;
-
-        if (pathLang) {
-            detectedLang = pathLang;
-            localStorage.setItem('lang', detectedLang);
-        } else if (savedLang && languageNames[savedLang]) {
-            detectedLang = savedLang;
-        } else {
-            const browserLang = navigator.language.split('-')[0].toLowerCase();
-            if (languageNames[browserLang]) detectedLang = browserLang;
-        }
-
-        currentLang = detectedLang;
-
-        // Redirect to localized subfolder if required
-        if (currentLang !== 'en' && (window.location.pathname === '/' || window.location.pathname.endsWith('index.html'))) {
-            if (window.location.protocol.startsWith('http')) {
-                window.location.href = `/${currentLang.toLowerCase()}/` + window.location.hash + window.location.search;
-                return; // Stop execution to redirect
-            }
-        }
-
-        if (currentLang !== 'en') {
-            try {
-                const targetRes = await fetch(prefix + `locales/${currentLang.toLowerCase()}.yml`);
-                if (targetRes.ok) {
-                    const targetDict = jsyaml.load(await targetRes.text());
-                    translations[currentLang] = Object.assign({}, enDict, targetDict || {});
-                } else {
-                    translations[currentLang] = enDict;
-                }
-            } catch (e) {
-                console.warn(`Translation file locales/${currentLang.toLowerCase()}.yml missing, falling back to English.`);
-                translations[currentLang] = enDict;
-            }
-        }
-
-        setupI18n(languageNames);
+        setupI18n();
+        setupProjectInfo(projectInfo);
         setupFilters();
+        setupSubmitModal();
         setupFuse();
 
-        // Parse URL State before rendering
+        // Parse URL state before rendering
         loadStateFromURL();
+        hadSearchQuery = Boolean(DOM.searchInput.value.trim());
 
         setupEventListeners();
-
-        // Deep linking: Check if URL has hash to scroll to
         applyFiltersAndRender();
 
-        // After initial render, process deep link
+        // Deep linking: Check if URL has hash to scroll to
         if (window.location.hash) {
             setTimeout(() => {
-                const targetId = window.location.hash.substring(1);
-                // Temporarily disable filters if the target item exists but is filtered out
+                const targetId = decodeURIComponent(window.location.hash.substring(1));
                 const targetRecord = allRecords.find(r => r.id === targetId);
                 if (targetRecord) {
-                    clearAllFilters(); // Ensure it's visible by clearing filters
+                    clearAllFilters();
                     const element = document.getElementById(targetId);
                     if (element) {
                         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        element.style.outline = '4px solid var(--primary-color)';
-                        setTimeout(() => element.style.outline = 'none', 2000); // Remove highlight after 2s
+                        element.classList.add('card-highlight');
+                        setTimeout(() => element.classList.remove('card-highlight'), 2000);
                     }
                 }
-            }, 300); // Short delay to allow DOM to paint
+            }, 300);
         }
-        
+
         // Launch Interactive Tour for First-time Visitors
         if (!localStorage.getItem('awesomeTourCompleted')) {
             const hasParams = window.location.search.length > 0 || window.location.hash.length > 0;
@@ -202,160 +403,145 @@ async function init() {
                 setTimeout(showTourPrompt, 600);
             }
         }
-
     } catch (error) {
-        console.error("Error loading YAML data:", error);
-        DOM.recordsContainer.innerHTML = `<p style="color: red;">Failed to load data. Please make sure data.yml and locales/en.yml exist and have valid YAML syntax.</p>`;
+        console.error('Error loading application data:', error);
+        DOM.recordsContainer.replaceChildren();
+        const errEl = document.createElement('p');
+        errEl.className = 'error-state';
+        errEl.setAttribute('role', 'alert');
+        errEl.textContent = t('ui_load_error', 'Could not load the resource list. Reload the page to try again.');
+        DOM.recordsContainer.appendChild(errEl);
     }
 }
 
 // i18n Logic
-function setupI18n(languageNames) {
+function setupI18n() {
     const langDropdown = document.getElementById('lang-dropdown');
-    
-    // Populate dropdown with available static languages
-    if (langDropdown && languageNames) {
-        langDropdown.innerHTML = '';
-        for (const langKey in languageNames) {
-            let displayName = languageNames[langKey] || langKey.toUpperCase();
-            if (langKey === 'en-pirate') {
-                displayName = '🏴‍☠️ ' + displayName;
-            }
-            const option = document.createElement('option');
-            option.value = langKey;
-            option.textContent = displayName;
-            langDropdown.appendChild(option);
-        }
-    }
-
-    // Set Dropdown state and attach change listener
     if (langDropdown) {
+        langDropdown.replaceChildren();
+        LOCALE_MANIFEST.forEach(entry => {
+            const option = document.createElement('option');
+            option.value = entry.code;
+            option.textContent = entry.label;
+            langDropdown.appendChild(option);
+        });
         langDropdown.value = currentLang;
         langDropdown.addEventListener('change', (e) => {
-            const newLang = e.target.value;
+            const newLang = normalizeLocaleCode(e.target.value) || 'en';
             localStorage.setItem('lang', newLang);
             if (window.location.protocol.startsWith('http')) {
-                const targetPath = newLang === 'en' ? '/' : `/${newLang.toLowerCase()}/`;
-                window.location.href = targetPath + window.location.hash + window.location.search;
+                const targetPath = newLang === 'en' ? '/' : `/${newLang}/`;
+                window.location.href = targetPath + window.location.search + window.location.hash;
             } else {
-                window.location.reload(); // Fallback for local file:// mode to reload the new JSON
+                window.location.reload();
             }
         });
     }
 
-    // Apply strings to the shell once
     applyTranslationsDOM();
 }
 
 function applyTranslationsDOM() {
-    if (!translations || !translations[currentLang]) return;
-    const dict = translations[currentLang];
-
-    // Set document direction for RTL support
-    if (currentLang === 'ar' || currentLang === 'he') {
-        document.documentElement.dir = 'rtl';
-    } else {
-        document.documentElement.dir = 'ltr';
-    }
+    const localeEntry = LOCALE_MAP[currentLang] || LOCALE_MAP.en;
+    document.documentElement.lang = localeEntry.code;
+    document.documentElement.dir = localeEntry.rtl ? 'rtl' : 'ltr';
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.innerHTML = dict[key];
+        const val = t(key);
+        if (val) el.textContent = val;
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const key = el.getAttribute('data-i18n-placeholder');
-        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+        const val = t(key);
+        if (val) el.setAttribute('placeholder', val);
     });
 
-    // Dynamic Issue Template Linking for Submit Button
-    const submitBtn = document.querySelector('a.submit-btn[data-i18n="ui_btn_submit"]');
-    const repoLink = document.getElementById('repo-link');
-    if (submitBtn && repoLink && repoLink.href && repoLink.href !== '' && repoLink.getAttribute('href') !== '#') {
-        const templateMap = {
-            'en': '01-submit-resource-en.yml',
-            'ar': '02-submit-resource-ar.yml',
-            'da': '03-submit-resource-da.yml',
-            'de': '04-submit-resource-de.yml',
-            'en-pirate': '05-submit-resource-en-pirate.yml',
-            'es': '06-submit-resource-es.yml',
-            'fr': '07-submit-resource-fr.yml',
-            'he': '08-submit-resource-he.yml',
-            'it': '09-submit-resource-it.yml',
-            'pl': '10-submit-resource-pl.yml',
-            'ru': '11-submit-resource-ru.yml',
-            'zh-cn': '12-submit-resource-zh-cn.yml',
-            'zh-hk': '13-submit-resource-zh-hk.yml'
-        };
-        const langKey = currentLang.toLowerCase();
-        const templateFile = templateMap[langKey] || templateMap['en'];
-        
-        let baseRepo = repoLink.href;
-        if (baseRepo.endsWith('/')) {
-            baseRepo = baseRepo.slice(0, -1);
-        }
-        submitBtn.href = `${baseRepo}/issues/new?template=${templateFile}`;
-    }
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(el => {
+        const key = el.getAttribute('data-i18n-aria-label');
+        const val = t(key);
+        if (val) el.setAttribute('aria-label', val);
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        const val = t(key);
+        if (val) el.setAttribute('title', val);
+    });
 }
 
 function getTranslatedTag(tag, category) {
-    if (category === 'machine' || !tag) return tag;
+    if (category === 'machine' && String(tag).toUpperCase() !== 'UNIVERSAL') return String(tag);
+    if (!tag) return '';
     const tagStr = String(tag);
     const key = 'tag_' + tagStr.toLowerCase().replace(/\s+/g, '_');
-    const dict = translations[currentLang] || translations['en'] || {};
-    return dict[key] || tagStr;
+    return t(key, tagStr);
 }
 
-// Helper for URLs to ensure we don't accidentally treat hostnames as relative paths
-function ensureAbsoluteUrl(url) {
-    if (!url || url === '#') return '#';
-    url = url.trim();
-    if (/^(https?:\/\/|mailto:|tel:|tg:)/i.test(url)) {
-        return url;
-    }
-    return 'https://' + url;
-}
-
-// Setup Header Info
+// Setup Header Info (called AFTER locale load; never overwrites title anchor)
 function setupProjectInfo(info) {
     if (!info) return;
-    const t = translations[currentLang] || translations['en'] || {};
-    
-    // Use translated strings if available, fallback to data.yml
-    const titleText = t.ui_title || info.title;
-    const descText = t.ui_subtitle || info.description;
-    
-    DOM.title.innerHTML = info.site_url ? `<a href="${ensureAbsoluteUrl(info.site_url)}" style="color: inherit; text-decoration: none;">${titleText}</a>` : titleText;
-    DOM.description.textContent = descText;
-    DOM.authorLink.href = ensureAbsoluteUrl(info.author_link);
-    DOM.authorLink.textContent = t.ui_contact_author || `By ${info.author_name}`;
-    DOM.repoLink.href = ensureAbsoluteUrl(info.repo_url);
-    if (info.repo_text) {
-        DOM.repoLink.textContent = t.ui_contribute || info.repo_text;
+
+    const titleText = t('ui_title', info.title || 'Awesome Snapmaker List');
+    const descText = t('ui_subtitle', info.description || '');
+
+    if (DOM.titleLink) {
+        DOM.titleLink.textContent = titleText;
+        const safeSite = safeExternalUrl(info.site_url);
+        DOM.titleLink.setAttribute('href', safeSite || '/');
     }
 
-    if (DOM.forumLink && info.forum_url) {
-        DOM.forumLink.href = ensureAbsoluteUrl(info.forum_url);
-        if (info.forum_text) {
-            DOM.forumLink.textContent = t.ui_discuss || info.forum_text;
-        }
+    if (DOM.description) {
+        DOM.description.textContent = descText;
     }
 
-    DOM.headerBg.style.backgroundImage = `url('${info.hero_image}')`;
+    const safeAuthor = safeExternalUrl(info.author_link);
+    if (DOM.authorLink && safeAuthor) {
+        DOM.authorLink.href = safeAuthor;
+        DOM.authorLink.textContent = t('ui_contact_author', `By ${info.author_name}`);
+    }
+
+    const safeRepo = safeExternalUrl(info.repo_url);
+    if (DOM.repoLink && safeRepo) {
+        DOM.repoLink.href = safeRepo;
+        DOM.repoLink.textContent = t('ui_contribute', info.repo_text || 'Contribute');
+    }
+
+    const safeForum = safeExternalUrl(info.forum_url);
+    if (DOM.forumLink && safeForum) {
+        DOM.forumLink.href = safeForum;
+        DOM.forumLink.textContent = t('ui_discuss', info.forum_text || 'Discuss');
+    }
+
+    if (DOM.translateLink) {
+        DOM.translateLink.href = getLocalizedTranslateUrl();
+    }
+
+    if (DOM.submitGithubLink) {
+        DOM.submitGithubLink.href = getLocalizedIssueTemplateUrl();
+    }
+
+    const safeHero = safeImageSrc(info.hero_image);
+    if (DOM.headerBg && safeHero) {
+        DOM.headerBg.style.backgroundImage = `url("${safeHero.replace(/"/g, '%22')}")`;
+    }
 }
 
-// Setup Checkbox Filters dynamically
+// Setup Filter Buttons dynamically
 function setupFilters() {
-    createCheckboxGroup(DOM.filterMachine, 'machine', TAGS.machine);
-    createCheckboxGroup(DOM.filterTool, 'tool', TAGS.tool);
-    createCheckboxGroup(DOM.filterType, 'type', TAGS.type);
-    createCheckboxGroup(DOM.filterOfficial, 'official', TAGS.official);
-    createCheckboxGroup(DOM.filterDifficulty, 'difficulty', TAGS.difficulty);
-    createCheckboxGroup(DOM.filterCost, 'cost', TAGS.cost);
-    createCheckboxGroup(DOM.filterLanguage, 'language', TAGS.language);
+    createFilterGroup(DOM.filterMachine, 'machine', TAGS.machine);
+    createFilterGroup(DOM.filterTool, 'tool', TAGS.tool);
+    createFilterGroup(DOM.filterType, 'type', TAGS.type);
+    createFilterGroup(DOM.filterOfficial, 'official', TAGS.official);
+    createFilterGroup(DOM.filterDifficulty, 'difficulty', TAGS.difficulty);
+    createFilterGroup(DOM.filterCost, 'cost', TAGS.cost);
+    createFilterGroup(DOM.filterLanguage, 'language', TAGS.language);
 }
 
-function createCheckboxGroup(container, category, tags) {
+function createFilterGroup(container, category, tags) {
+    if (!container) return;
+    container.replaceChildren();
     tags.forEach(tag => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -363,7 +549,6 @@ function createCheckboxGroup(container, category, tags) {
         btn.dataset.value = tag;
         btn.dataset.category = category;
         btn.textContent = getTranslatedTag(tag, category);
-
         btn.addEventListener('click', handleFilterClick);
         container.appendChild(btn);
     });
@@ -383,8 +568,8 @@ function setupFuse() {
             { name: 'tags.free_tags', weight: 2 },
             { name: 'difficulty', weight: 0.5 },
             { name: 'cost', weight: 0.5 },
-            { name: 'links.label', weight: 1 },
-            { name: 'links.link', weight: 0.5 }
+            { name: 'extra_buttons.label', weight: 1 },
+            { name: 'extra_buttons.link', weight: 0.5 }
         ],
         threshold: 0.3,
         ignoreLocation: true,
@@ -395,9 +580,42 @@ function setupFuse() {
     fuse = new Fuse(allRecords, options);
 }
 
+function copyTextToClipboard(text, onSuccess) {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(err => console.error('Failed to copy link:', err));
+        return;
+    }
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+        document.execCommand('copy');
+        onSuccess();
+    } catch (err) {
+        console.error('Fallback clipboard copy failed:', err);
+    }
+    document.body.removeChild(textArea);
+}
+
 // Setup Event Listeners
 function setupEventListeners() {
-    DOM.searchInput.addEventListener('input', () => applyFiltersAndRender());
+    DOM.searchInput.addEventListener('input', () => {
+        const hasQuery = Boolean(DOM.searchInput.value.trim());
+        // Only auto-switch sort to relevance on empty -> non-empty transition
+        if (!hadSearchQuery && hasQuery) {
+            DOM.sortSelect.value = 'relevance';
+        } else if (hadSearchQuery && !hasQuery && DOM.sortSelect.value === 'relevance') {
+            DOM.sortSelect.value = 'newest';
+        }
+        hadSearchQuery = hasQuery;
+        applyFiltersAndRender();
+    });
+
     DOM.sortSelect.addEventListener('change', () => applyFiltersAndRender());
     DOM.limitInput.addEventListener('input', () => applyFiltersAndRender());
     DOM.clearFiltersBtn.addEventListener('click', clearAllFilters);
@@ -405,62 +623,30 @@ function setupEventListeners() {
     if (DOM.shareViewBtn) {
         DOM.shareViewBtn.addEventListener('click', () => {
             const url = window.location.href;
-            const originalText = DOM.shareViewBtn.innerHTML;
-
-            const triggerSuccess = () => {
-                const originalBg = DOM.shareViewBtn.style.backgroundColor;
-                const originalColor = DOM.shareViewBtn.style.color;
-                const originalWidth = DOM.shareViewBtn.style.width;
-
-                // Lock width before changing text so it doesn't jump
-                DOM.shareViewBtn.style.width = DOM.shareViewBtn.offsetWidth + 'px';
-
-                DOM.shareViewBtn.textContent = 'Copied!';
-                DOM.shareViewBtn.style.backgroundColor = '#10b981';
-                DOM.shareViewBtn.style.color = 'white';
+            const originalLabel = t('ui_btn_share', 'Share View');
+            copyTextToClipboard(url, () => {
+                const originalWidth = DOM.shareViewBtn.style.minWidth;
+                DOM.shareViewBtn.style.minWidth = DOM.shareViewBtn.offsetWidth + 'px';
+                DOM.shareViewBtn.textContent = t('ui_copied', 'Copied!');
+                DOM.shareViewBtn.classList.add('btn-copied');
 
                 setTimeout(() => {
-                    DOM.shareViewBtn.innerHTML = originalText;
-                    DOM.shareViewBtn.style.backgroundColor = originalBg;
-                    DOM.shareViewBtn.style.color = originalColor;
-                    DOM.shareViewBtn.style.width = originalWidth; // Restore original width policy
+                    DOM.shareViewBtn.textContent = originalLabel;
+                    DOM.shareViewBtn.classList.remove('btn-copied');
+                    DOM.shareViewBtn.style.minWidth = originalWidth;
                 }, 2000);
-            };
-
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(url).then(triggerSuccess).catch(err => console.error('Failed to copy link: ', err));
-            } else {
-                const textArea = document.createElement("textarea");
-                textArea.value = url;
-                textArea.style.position = "fixed";
-                textArea.style.left = "-999999px";
-                textArea.style.top = "-999999px";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                    document.execCommand('copy');
-                    triggerSuccess();
-                } catch (err) {
-                    console.error('Fallback clipboard copy failed', err);
-                }
-                document.body.removeChild(textArea);
-            }
+            });
         });
     }
 
     if (DOM.showFavoritesBtn) {
         DOM.showFavoritesBtn.addEventListener('click', () => {
             const isActive = DOM.showFavoritesBtn.dataset.active === 'true';
-            if (isActive) {
-                DOM.showFavoritesBtn.dataset.active = 'false';
-                DOM.showFavoritesBtn.classList.remove('primary-btn');
-                DOM.showFavoritesBtn.classList.add('secondary-btn');
-            } else {
-                DOM.showFavoritesBtn.dataset.active = 'true';
-                DOM.showFavoritesBtn.classList.remove('secondary-btn');
-                DOM.showFavoritesBtn.classList.add('primary-btn');
-            }
+            const nextState = !isActive;
+            DOM.showFavoritesBtn.dataset.active = String(nextState);
+            DOM.showFavoritesBtn.setAttribute('aria-pressed', String(nextState));
+            DOM.showFavoritesBtn.classList.toggle('primary-btn', nextState);
+            DOM.showFavoritesBtn.classList.toggle('secondary-btn', !nextState);
             applyFiltersAndRender();
         });
     }
@@ -474,14 +660,10 @@ function setupEventListeners() {
         });
     }
 
-    // Jump to top button
     window.addEventListener('scroll', () => {
-        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-            DOM.jumpTopBtn.style.display = "block";
-        } else {
-            DOM.jumpTopBtn.style.display = "none";
-        }
-    });
+        const visible = (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300);
+        DOM.jumpTopBtn.classList.toggle('is-visible', visible);
+    }, { passive: true });
 
     DOM.jumpTopBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -490,26 +672,22 @@ function setupEventListeners() {
     // Theme Toggle Logic
     const themeBtn = document.getElementById('theme-toggle');
     if (themeBtn) {
-        // Check saved preference first
         const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
+        if (savedTheme === 'light' || savedTheme === 'dark') {
             document.documentElement.setAttribute('data-theme', savedTheme);
         }
 
         themeBtn.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme');
             let newTheme;
-
             if (currentTheme === 'dark') {
                 newTheme = 'light';
             } else if (currentTheme === 'light') {
                 newTheme = 'dark';
             } else {
-                // If no theme is set, check system preference
                 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 newTheme = prefersDark ? 'light' : 'dark';
             }
-
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
         });
@@ -518,23 +696,19 @@ function setupEventListeners() {
 
 function handleFilterClick(e) {
     e.preventDefault();
-
     const btn = e.currentTarget;
     const category = btn.dataset.category;
     const value = btn.dataset.value;
 
     if (activeFilters[category].has(value)) {
-        // State 1: Was Included -> Become Excluded
         activeFilters[category].delete(value);
         excludedFilters[category].add(value);
         btn.classList.remove('included');
         btn.classList.add('excluded');
     } else if (excludedFilters[category].has(value)) {
-        // State 2: Was Excluded -> Become Neutral
         excludedFilters[category].delete(value);
         btn.classList.remove('excluded');
     } else {
-        // State 0: Was Neutral -> Become Included
         activeFilters[category].add(value);
         btn.classList.add('included');
     }
@@ -543,32 +717,20 @@ function handleFilterClick(e) {
 }
 
 function clearAllFilters() {
-    activeFilters.machine.clear();
-    activeFilters.tool.clear();
-    activeFilters.type.clear();
-    activeFilters.official.clear();
-    activeFilters.difficulty.clear();
-    activeFilters.cost.clear();
-    activeFilters.language.clear();
-
-    excludedFilters.machine.clear();
-    excludedFilters.tool.clear();
-    excludedFilters.type.clear();
-    excludedFilters.official.clear();
-    excludedFilters.difficulty.clear();
-    excludedFilters.cost.clear();
-    excludedFilters.language.clear();
+    Object.keys(activeFilters).forEach(cat => activeFilters[cat].clear());
+    Object.keys(excludedFilters).forEach(cat => excludedFilters[cat].clear());
 
     document.querySelectorAll('.tag-filters button.filter-btn').forEach(btn => {
-        btn.classList.remove('excluded');
-        btn.classList.remove('included');
+        btn.classList.remove('excluded', 'included');
     });
     DOM.searchInput.value = '';
+    hadSearchQuery = false;
     DOM.sortSelect.value = 'newest';
     DOM.limitInput.value = '';
 
     if (DOM.showFavoritesBtn) {
         DOM.showFavoritesBtn.dataset.active = 'false';
+        DOM.showFavoritesBtn.setAttribute('aria-pressed', 'false');
         DOM.showFavoritesBtn.classList.remove('primary-btn');
         DOM.showFavoritesBtn.classList.add('secondary-btn');
     }
@@ -576,83 +738,68 @@ function clearAllFilters() {
     applyFiltersAndRender();
 }
 
+function readFavorites() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem('favorites') || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
 // Main processing function
 function applyFiltersAndRender() {
     let results = [...allRecords];
     const query = DOM.searchInput.value.trim();
 
-    // 1. Search filtering
+    // 1. Search filtering (preserves user's chosen sort order while searching)
     if (query) {
         const searchResults = fuse.search(query);
         results = searchResults.map(result => result.item);
-        
-        // Auto-switch to relevance when searching
-        if (DOM.sortSelect.value !== 'relevance') {
-            DOM.sortSelect.value = 'relevance';
-        }
     } else if (DOM.sortSelect.value === 'relevance') {
-        // Revert to newest if search is cleared
         DOM.sortSelect.value = 'newest';
     }
 
-    // 2. Tag Filtering (AND operation across categories, OR within categories)
-    results = results.filter(record => {
-        const t = record.tags || {};
+    const showFavs = DOM.showFavoritesBtn && DOM.showFavoritesBtn.dataset.active === 'true';
+    const savedFavorites = showFavs ? new Set(readFavorites()) : null;
 
-        // Check Exclusions First
-        const checkExclusion = (recordTags, excludedSet) => {
-            if (excludedSet.size === 0 || !recordTags) return false;
-            return recordTags.some(tag => excludedSet.has(tag));
-        };
-        const checkStringExclusion = (recordVal, excludedSet) => {
-            if (excludedSet.size === 0 || !recordVal) return false;
-            return excludedSet.has(recordVal);
-        };
+    // 2. Tag Filtering (AND across categories, OR within categories)
+    results = results.filter(record => {
+        const recTags = record.tags || {};
+
+        const hasExcludedList = (recordTags, excludedSet) =>
+            excludedSet.size > 0 && Array.isArray(recordTags) && recordTags.some(tag => excludedSet.has(tag));
+        const hasExcludedScalar = (recordVal, excludedSet) =>
+            excludedSet.size > 0 && Boolean(recordVal) && excludedSet.has(recordVal);
 
         if (
-            checkExclusion(t.machine_type, excludedFilters.machine) ||
-            checkExclusion(t.machine_tool_type, excludedFilters.tool) ||
-            checkExclusion(t.record_type, excludedFilters.type) ||
-            checkExclusion(t.official_flag, excludedFilters.official) ||
-            checkStringExclusion(record.difficulty, excludedFilters.difficulty) ||
-            checkStringExclusion(record.cost, excludedFilters.cost) ||
-            checkStringExclusion(record.language, excludedFilters.language)
+            hasExcludedList(recTags.machine_type, excludedFilters.machine) ||
+            hasExcludedList(recTags.machine_tool_type, excludedFilters.tool) ||
+            hasExcludedList(recTags.record_type, excludedFilters.type) ||
+            hasExcludedList(recTags.official_flag, excludedFilters.official) ||
+            hasExcludedScalar(record.difficulty, excludedFilters.difficulty) ||
+            hasExcludedScalar(record.cost, excludedFilters.cost) ||
+            hasExcludedScalar(record.language, excludedFilters.language)
         ) {
             return false;
         }
 
-        // Favorites Filter
-        const showFavs = DOM.showFavoritesBtn && DOM.showFavoritesBtn.dataset.active === 'true';
-        if (showFavs) {
-            const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
-            if (!savedFavorites.includes(record.id)) return false;
+        if (savedFavorites && !savedFavorites.has(record.id)) {
+            return false;
         }
 
-        // Machine Filter
         const machineMatch = activeFilters.machine.size === 0 ||
-            (t.machine_type && t.machine_type.some(m => activeFilters.machine.has(m)));
-
-        // Tool Filter
+            (Array.isArray(recTags.machine_type) && recTags.machine_type.some(m => activeFilters.machine.has(m)));
         const toolMatch = activeFilters.tool.size === 0 ||
-            (t.machine_tool_type && t.machine_tool_type.some(tl => activeFilters.tool.has(tl)));
-
-        // Type Filter
+            (Array.isArray(recTags.machine_tool_type) && recTags.machine_tool_type.some(tl => activeFilters.tool.has(tl)));
         const typeMatch = activeFilters.type.size === 0 ||
-            (t.record_type && t.record_type.some(ty => activeFilters.type.has(ty)));
-
-        // Official Filter
+            (Array.isArray(recTags.record_type) && recTags.record_type.some(ty => activeFilters.type.has(ty)));
         const officialMatch = activeFilters.official.size === 0 ||
-            (t.official_flag && t.official_flag.some(of => activeFilters.official.has(of)));
-
-        // Difficulty Filter
+            (Array.isArray(recTags.official_flag) && recTags.official_flag.some(of => activeFilters.official.has(of)));
         const diffMatch = activeFilters.difficulty.size === 0 ||
             (record.difficulty && activeFilters.difficulty.has(record.difficulty));
-
-        // Cost Filter
         const costMatch = activeFilters.cost.size === 0 ||
             (record.cost && activeFilters.cost.has(record.cost));
-
-        // Language Filter
         const languageMatch = activeFilters.language.size === 0 ||
             (record.language && activeFilters.language.has(record.language));
 
@@ -663,23 +810,20 @@ function applyFiltersAndRender() {
     const sortOrder = DOM.sortSelect.value;
     if (sortOrder !== 'relevance') {
         results.sort((a, b) => {
-            const dateA = new Date(a.date_added || 0);
-            const dateB = new Date(b.date_added || 0);
+            const dateA = new Date(a.date_added || 0).getTime();
+            const dateB = new Date(b.date_added || 0).getTime();
             return sortOrder === 'newest' ? dateB - dateA : dateA - dateB;
         });
     }
 
-    // 4. Limit count (Last N items)
-    const limitStr = DOM.limitInput.value;
-    const limit = parseInt(limitStr);
-    if (!isNaN(limit) && limit > 0) {
+    // 4. Limit count
+    const limitStr = DOM.limitInput.value.trim();
+    const limit = parseInt(limitStr, 10);
+    if (!Number.isNaN(limit) && limit > 0) {
         results = results.slice(0, limit);
     }
 
-    const showFavs = DOM.showFavoritesBtn && DOM.showFavoritesBtn.dataset.active === 'true';
     updateURL(query, sortOrder, limitStr, showFavs);
-
-    // Render resulting data
     renderRecords(results);
 }
 
@@ -687,39 +831,37 @@ function applyFiltersAndRender() {
 function loadStateFromURL() {
     const params = new URLSearchParams(window.location.search);
 
-    // Search
     if (params.has('q')) {
         DOM.searchInput.value = params.get('q');
     }
-    // Sort
     if (params.has('sort')) {
-        DOM.sortSelect.value = params.get('sort');
+        const sortVal = params.get('sort');
+        if (['relevance', 'newest', 'oldest'].includes(sortVal)) {
+            DOM.sortSelect.value = sortVal;
+        }
+    } else if (DOM.searchInput.value.trim()) {
+        DOM.sortSelect.value = 'relevance';
     }
-    // Limit
     if (params.has('limit')) {
         DOM.limitInput.value = params.get('limit');
     }
-    // Favorites
-    if (params.has('fav') && params.get('fav') === 'true' && DOM.showFavoritesBtn) {
+    if (params.get('fav') === 'true' && DOM.showFavoritesBtn) {
         DOM.showFavoritesBtn.dataset.active = 'true';
+        DOM.showFavoritesBtn.setAttribute('aria-pressed', 'true');
         DOM.showFavoritesBtn.classList.remove('secondary-btn');
         DOM.showFavoritesBtn.classList.add('primary-btn');
     }
 
-    // Tags
     const categories = ['machine', 'tool', 'type', 'official', 'difficulty', 'cost', 'language'];
     categories.forEach(cat => {
         if (params.has('inc_' + cat)) {
-            const vals = params.get('inc_' + cat).split('|');
-            vals.forEach(v => activeFilters[cat].add(v));
+            params.get('inc_' + cat).split('|').filter(Boolean).forEach(v => activeFilters[cat].add(v));
         }
         if (params.has('exc_' + cat)) {
-            const vals = params.get('exc_' + cat).split('|');
-            vals.forEach(v => excludedFilters[cat].add(v));
+            params.get('exc_' + cat).split('|').filter(Boolean).forEach(v => excludedFilters[cat].add(v));
         }
     });
 
-    // Update the UI buttons to reflect the loaded state
     document.querySelectorAll('.tag-filters button.filter-btn').forEach(btn => {
         const cat = btn.dataset.category;
         const val = btn.dataset.value;
@@ -753,144 +895,220 @@ function updateURL(query, sortOrder, limitStr, showFavs) {
     window.history.replaceState(null, '', newUrl);
 }
 
-// Rendering Logic
-function renderRecords(records) {
-    const t = translations[currentLang] || translations['en'] || {};
-    const itemsFoundTxt = t.ui_items_found || "items found";
-    const itemFoundTxt = t.ui_item_found || "item found";
-    const contentAuthorTxt = t.ui_content_author || "Content Author:";
-    const addedTxt = t.ui_added || "Added:";
-    const viewResourceTxt = t.ui_view_resource || "View Resource";
-    DOM.resultCount.textContent = `${records.length} ${records.length !== 1 ? itemsFoundTxt : itemFoundTxt}`;
-    DOM.recordsContainer.innerHTML = '';
+function createLinkIconSvg() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
 
-    const savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    const path1 = document.createElementNS(svgNS, 'path');
+    path1.setAttribute('d', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71');
+    const path2 = document.createElementNS(svgNS, 'path');
+    path2.setAttribute('d', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71');
+
+    svg.appendChild(path1);
+    svg.appendChild(path2);
+    return svg;
+}
+
+function createTagSpan(text, extraClass = '') {
+    const span = document.createElement('span');
+    span.className = extraClass ? `tag ${extraClass}` : 'tag';
+    span.textContent = text;
+    return span;
+}
+
+// XSS-Safe DOM Rendering Logic (ZERO innerHTML)
+function renderRecords(records) {
+    const itemsFoundTxt = t('ui_items_found', 'items found');
+    const itemFoundTxt = t('ui_item_found', 'item found');
+    const contentAuthorTxt = t('ui_content_author', 'Content Author:');
+    const addedTxt = t('ui_added', 'Added:');
+    const viewResourceTxt = t('ui_view_resource', 'View Resource');
+    const toggleFavLabel = t('ui_aria_toggle_favorite', 'Toggle favorite');
+    const copyLinkLabel = t('ui_aria_copy_link', 'Copy direct share link');
+
+    DOM.resultCount.textContent = `${records.length} ${records.length !== 1 ? itemsFoundTxt : itemFoundTxt}`;
+    DOM.recordsContainer.replaceChildren();
+
+    const savedFavorites = new Set(readFavorites());
 
     if (records.length === 0) {
-        DOM.recordsContainer.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: var(--secondary-text);">No matching records found.</p>';
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'empty-state';
+        emptyEl.textContent = t('ui_no_results', 'No matching resources found. Try adjusting your search or clearing filters.');
+        DOM.recordsContainer.appendChild(emptyEl);
         return;
     }
+
+    const fragment = document.createDocumentFragment();
 
     records.forEach(record => {
         const card = document.createElement('article');
         card.className = 'card';
-        card.id = record.id;
+        card.id = String(record.id || '');
 
-        // Generate Tags HTML
-        let tagsHtml = '';
-        const t = record.tags || {};
+        // Card Header
+        const header = document.createElement('div');
+        header.className = 'card-header';
 
-        if (t.machine_type) t.machine_type.forEach(tag => tagsHtml += `<span class="tag machine">${tag}</span>`); // Do not translate
-        if (t.machine_tool_type) t.machine_tool_type.forEach(tag => tagsHtml += `<span class="tag tool">${getTranslatedTag(tag, 'tool')}</span>`);
-        if (t.record_type) t.record_type.forEach(tag => tagsHtml += `<span class="tag type">${getTranslatedTag(tag, 'type')}</span>`);
+        const h3 = document.createElement('h3');
+        h3.className = 'card-title';
 
-        if (t.official_flag) {
-            t.official_flag.forEach(tag => {
-                let tagClass = tag === 'UNOFFICIAL' ? 'unofficial' : tag.toLowerCase(); // it'll be 'official' or 'unofficial'
-                tagsHtml += `<span class="tag ${tagClass}">${getTranslatedTag(tag, 'official')}</span>`;
-            });
-        }
+        const isFav = savedFavorites.has(record.id);
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = isFav ? 'favorite-btn is-active' : 'favorite-btn';
+        favBtn.dataset.id = String(record.id || '');
+        favBtn.setAttribute('aria-label', toggleFavLabel);
+        favBtn.setAttribute('title', toggleFavLabel);
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        favBtn.textContent = '★';
+        favBtn.addEventListener('click', () => toggleFavorite(favBtn));
+        h3.appendChild(favBtn);
 
-        if (record.difficulty && record.difficulty !== 'N/A') tagsHtml += `<span class="tag difficulty">${getTranslatedTag(record.difficulty, 'difficulty')}</span>`;
-        if (record.cost && record.cost !== 'N/A') tagsHtml += `<span class="tag cost">${getTranslatedTag(record.cost, 'cost')}</span>`;
-        if (record.language && record.language !== 'N/A') tagsHtml += `<span class="tag language">${getTranslatedTag(record.language, 'language')}</span>`;
+        const titleAnchor = document.createElement('a');
+        titleAnchor.href = `#${encodeURIComponent(String(record.id || ''))}`;
+        titleAnchor.textContent = String(record.title || '');
+        h3.appendChild(titleAnchor);
 
-        if (t.free_tags) t.free_tags.forEach(tag => tagsHtml += `<span class="tag">${tag}</span>`); // Typically untranslated
-
-        // Generate Buttons HTML
-        let buttonsHtml = `<a href="${ensureAbsoluteUrl(record.original_link)}" class="btn primary-btn" target="_blank" rel="noopener noreferrer">${viewResourceTxt}</a>`;
-        if (record.extra_buttons) {
-            record.extra_buttons.forEach(btn => {
-                buttonsHtml += `<a href="${ensureAbsoluteUrl(btn.link)}" class="btn secondary-btn" target="_blank" rel="noopener noreferrer">${btn.label}</a>`;
-            });
-        }
-
-        let descHtml = '';
-        if (record.description) {
-            // Use marked.js to render markdown properly
-            const parsedHtml = marked.parse(record.description);
-            // Wrap the rendered markdown inside a container so we can control child tag margins via CSS
-            descHtml = `<div class="card-description" style="color: var(--secondary-text);">${parsedHtml}</div>`;
-        }
-
-        // Deep link anchoring
-        const anchorLink = `#${record.id}`;
-
-        const isFav = savedFavorites.includes(record.id);
-        const starClass = isFav ? 'favorite-btn is-active' : 'favorite-btn';
-
-        card.innerHTML = `
-                <div class="card-header">
-                    <h3 class="card-title">
-                        <button class="${starClass}" data-id="${record.id}" aria-label="Toggle Favorite" title="Bookmark this item">★</button>
-                        <a href="${anchorLink}">${record.title}</a>
-                        <button class="copy-link-btn" data-link="${window.location.origin}/r/${record.id}/" aria-label="Copy Share Link" title="Copy Share Link">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-                        </button>
-                    </h3>
-                    <div class="card-meta">
-                        ${contentAuthorTxt} <a href="${ensureAbsoluteUrl(record.author_link)}" target="_blank" rel="noopener noreferrer">${record.author_name}</a> | ${addedTxt} ${record.date_added}
-                    </div>
-                </div>
-            ${descHtml}
-            <div class="card-footer">
-                <div class="card-tags">
-                    ${tagsHtml}
-                </div>
-                <div class="card-actions">
-                    ${buttonsHtml}
-                </div>
-            </div>
-        `;
-
-        DOM.recordsContainer.appendChild(card);
-    });
-
-    // Attach standard listeners to favorite buttons
-    document.querySelectorAll('.favorite-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => toggleFavorite(e.currentTarget));
-    });
-
-    // Attach listeners to copy link buttons
-    document.querySelectorAll('.copy-link-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            const link = btn.dataset.link;
-
-            const triggerSuccess = () => {
-                const originalHtml = btn.innerHTML;
-                btn.innerHTML = '<span style="font-size:1.1rem;color:green;font-weight:bold;">&#x2713;</span>';
+        const shareUrl = `${window.location.origin}/r/${encodeURIComponent(String(record.id || ''))}/`;
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-link-btn';
+        copyBtn.dataset.link = shareUrl;
+        copyBtn.setAttribute('aria-label', copyLinkLabel);
+        copyBtn.setAttribute('title', copyLinkLabel);
+        copyBtn.appendChild(createLinkIconSvg());
+        copyBtn.addEventListener('click', () => {
+            copyTextToClipboard(shareUrl, () => {
+                copyBtn.replaceChildren();
+                const check = document.createElement('span');
+                check.className = 'copy-link-check';
+                check.textContent = '✓';
+                copyBtn.appendChild(check);
                 setTimeout(() => {
-                    btn.innerHTML = originalHtml;
+                    copyBtn.replaceChildren(createLinkIconSvg());
                 }, 2000);
-            };
-
-            // Use modern clipboard API if available
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(link).then(triggerSuccess).catch(err => console.error('Failed to copy link: ', err));
-            } else {
-                const textArea = document.createElement("textarea");
-                textArea.value = link;
-                textArea.style.position = "fixed";
-                textArea.style.left = "-999999px";
-                textArea.style.top = "-999999px";
-                document.body.appendChild(textArea);
-                textArea.focus();
-                textArea.select();
-                try {
-                    document.execCommand('copy');
-                    triggerSuccess();
-                } catch (err) {
-                    console.error('Fallback clipboard copy failed', err);
-                }
-                document.body.removeChild(textArea);
-            }
+            });
         });
+        h3.appendChild(copyBtn);
+        header.appendChild(h3);
+
+        // Card Meta (Author + Date)
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+        meta.appendChild(document.createTextNode(`${contentAuthorTxt} `));
+
+        const safeAuthorUrl = safeExternalUrl(record.author_link);
+        const authorName = String(record.author_name || '');
+        if (safeAuthorUrl) {
+            const authorAnchor = document.createElement('a');
+            authorAnchor.href = safeAuthorUrl;
+            authorAnchor.target = '_blank';
+            authorAnchor.rel = 'noopener noreferrer';
+            authorAnchor.textContent = authorName;
+            meta.appendChild(authorAnchor);
+        } else {
+            meta.appendChild(document.createTextNode(authorName));
+        }
+
+        meta.appendChild(document.createTextNode(` | ${addedTxt} ${String(record.date_added || '')}`));
+        header.appendChild(meta);
+        card.appendChild(header);
+
+        // Pre-compiled Sanitized Description
+        if (record._descTemplate) {
+            const descDiv = document.createElement('div');
+            descDiv.className = 'card-description';
+            descDiv.appendChild(record._descTemplate.content.cloneNode(true));
+            card.appendChild(descDiv);
+        }
+
+        // Card Footer (Tags + Actions)
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+
+        const tagsDiv = document.createElement('div');
+        tagsDiv.className = 'card-tags';
+        const recTags = record.tags || {};
+
+        if (Array.isArray(recTags.machine_type)) {
+            recTags.machine_type.forEach(tag => tagsDiv.appendChild(createTagSpan(getTranslatedTag(tag, 'machine'), 'machine')));
+        }
+        if (Array.isArray(recTags.machine_tool_type)) {
+            recTags.machine_tool_type.forEach(tag => tagsDiv.appendChild(createTagSpan(getTranslatedTag(tag, 'tool'), 'tool')));
+        }
+        if (Array.isArray(recTags.record_type)) {
+            recTags.record_type.forEach(tag => tagsDiv.appendChild(createTagSpan(getTranslatedTag(tag, 'type'), 'type')));
+        }
+        if (Array.isArray(recTags.official_flag)) {
+            recTags.official_flag.forEach(tag => {
+                const cls = tag === 'UNOFFICIAL' ? 'unofficial' : 'official';
+                tagsDiv.appendChild(createTagSpan(getTranslatedTag(tag, 'official'), cls));
+            });
+        }
+        if (record.difficulty && record.difficulty !== 'N/A') {
+            tagsDiv.appendChild(createTagSpan(getTranslatedTag(record.difficulty, 'difficulty'), 'difficulty'));
+        }
+        if (record.cost && record.cost !== 'N/A') {
+            tagsDiv.appendChild(createTagSpan(getTranslatedTag(record.cost, 'cost'), 'cost'));
+        }
+        if (record.language && record.language !== 'N/A') {
+            tagsDiv.appendChild(createTagSpan(getTranslatedTag(record.language, 'language'), 'language'));
+        }
+        if (Array.isArray(recTags.free_tags)) {
+            recTags.free_tags.forEach(tag => tagsDiv.appendChild(createTagSpan(String(tag))));
+        }
+
+        footer.appendChild(tagsDiv);
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'card-actions';
+
+        const safeOrigUrl = safeExternalUrl(record.original_link);
+        if (safeOrigUrl) {
+            const primaryLink = document.createElement('a');
+            primaryLink.href = safeOrigUrl;
+            primaryLink.className = 'btn primary-btn';
+            primaryLink.target = '_blank';
+            primaryLink.rel = 'noopener noreferrer';
+            primaryLink.textContent = viewResourceTxt;
+            actionsDiv.appendChild(primaryLink);
+        }
+
+        if (Array.isArray(record.extra_buttons)) {
+            record.extra_buttons.forEach(btn => {
+                const safeExtraUrl = safeExternalUrl(btn && btn.link);
+                if (!safeExtraUrl) return;
+                const extraLink = document.createElement('a');
+                extraLink.href = safeExtraUrl;
+                extraLink.className = 'btn secondary-btn';
+                extraLink.target = '_blank';
+                extraLink.rel = 'noopener noreferrer';
+                extraLink.textContent = String(btn.label || '');
+                actionsDiv.appendChild(extraLink);
+            });
+        }
+
+        footer.appendChild(actionsDiv);
+        card.appendChild(footer);
+        fragment.appendChild(card);
     });
+
+    DOM.recordsContainer.appendChild(fragment);
 }
 
 function toggleFavorite(btnElement) {
     const id = btnElement.dataset.id;
-    let savedFavorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+    let savedFavorites = readFavorites();
 
     if (savedFavorites.includes(id)) {
         savedFavorites = savedFavorites.filter(f => f !== id);
@@ -914,11 +1132,11 @@ function simulateClickAnimation(element, callback) {
     const originalTransition = element.style.transition;
     const originalTransform = element.style.transform;
     const originalFilter = element.style.filter;
-    
+
     element.style.transition = 'transform 0.15s ease-in-out, filter 0.15s ease-in-out';
     element.style.transform = 'scale(0.9)';
     element.style.filter = 'brightness(0.8)';
-    
+
     setTimeout(() => {
         element.style.transform = originalTransform;
         element.style.filter = originalFilter;
@@ -936,7 +1154,6 @@ function simulateTypewriting(inputElement, text, callback) {
     const interval = setInterval(() => {
         inputElement.value += text.charAt(i);
         i++;
-        // Trigger input event so filters update dynamically
         inputElement.dispatchEvent(new Event('input', { bubbles: true }));
         if (i >= text.length) {
             clearInterval(interval);
@@ -951,46 +1168,40 @@ function showTourPrompt() {
         initTour();
         return;
     }
-    
-    // Quick fade in
-    overlay.style.display = 'flex';
-    overlay.style.opacity = '0';
-    setTimeout(() => overlay.style.opacity = '1', 50);
-    
-    document.getElementById('tour-prompt-skip').onclick = () => {
-        overlay.style.display = 'none';
-        localStorage.setItem('awesomeTourCompleted', 'true');
-    };
-    
-    document.getElementById('tour-prompt-take').onclick = () => {
-        overlay.style.display = 'none';
-        
-        // Remember current URL
-        const originalUrl = window.location.href;
-        localStorage.setItem('awesomeTourReturnUrl', originalUrl);
-        
-        // Clear parameters for tour
-        window.history.replaceState(null, '', window.location.pathname);
-        clearAllFilters();
-        
-        // Start tour
-        initTour();
-    };
+
+    overlay.hidden = false;
+
+    const skipBtn = document.getElementById('tour-prompt-skip');
+    const takeBtn = document.getElementById('tour-prompt-take');
+
+    if (skipBtn) {
+        skipBtn.onclick = () => {
+            overlay.hidden = true;
+            localStorage.setItem('awesomeTourCompleted', 'true');
+        };
+    }
+
+    if (takeBtn) {
+        takeBtn.onclick = () => {
+            overlay.hidden = true;
+            localStorage.setItem('awesomeTourReturnUrl', window.location.href);
+            window.history.replaceState(null, '', window.location.pathname);
+            clearAllFilters();
+            initTour();
+        };
+    }
 }
 
 function initTour() {
-    if (!window.driver) return; // safety net if CDN failed
-
-    const dict = translations[currentLang] || translations['en'] || {};
-    const t = (key) => dict[key] || key;
+    if (!window.driver) return;
 
     const driverObj = window.driver.js.driver({
         showProgress: true,
         showButtons: ['next', 'previous', 'close'],
-        nextBtnText: t('tour_btn_next'),
-        prevBtnText: t('tour_btn_prev'),
-        doneBtnText: t('tour_btn_done'),
-        closeBtnText: t('tour_btn_skip') || 'Skip',
+        nextBtnText: t('tour_btn_next', 'Next →'),
+        prevBtnText: t('tour_btn_prev', '← Back'),
+        doneBtnText: t('tour_btn_done', 'Got it!'),
+        closeBtnText: t('tour_btn_skip', 'Skip'),
         onHighlighted: () => {
             if (driverObj) {
                 const state = driverObj.getState();
@@ -1007,16 +1218,25 @@ function initTour() {
             const returnUrl = localStorage.getItem('awesomeTourReturnUrl');
             if (returnUrl) {
                 localStorage.removeItem('awesomeTourReturnUrl');
-                
-                const dict = translations[currentLang] || translations['en'] || {};
-                const t = (key) => dict[key] || key;
-                
+                // Validate same-origin return URL before redirecting
+                try {
+                    const parsedReturn = new URL(returnUrl, window.location.origin);
+                    if (parsedReturn.origin !== window.location.origin) return;
+                } catch {
+                    return;
+                }
+
                 const overlay = document.createElement('div');
                 overlay.className = 'modal-overlay';
                 overlay.style.zIndex = '9999';
-                overlay.innerHTML = `<div class="modal-content"><p>${t('tour_return_msg') || 'Taking you back to the link information you came for...'}</p></div>`;
+                const box = document.createElement('div');
+                box.className = 'modal-content';
+                const msg = document.createElement('p');
+                msg.textContent = t('tour_return_msg', 'Taking you back to the link information you came for...');
+                box.appendChild(msg);
+                overlay.appendChild(box);
                 document.body.appendChild(overlay);
-                
+
                 setTimeout(() => {
                     window.location.href = returnUrl;
                 }, 1500);
@@ -1037,7 +1257,7 @@ function initTour() {
                 popover: {
                     title: t('tour_step2_title'),
                     description: t('tour_step2_desc'),
-                    side: "bottom", 
+                    side: 'bottom',
                     align: 'start'
                 },
                 onHighlightStarted: () => {
@@ -1048,18 +1268,18 @@ function initTour() {
             {
                 element: '#result-count',
                 popover: {
-                    title: t('tour_step2b_title') || 'Instant Results',
-                    description: t('tour_step2b_desc') || 'The list updates instantly, showing exactly how many records match.',
-                    side: "bottom", 
+                    title: t('tour_step2b_title'),
+                    description: t('tour_step2b_desc'),
+                    side: 'bottom',
                     align: 'start'
                 }
             },
             {
                 element: '#paxx12-firmware-for-snapmaerk-u1-7',
                 popover: {
-                    title: t('tour_step2c_title') || 'Match Found',
-                    description: t('tour_step2c_desc') || 'Here is the closest match to our search query!',
-                    side: "top", 
+                    title: t('tour_step2c_title'),
+                    description: t('tour_step2c_desc'),
+                    side: 'top',
                     align: 'start'
                 }
             },
@@ -1068,21 +1288,20 @@ function initTour() {
                 popover: {
                     title: t('tour_step3_title'),
                     description: t('tour_step3_desc'),
-                    side: "bottom", 
+                    side: 'bottom',
                     align: 'start'
                 },
                 onPrevClick: () => {
                     clearAllFilters();
                     DOM.searchInput.value = 'PAXX12';
+                    hadSearchQuery = true;
+                    DOM.sortSelect.value = 'relevance';
                     applyFiltersAndRender();
                     driverObj.movePrevious();
                 },
                 onHighlightStarted: () => {
-                    // IDEMPOTENCY & SCROLL JUMP FIX
-                    // Call clearAllFilters() directly. Using DOM.clearFiltersBtn.click() fires a literal href="#" anchor event, snapping the window to the top.
                     clearAllFilters();
                     window.scrollTo(0, 0);
-                    
                     setTimeout(() => {
                         const u1Btn = document.querySelector('#filter-machine button[data-value="U1"]');
                         if (u1Btn && !u1Btn.classList.contains('included')) {
@@ -1096,11 +1315,10 @@ function initTour() {
                 popover: {
                     title: t('tour_step4_title'),
                     description: t('tour_step4_desc'),
-                    side: "bottom", 
+                    side: 'bottom',
                     align: 'start'
                 },
                 onHighlightStarted: () => {
-                    // Idempotent reset for back-button compatibility
                     clearAllFilters();
                     window.scrollTo(0, 0);
                     const u1Btn = document.querySelector('#filter-machine button[data-value="U1"]');
@@ -1119,7 +1337,7 @@ function initTour() {
                 popover: {
                     title: t('tour_step5_title'),
                     description: t('tour_step5_desc'),
-                    side: "bottom", 
+                    side: 'bottom',
                     align: 'start'
                 },
                 onHighlightStarted: () => {
@@ -1133,18 +1351,16 @@ function initTour() {
                     const machineBtns = document.querySelectorAll('#filter-machine .filter-btn');
                     let delay = 300;
                     machineBtns.forEach(btn => {
-                        if (btn.dataset.value !== 'U1') {
-                            if (!btn.classList.contains('excluded')) {
-                                setTimeout(() => {
-                                    simulateClickAnimation(btn, () => {
-                                        btn.click(); // Select
-                                        setTimeout(() => {
-                                            simulateClickAnimation(btn, () => btn.click()); // Exclude
-                                        }, 200);
-                                    });
-                                }, delay);
-                                delay += 550; // Delay to accommodate double-click animation duration
-                            }
+                        if (btn.dataset.value !== 'U1' && !btn.classList.contains('excluded')) {
+                            setTimeout(() => {
+                                simulateClickAnimation(btn, () => {
+                                    btn.click();
+                                    setTimeout(() => {
+                                        simulateClickAnimation(btn, () => btn.click());
+                                    }, 200);
+                                });
+                            }, delay);
+                            delay += 550;
                         }
                     });
                 }
@@ -1152,18 +1368,18 @@ function initTour() {
             {
                 element: '#paxx12-firmware-for-snapmaerk-u1-7',
                 popover: {
-                    title: t('tour_step5b_title') || 'Finding with Tags',
-                    description: t('tour_step5b_desc') || 'By combining inclusions and exclusions, we have isolated the exact same PAXX12 firmware record without typing!',
-                    side: "top", 
+                    title: t('tour_step5b_title'),
+                    description: t('tour_step5b_desc'),
+                    side: 'top',
                     align: 'start'
                 }
             },
             {
                 element: '#paxx12-firmware-for-snapmaerk-u1-7 .favorite-btn',
                 popover: {
-                    title: t('tour_step6_title') || 'Save Favorites',
-                    description: t('tour_step6_desc') || 'Click the ★ on any resource to securely save it to your local device.',
-                    side: "top", 
+                    title: t('tour_step6_title'),
+                    description: t('tour_step6_desc'),
+                    side: 'top',
                     align: 'start'
                 },
                 onHighlightStarted: () => {
@@ -1178,9 +1394,9 @@ function initTour() {
             {
                 element: '#show-favorites',
                 popover: {
-                    title: t('tour_step6b_title') || 'View Favorites',
-                    description: t('tour_step6b_desc') || "Then, click '★ Show Favorites' up here to filter the entire list down to just your saved items.",
-                    side: "bottom", 
+                    title: t('tour_step6b_title'),
+                    description: t('tour_step6b_desc'),
+                    side: 'bottom',
                     align: 'start'
                 },
                 onPrevClick: () => {
@@ -1194,10 +1410,8 @@ function initTour() {
                 onHighlightStarted: () => {
                     const fwBtn = document.querySelector('#filter-type button[data-value="FIRMWARE"]');
                     if (fwBtn && fwBtn.classList.contains('included')) {
-                        // Ensure we use internal method to avoid href="#" window jump backwards
-                        clearAllFilters(); 
+                        clearAllFilters();
                     }
-
                     setTimeout(() => {
                         if (DOM.showFavoritesBtn.dataset.active !== 'true') {
                             simulateClickAnimation(DOM.showFavoritesBtn, () => DOM.showFavoritesBtn.click());
@@ -1210,7 +1424,7 @@ function initTour() {
                 popover: {
                     title: t('tour_step7_title'),
                     description: t('tour_step7_desc'),
-                    side: "bottom", 
+                    side: 'bottom',
                     align: 'start'
                 },
                 onHighlightStarted: () => {
@@ -1226,7 +1440,7 @@ function initTour() {
                 popover: {
                     title: t('tour_step8_title'),
                     description: t('tour_step8_desc'),
-                    side: "top", 
+                    side: 'top',
                     align: 'start'
                 },
                 onHighlightStarted: () => {
@@ -1239,9 +1453,9 @@ function initTour() {
             {
                 element: '#clear-filters',
                 popover: {
-                    title: t('tour_step9_title') || 'Clear Filters',
-                    description: t('tour_step9_desc') || "You can quickly reset your view and see all resources by clicking 'Clear All Filters'. Enjoy exploring the list!",
-                    side: "bottom",
+                    title: t('tour_step9_title'),
+                    description: t('tour_step9_desc'),
+                    side: 'bottom',
                     align: 'start'
                 },
                 onPrevClick: () => {
@@ -1254,7 +1468,6 @@ function initTour() {
                 onHighlightStarted: () => {
                     setTimeout(() => {
                         if (DOM.clearFiltersBtn) {
-                            // Call internal clearAllFilters() instead of .click() to prevent href="#" native window jumps
                             simulateClickAnimation(DOM.clearFiltersBtn, () => {
                                 clearAllFilters();
                                 setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 2000);
@@ -1267,6 +1480,702 @@ function initTour() {
     });
 
     driverObj.drive();
+}
+
+// =========================================================================
+// Non-GitHub Resource Submission Modal (POST /api/submit)
+// =========================================================================
+
+const submitModalState = {
+    initialized: false,
+    submitting: false,
+    turnstileSiteKey: '',
+    turnstileScriptLoaded: false,
+    turnstileWidgetId: null,
+    turnstileToken: ''
+};
+
+const API_FIELD_TO_DOM = {
+    title: { inputId: 'submit-title', errorId: 'submit-title-error' },
+    description: { inputId: 'submit-description', errorId: 'submit-description-error' },
+    original_link: { inputId: 'submit-original-link', errorId: 'submit-original-link-error' },
+    author_name: { inputId: 'submit-author-name', errorId: 'submit-author-name-error' },
+    author_link: { inputId: 'submit-author-link', errorId: 'submit-author-link-error' },
+    extra_button_1_label: { inputId: 'submit-extra-label', errorId: 'submit-extra-label-error', detailsId: 'submit-extra-details' },
+    extra_button_1_link: { inputId: 'submit-extra-link', errorId: 'submit-extra-link-error', detailsId: 'submit-extra-details' },
+    machine_model: { fieldsetId: 'submit-fieldset-machine', errorId: 'submit-machine-error' },
+    machine_tool_type: { fieldsetId: 'submit-fieldset-tool', errorId: 'submit-tool-error' },
+    category: { fieldsetId: 'submit-fieldset-category', errorId: 'submit-category-error' },
+    language: { inputId: 'submit-language', errorId: 'submit-language-error' },
+    difficulty: { inputId: 'submit-difficulty', errorId: 'submit-difficulty-error' },
+    cost: { inputId: 'submit-cost', errorId: 'submit-cost-error' },
+    free_tags: { inputId: 'submit-free-tags', errorId: 'submit-free-tags-error' },
+    turnstileToken: { errorId: 'submit-turnstile-error' }
+};
+
+function getTurnstileSiteKey() {
+    const meta = document.querySelector('meta[name="turnstile-sitekey"]');
+    return meta ? (meta.getAttribute('content') || '').trim() : '';
+}
+
+function getEffectiveTheme() {
+    const explicit = document.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getTurnstileLanguage() {
+    if (currentLang === 'en-pirate') return 'en';
+    if (currentLang === 'zh-hk') return 'zh-tw';
+    return currentLang;
+}
+
+function populateCheckboxPillGroup(containerId, fieldName, values, category) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.replaceChildren();
+
+    values.forEach((val, idx) => {
+        const label = document.createElement('label');
+        label.className = 'checkbox-pill';
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.name = fieldName;
+        input.value = val;
+        input.id = `${containerId}-${idx}`;
+        const textSpan = document.createElement('span');
+        textSpan.textContent = getTranslatedTag(val, category);
+        label.appendChild(input);
+        label.appendChild(textSpan);
+        container.appendChild(label);
+    });
+}
+
+function populateSelectControl(selectId, values, category, includeOptional, defaultValue) {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+    select.replaceChildren();
+
+    if (includeOptional) {
+        const blankOpt = document.createElement('option');
+        blankOpt.value = '';
+        blankOpt.textContent = t('submit_field_select_optional', 'Not specified');
+        select.appendChild(blankOpt);
+    }
+
+    values.forEach(val => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = getTranslatedTag(val, category);
+        select.appendChild(opt);
+    });
+
+    if (defaultValue && values.includes(defaultValue)) {
+        select.value = defaultValue;
+    } else if (!includeOptional && values.length > 0) {
+        select.value = values.includes('EN') ? 'EN' : values[0];
+    }
+}
+
+function setFieldError(apiField, message) {
+    const map = API_FIELD_TO_DOM[apiField];
+    if (!map) return;
+
+    const errEl = document.getElementById(map.errorId);
+    if (errEl) {
+        if (message) {
+            errEl.textContent = message;
+            errEl.hidden = false;
+        } else {
+            errEl.textContent = '';
+            errEl.hidden = true;
+        }
+    }
+
+    if (map.detailsId && message) {
+        const detailsEl = document.getElementById(map.detailsId);
+        if (detailsEl) detailsEl.open = true;
+    }
+
+    if (map.inputId) {
+        const input = document.getElementById(map.inputId);
+        if (input) {
+            input.setAttribute('aria-invalid', message ? 'true' : 'false');
+            const existing = (input.getAttribute('aria-describedby') || '')
+                .split(/\s+/)
+                .filter(id => id && id !== map.errorId);
+            if (message) existing.push(map.errorId);
+            if (existing.length > 0) {
+                input.setAttribute('aria-describedby', existing.join(' '));
+            } else {
+                input.removeAttribute('aria-describedby');
+            }
+        }
+    }
+
+    if (map.fieldsetId) {
+        const fs = document.getElementById(map.fieldsetId);
+        if (fs) fs.classList.toggle('is-invalid', Boolean(message));
+    }
+}
+
+function clearAllSubmitErrors() {
+    Object.keys(API_FIELD_TO_DOM).forEach(field => setFieldError(field, ''));
+    if (DOM.submitAlert) {
+        DOM.submitAlert.textContent = '';
+        DOM.submitAlert.hidden = true;
+    }
+}
+
+function showSubmitAlert(message) {
+    if (!DOM.submitAlert) return;
+    DOM.submitAlert.textContent = message;
+    DOM.submitAlert.hidden = false;
+}
+
+function focusFieldByKey(apiField) {
+    const map = API_FIELD_TO_DOM[apiField];
+    if (!map) return;
+    if (map.inputId) {
+        const el = document.getElementById(map.inputId);
+        if (el) {
+            el.focus();
+            return;
+        }
+    }
+    if (map.fieldsetId) {
+        const firstInput = document.querySelector(`#${map.fieldsetId} input`);
+        if (firstInput) firstInput.focus();
+    }
+}
+
+function parseFreeTags(raw) {
+    if (!raw || !raw.trim()) return [];
+    return raw.split(',').map(tag => tag.trim()).filter(Boolean);
+}
+
+function validateSubmitField(apiField) {
+    const form = DOM.submitForm;
+    if (!form) return true;
+
+    const getVal = id => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+    };
+
+    switch (apiField) {
+        case 'title': {
+            const v = getVal('submit-title');
+            if (v.length < 3 || v.length > 140) {
+                setFieldError('title', t('submit_error_title_len', 'Enter a title between 3 and 140 characters.'));
+                return false;
+            }
+            setFieldError('title', '');
+            return true;
+        }
+        case 'description': {
+            const v = getVal('submit-description');
+            if (v.length < 10 || v.length > 500) {
+                setFieldError('description', t('submit_error_desc_len', 'Enter a description between 10 and 500 characters.'));
+                return false;
+            }
+            setFieldError('description', '');
+            return true;
+        }
+        case 'original_link': {
+            const v = getVal('submit-original-link');
+            if (!safeExternalUrl(v) || v.length > 500) {
+                setFieldError('original_link', t('submit_error_url', 'Enter a valid public link starting with https:// or http://.'));
+                return false;
+            }
+            setFieldError('original_link', '');
+            return true;
+        }
+        case 'author_name': {
+            const v = getVal('submit-author-name');
+            if (v.length < 1 || v.length > 100) {
+                setFieldError('author_name', t('submit_error_author_name', 'Enter the author name (up to 100 characters).'));
+                return false;
+            }
+            setFieldError('author_name', '');
+            return true;
+        }
+        case 'author_link': {
+            const v = getVal('submit-author-link');
+            if (v && (!safeExternalUrl(v) || v.length > 500)) {
+                setFieldError('author_link', t('submit_error_url', 'Enter a valid public link starting with https:// or http://.'));
+                return false;
+            }
+            setFieldError('author_link', '');
+            return true;
+        }
+        case 'machine_model': {
+            const checked = form.querySelectorAll('input[name="machine_model"]:checked');
+            if (checked.length === 0) {
+                setFieldError('machine_model', t('submit_field_select_one_hint', 'Select at least one option.'));
+                return false;
+            }
+            setFieldError('machine_model', '');
+            return true;
+        }
+        case 'machine_tool_type': {
+            const checked = form.querySelectorAll('input[name="machine_tool_type"]:checked');
+            if (checked.length === 0) {
+                setFieldError('machine_tool_type', t('submit_field_select_one_hint', 'Select at least one option.'));
+                return false;
+            }
+            setFieldError('machine_tool_type', '');
+            return true;
+        }
+        case 'category': {
+            const checked = form.querySelectorAll('input[name="category"]:checked');
+            if (checked.length === 0) {
+                setFieldError('category', t('submit_field_select_one_hint', 'Select at least one option.'));
+                return false;
+            }
+            setFieldError('category', '');
+            return true;
+        }
+        case 'language': {
+            const v = getVal('submit-language');
+            if (!v || !TAGS.language.includes(v)) {
+                setFieldError('language', t('submit_field_select_one_hint', 'Select at least one option.'));
+                return false;
+            }
+            setFieldError('language', '');
+            return true;
+        }
+        case 'free_tags': {
+            const tags = parseFreeTags(getVal('submit-free-tags'));
+            if (tags.length > 10 || tags.some(tag => tag.length > 40)) {
+                setFieldError('free_tags', t('submit_error_free_tags', 'Enter at most 10 tags, each 40 characters or fewer.'));
+                return false;
+            }
+            setFieldError('free_tags', '');
+            return true;
+        }
+        case 'extra_button_1_label':
+        case 'extra_button_1_link': {
+            const lbl = getVal('submit-extra-label');
+            const lnk = getVal('submit-extra-link');
+            if (!lbl && !lnk) {
+                setFieldError('extra_button_1_label', '');
+                setFieldError('extra_button_1_link', '');
+                return true;
+            }
+            if ((lbl && !lnk) || (!lbl && lnk)) {
+                const pairMsg = t('submit_error_extra_pair', 'Enter both a button label and URL, or leave both blank.');
+                setFieldError('extra_button_1_label', !lbl ? pairMsg : '');
+                setFieldError('extra_button_1_link', !lnk ? pairMsg : '');
+                return false;
+            }
+            if (lbl.length > 60) {
+                setFieldError('extra_button_1_label', t('submit_error_extra_pair', 'Enter both a button label and URL, or leave both blank.'));
+                return false;
+            }
+            if (!safeExternalUrl(lnk) || lnk.length > 500) {
+                setFieldError('extra_button_1_label', '');
+                setFieldError('extra_button_1_link', t('submit_error_url', 'Enter a valid public link starting with https:// or http://.'));
+                return false;
+            }
+            setFieldError('extra_button_1_label', '');
+            setFieldError('extra_button_1_link', '');
+            return true;
+        }
+        default:
+            return true;
+    }
+}
+
+function updateDescCounter() {
+    const descEl = document.getElementById('submit-description');
+    const counterEl = document.getElementById('submit-desc-counter');
+    if (descEl && counterEl) {
+        counterEl.textContent = `${descEl.value.length} / 500`;
+    }
+}
+
+function resetTurnstileWidget() {
+    submitModalState.turnstileToken = '';
+    if (window.turnstile && submitModalState.turnstileWidgetId !== null) {
+        try {
+            window.turnstile.reset(submitModalState.turnstileWidgetId);
+        } catch (err) {
+            console.warn('Turnstile reset failed:', err);
+        }
+    }
+}
+
+function renderTurnstileWidget() {
+    if (!submitModalState.turnstileSiteKey || !DOM.submitTurnstileContainer || !window.turnstile) return;
+    if (submitModalState.turnstileWidgetId !== null) {
+        resetTurnstileWidget();
+        return;
+    }
+    DOM.submitTurnstileContainer.replaceChildren();
+    submitModalState.turnstileWidgetId = window.turnstile.render(DOM.submitTurnstileContainer, {
+        sitekey: submitModalState.turnstileSiteKey,
+        action: 'submit-resource',
+        theme: getEffectiveTheme(),
+        language: getTurnstileLanguage(),
+        callback: (token) => {
+            submitModalState.turnstileToken = token || '';
+            setFieldError('turnstileToken', '');
+        },
+        'expired-callback': () => {
+            submitModalState.turnstileToken = '';
+            setFieldError('turnstileToken', t('submit_turnstile_required', 'Complete the verification check before sending.'));
+        },
+        'error-callback': () => {
+            submitModalState.turnstileToken = '';
+            setFieldError('turnstileToken', t('submit_turnstile_error', 'Verification check failed to load. Reload or use the GitHub Issue template.'));
+        }
+    });
+}
+
+function ensureTurnstileLoaded() {
+    if (!submitModalState.turnstileSiteKey) return;
+    if (window.turnstile) {
+        renderTurnstileWidget();
+        return;
+    }
+    if (submitModalState.turnstileScriptLoaded) return;
+    submitModalState.turnstileScriptLoaded = true;
+
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', () => renderTurnstileWidget());
+    script.addEventListener('error', () => {
+        submitModalState.turnstileScriptLoaded = false;
+        setFieldError('turnstileToken', t('submit_turnstile_error', 'Verification check failed to load. Reload or use the GitHub Issue template.'));
+    });
+    document.head.appendChild(script);
+}
+
+function configureSubmitAvailability() {
+    const siteKey = getTurnstileSiteKey();
+    submitModalState.turnstileSiteKey = siteKey;
+    const isEnabled = Boolean(siteKey);
+
+    if (DOM.submitTurnstileWrapper) {
+        DOM.submitTurnstileWrapper.hidden = !isEnabled;
+    }
+    if (DOM.submitUnavailableNotice) {
+        DOM.submitUnavailableNotice.hidden = isEnabled;
+    }
+    if (DOM.submitSendBtn) {
+        DOM.submitSendBtn.disabled = !isEnabled;
+        if (!isEnabled) {
+            DOM.submitSendBtn.setAttribute('aria-describedby', 'submit-unavailable-notice');
+        } else {
+            DOM.submitSendBtn.removeAttribute('aria-describedby');
+        }
+    }
+}
+
+function resetSubmitModalView() {
+    if (!DOM.submitForm) return;
+    DOM.submitForm.reset();
+    DOM.submitForm.hidden = false;
+    if (DOM.submitDialogFooter) DOM.submitDialogFooter.hidden = false;
+    if (DOM.submitSuccessPanel) DOM.submitSuccessPanel.hidden = true;
+    clearAllSubmitErrors();
+    updateDescCounter();
+
+    const defaultLangTag = currentLang.toUpperCase();
+    const langSelect = document.getElementById('submit-language');
+    if (langSelect && TAGS.language.includes(defaultLangTag)) {
+        langSelect.value = defaultLangTag;
+    } else if (langSelect && TAGS.language.includes('EN')) {
+        langSelect.value = 'EN';
+    }
+
+    configureSubmitAvailability();
+    if (submitModalState.turnstileSiteKey) {
+        ensureTurnstileLoaded();
+    }
+}
+
+function openSubmitModal() {
+    if (!DOM.submitModal) return;
+    if (DOM.submitGithubLink) {
+        DOM.submitGithubLink.href = getLocalizedIssueTemplateUrl();
+    }
+    configureSubmitAvailability();
+    if (submitModalState.turnstileSiteKey) {
+        ensureTurnstileLoaded();
+    }
+    if (typeof DOM.submitModal.showModal === 'function') {
+        DOM.submitModal.showModal();
+    } else {
+        DOM.submitModal.setAttribute('open', '');
+    }
+    const firstInput = document.getElementById('submit-title');
+    if (firstInput && DOM.submitForm && !DOM.submitForm.hidden) {
+        firstInput.focus();
+    }
+}
+
+function closeSubmitModal() {
+    if (!DOM.submitModal) return;
+    if (typeof DOM.submitModal.close === 'function') {
+        DOM.submitModal.close();
+    } else {
+        DOM.submitModal.removeAttribute('open');
+    }
+}
+
+async function handleSubmitResource(e) {
+    e.preventDefault();
+    if (submitModalState.submitting || !submitModalState.turnstileSiteKey) return;
+
+    clearAllSubmitErrors();
+
+    const fieldsToCheck = [
+        'title',
+        'description',
+        'original_link',
+        'author_name',
+        'author_link',
+        'machine_model',
+        'machine_tool_type',
+        'category',
+        'language',
+        'free_tags',
+        'extra_button_1_label'
+    ];
+
+    let firstInvalid = null;
+    fieldsToCheck.forEach(field => {
+        if (!validateSubmitField(field) && !firstInvalid) {
+            firstInvalid = field;
+        }
+    });
+
+    if (!submitModalState.turnstileToken) {
+        setFieldError('turnstileToken', t('submit_turnstile_required', 'Complete the verification check before sending.'));
+        if (!firstInvalid) firstInvalid = 'turnstileToken';
+    }
+
+    if (firstInvalid) {
+        showSubmitAlert(`${t('submit_error_prefix', 'Your submission was not sent.')} ${t('submit_error_fix_fields', 'Check the highlighted fields and try again.')}`);
+        focusFieldByKey(firstInvalid);
+        return;
+    }
+
+    const getVal = id => {
+        const el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+    };
+    const getChecked = name =>
+        Array.from(DOM.submitForm.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value);
+
+    // Exact SubmitResourceRequest contract (strictly allow-listed keys; zero unknown keys)
+    const payload = {
+        locale: currentLang,
+        turnstileToken: submitModalState.turnstileToken,
+        website_hp: getVal('submit-website-hp'),
+        title: getVal('submit-title'),
+        description: getVal('submit-description'),
+        original_link: getVal('submit-original-link'),
+        author_name: getVal('submit-author-name'),
+        official: Boolean(document.getElementById('submit-official')?.checked),
+        machine_model: getChecked('machine_model'),
+        machine_tool_type: getChecked('machine_tool_type'),
+        category: getChecked('category'),
+        language: [getVal('submit-language')]
+    };
+
+    const authorLink = getVal('submit-author-link');
+    if (authorLink) payload.author_link = authorLink;
+
+    const extraLabel = getVal('submit-extra-label');
+    const extraLink = getVal('submit-extra-link');
+    if (extraLabel) payload.extra_button_1_label = extraLabel;
+    if (extraLink) payload.extra_button_1_link = extraLink;
+
+    const difficulty = getVal('submit-difficulty');
+    if (difficulty) payload.difficulty = difficulty;
+
+    const cost = getVal('submit-cost');
+    if (cost) payload.cost = cost;
+
+    const freeTags = parseFreeTags(getVal('submit-free-tags'));
+    if (freeTags.length > 0) payload.free_tags = freeTags;
+
+    submitModalState.submitting = true;
+    const prevWidth = DOM.submitSendBtn.style.minWidth;
+    DOM.submitSendBtn.style.minWidth = DOM.submitSendBtn.offsetWidth + 'px';
+    DOM.submitSendBtn.disabled = true;
+    DOM.submitSendBtn.setAttribute('aria-busy', 'true');
+    DOM.submitSendBtn.textContent = t('submit_btn_sending', 'Sending…');
+
+    try {
+        const response = await fetch('/api/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json, application/problem+json'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        let body = null;
+        try {
+            body = await response.json();
+        } catch {
+            body = null;
+        }
+
+        if (response.status === 201 && body && body.issueUrl && body.issueNumber) {
+            const safeIssueUrl = safeExternalUrl(body.issueUrl);
+            DOM.submitForm.hidden = true;
+            if (DOM.submitDialogFooter) DOM.submitDialogFooter.hidden = true;
+            if (DOM.submitSuccessPanel) DOM.submitSuccessPanel.hidden = false;
+
+            const successMsg = t(
+                'submit_success_body',
+                'Your resource has been logged as GitHub Issue #{number}. Track review status at the link below — no GitHub account required.'
+            ).replace('{number}', String(body.issueNumber));
+
+            if (DOM.submitSuccessMessage) {
+                DOM.submitSuccessMessage.textContent = successMsg;
+            }
+            if (DOM.submitSuccessLink) {
+                if (safeIssueUrl) {
+                    DOM.submitSuccessLink.href = safeIssueUrl;
+                    DOM.submitSuccessLink.hidden = false;
+                } else {
+                    DOM.submitSuccessLink.hidden = true;
+                }
+            }
+            if (DOM.submitStatusLive) {
+                DOM.submitStatusLive.textContent = `${t('submit_success_title', 'Resource submitted for review')}. ${successMsg}`;
+            }
+            if (DOM.submitSuccessHeading) {
+                DOM.submitSuccessHeading.focus();
+            }
+            resetTurnstileWidget();
+            return;
+        }
+
+        // RFC 9457 error handling: preserve user inputs & reset Turnstile for retry
+        resetTurnstileWidget();
+        let firstServerField = null;
+        if (body && body.fields && typeof body.fields === 'object') {
+            Object.entries(body.fields).forEach(([fieldKey, msg]) => {
+                if (typeof msg === 'string' && API_FIELD_TO_DOM[fieldKey]) {
+                    setFieldError(fieldKey, msg);
+                    if (!firstServerField) firstServerField = fieldKey;
+                }
+            });
+        }
+
+        const detailText = (body && typeof body.detail === 'string' && body.detail.trim())
+            || (body && typeof body.title === 'string' && body.title.trim())
+            || t('submit_error_network', 'Could not reach the submission service. Check your connection and retry, or use the GitHub Issue template.');
+
+        showSubmitAlert(`${t('submit_error_prefix', 'Your submission was not sent.')} ${detailText}`);
+        if (firstServerField) focusFieldByKey(firstServerField);
+    } catch (err) {
+        console.error('Submission request failed:', err);
+        resetTurnstileWidget();
+        showSubmitAlert(`${t('submit_error_prefix', 'Your submission was not sent.')} ${t('submit_error_network', 'Could not reach the submission service. Check your connection and retry, or use the GitHub Issue template.')}`);
+    } finally {
+        submitModalState.submitting = false;
+        DOM.submitSendBtn.removeAttribute('aria-busy');
+        DOM.submitSendBtn.textContent = t('submit_btn_send', 'Send Resource for Review');
+        DOM.submitSendBtn.style.minWidth = prevWidth;
+        configureSubmitAvailability();
+    }
+}
+
+function setupSubmitModal() {
+    if (submitModalState.initialized || !DOM.submitModal || !DOM.submitForm) return;
+    submitModalState.initialized = true;
+
+    // Populate tag controls dynamically from data.yml allowed_tags
+    // Note: data.yml uses machine_type & record_type; POST /api/submit uses machine_model & category
+    populateCheckboxPillGroup('submit-machine-options', 'machine_model', TAGS.machine, 'machine');
+    populateCheckboxPillGroup('submit-tool-options', 'machine_tool_type', TAGS.tool, 'tool');
+    populateCheckboxPillGroup('submit-category-options', 'category', TAGS.type, 'type');
+
+    const defaultLangTag = currentLang.toUpperCase();
+    populateSelectControl('submit-language', TAGS.language, 'language', false, defaultLangTag);
+    populateSelectControl('submit-difficulty', TAGS.difficulty, 'difficulty', true, '');
+    populateSelectControl('submit-cost', TAGS.cost, 'cost', true, '');
+
+    configureSubmitAvailability();
+    updateDescCounter();
+
+    if (DOM.openSubmitModalBtn) {
+        DOM.openSubmitModalBtn.addEventListener('click', openSubmitModal);
+    }
+    if (DOM.submitModalCloseBtn) {
+        DOM.submitModalCloseBtn.addEventListener('click', closeSubmitModal);
+    }
+    if (DOM.submitCancelBtn) {
+        DOM.submitCancelBtn.addEventListener('click', closeSubmitModal);
+    }
+    if (DOM.submitDoneCloseBtn) {
+        DOM.submitDoneCloseBtn.addEventListener('click', closeSubmitModal);
+    }
+    if (DOM.submitAnotherBtn) {
+        DOM.submitAnotherBtn.addEventListener('click', () => {
+            resetSubmitModalView();
+            const titleEl = document.getElementById('submit-title');
+            if (titleEl) titleEl.focus();
+        });
+    }
+
+    // Reset dialog returnValue on close per modern-web-guidance
+    DOM.submitModal.addEventListener('close', () => {
+        DOM.submitModal.returnValue = '';
+    });
+
+    // Live description counter
+    const descEl = document.getElementById('submit-description');
+    if (descEl) {
+        descEl.addEventListener('input', updateDescCounter);
+    }
+
+    // Punish Late, Reward Early: validate edited fields on blur, clear live on input/change
+    const blurFields = [
+        ['submit-title', 'title'],
+        ['submit-description', 'description'],
+        ['submit-original-link', 'original_link'],
+        ['submit-author-name', 'author_name'],
+        ['submit-author-link', 'author_link'],
+        ['submit-free-tags', 'free_tags'],
+        ['submit-extra-label', 'extra_button_1_label'],
+        ['submit-extra-link', 'extra_button_1_link']
+    ];
+    blurFields.forEach(([inputId, apiField]) => {
+        const el = document.getElementById(inputId);
+        if (!el) return;
+        let touched = false;
+        el.addEventListener('input', () => {
+            touched = true;
+            if (el.getAttribute('aria-invalid') === 'true') {
+                validateSubmitField(apiField);
+            }
+        });
+        el.addEventListener('blur', () => {
+            if (touched) validateSubmitField(apiField);
+        });
+    });
+
+    ['machine_model', 'machine_tool_type', 'category'].forEach(groupName => {
+        DOM.submitForm.addEventListener('change', (ev) => {
+            if (ev.target && ev.target.name === groupName) {
+                validateSubmitField(groupName);
+            }
+        });
+    });
+
+    DOM.submitForm.addEventListener('submit', handleSubmitResource);
 }
 
 // Start application

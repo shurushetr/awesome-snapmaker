@@ -1,82 +1,114 @@
-"""
-on_pr_merged.py
+"""Post localized merge confirmation comments and close linked submission issues.
 
-This script runs after a Pull Request is merged. It detects if the PR resolves an active community submission issue.
-If so, it posts a localized "Thank you" comment on the original issue (based on its `lang:` label) and closes it.
+Runs after `pending-automated-submissions` is merged into `main`. Enforces
+strict `lang` allow-listing, locale path containment, and `check=True` on all
+`gh` CLI calls via `gh_utils`.
 """
+
+from __future__ import annotations
 
 import os
 import re
-import sys
-import subprocess
+from pathlib import Path
+
 from ruamel.yaml import YAML
 
-def get_translation(lang, key, default_en=''):
-    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    locales_dir = os.path.join(base_dir, 'locales')
-    
-    try:
-        with open(os.path.join(locales_dir, 'en.yml'), 'r', encoding='utf-8') as f:
-            en_str = YAML(typ='safe').load(f).get(key, default_en)
-            
-        if lang == 'en':
-            return en_str
-            
-        lang_file = os.path.join(locales_dir, f"{lang}.yml")
-        if not os.path.exists(lang_file):
-            return en_str
-            
-        with open(lang_file, 'r', encoding='utf-8') as f:
-            lang_str = YAML(typ='safe').load(f).get(key, en_str)
-            
-        if lang_str == en_str:
-            return en_str
-        return f"{en_str}\n\n---\n\n{lang_str}"
-    except Exception:
-        return default_en
+from gh_utils import (
+    gh_issue_close,
+    gh_issue_comment,
+    gh_issue_view_labels,
+    validate_issue_number,
+)
+from issue_parser import default_base_dir, resolve_locale_path, sanitize_lang_code
 
-def main():
-    pr_body = os.environ.get('PR_BODY', '')
+DEFAULT_MERGED_MSG = (
+    "🎉 Your submission has been successfully merged into the directory!"
+)
+
+
+def get_translation(
+    lang: str,
+    key: str,
+    default_en: str = "",
+    *,
+    locales_dir: str | Path | None = None,
+) -> str:
+    """Load English + localized merge message with strict path containment."""
+    resolved_lang = sanitize_lang_code(lang, default="en")
+    loc_root = Path(locales_dir) if locales_dir else default_base_dir() / "locales"
+
+    en_path = resolve_locale_path(loc_root, "en")
+    if en_path is None:
+        raise FileNotFoundError(f"Base English locale file not found in {loc_root}")
+
+    yaml = YAML(typ="safe")
+    with open(en_path, encoding="utf-8") as f:
+        en_data = yaml.load(f)
+    if not isinstance(en_data, dict):
+        raise ValueError(f"Invalid YAML mapping in {en_path}")
+
+    en_str = str(en_data.get(key, default_en))
+    if resolved_lang == "en":
+        return en_str
+
+    lang_path = resolve_locale_path(loc_root, resolved_lang)
+    if lang_path is None:
+        return en_str
+
+    with open(lang_path, encoding="utf-8") as f:
+        lang_data = yaml.load(f)
+    if not isinstance(lang_data, dict):
+        raise ValueError(f"Invalid YAML mapping in {lang_path}")
+
+    lang_str = str(lang_data.get(key, en_str))
+    if lang_str == en_str:
+        return en_str
+    return f"{en_str}\n\n---\n\n{lang_str}"
+
+
+def handle_merged_pr(pr_body: str, *, locales_dir: str | Path | None = None) -> list[int]:
+    """Comment on and close every `Closes #N` issue referenced in `pr_body`."""
     if not pr_body:
         print("No PR body provided.")
-        sys.exit(0)
-        
-    # Find all instances of "Closes #123"
-    issues = set(re.findall(r'Closes #(\d+)', pr_body, re.IGNORECASE))
-    
-    if not issues:
-        print("No related issues found in PR body.")
-        sys.exit(0)
-        
-    print(f"Found issues: {', '.join(issues)}")
-    
-    for issue_num in issues:
-        try:
-            # Get labels from the issue using gh CLI
-            lang = 'en'
-            try:
-                import json
-                res = subprocess.run(['gh', 'issue', 'view', issue_num, '--json', 'labels'], capture_output=True, text=True, check=True)
-                data = json.loads(res.stdout)
-                for lbl in data.get('labels', []):
-                    name = lbl.get('name', '')
-                    if name.startswith('lang:'):
-                        lang = name.split(':')[1]
-                        break
-            except Exception as e:
-                print(f"Could not fetch labels for issue {issue_num}: {e}")
-                
-            # Construct body
-            body = get_translation(lang, 'bot_merged', '🎉 Your submission has been successfully merged into the directory!')
-            
-            # Comment and close
-            subprocess.run(['gh', 'issue', 'comment', issue_num, '--body', body])
-            subprocess.run(['gh', 'issue', 'close', issue_num])
-            
-            print(f"Commented and closed issue #{issue_num}")
-            
-        except Exception as e:
-            print(f"Failed to process issue #{issue_num}: {e}", file=sys.stderr)
+        return []
 
-if __name__ == '__main__':
+    issue_nums = sorted(
+        {int(m) for m in re.findall(r"Closes\s+#(\d+)", pr_body, re.IGNORECASE)}
+    )
+    if not issue_nums:
+        print("No related issues found in PR body.")
+        return []
+
+    print(f"Found issues: {', '.join(str(n) for n in issue_nums)}")
+
+    closed: list[int] = []
+    for num in issue_nums:
+        valid_num = validate_issue_number(num)
+        lang = "en"
+        labels = gh_issue_view_labels(valid_num)
+        for lbl in labels:
+            if lbl.lower().startswith("lang:"):
+                lang = sanitize_lang_code(lbl.split(":", 1)[1], default="en")
+                break
+
+        body = get_translation(
+            lang,
+            "bot_merged",
+            DEFAULT_MERGED_MSG,
+            locales_dir=locales_dir,
+        )
+        gh_issue_comment(valid_num, body)
+        gh_issue_close(valid_num)
+        closed.append(num)
+        print(f"Commented and closed issue #{valid_num}")
+
+    return closed
+
+
+def main() -> None:
+    pr_body = os.environ.get("PR_BODY", "")
+    handle_merged_pr(pr_body)
+
+
+if __name__ == "__main__":
     main()

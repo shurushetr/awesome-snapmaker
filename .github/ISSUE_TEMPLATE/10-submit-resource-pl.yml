@@ -15,8 +15,10 @@ body:
     id: description
     attributes:
       label: Opis zasobu
-      description: Podaj krótkie podsumowanie, czego dotyczy ten zasób.
-      placeholder: Ten poradnik omawia najlepsze ustawienia dla…
+      description: Podaj krótkie podsumowanie, czego dotyczy ten zasób. (Maks. 
+        500 znaków; dłuższy tekst zostanie skrócony.)
+      placeholder: Poradnik krok po kroku kalibracji Input Shaper i Pressure 
+        Advance w Snapmaker U1 dla czystszych szybkich wydruków.
     validations:
       required: true
   - type: input

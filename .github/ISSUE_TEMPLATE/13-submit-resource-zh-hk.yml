@@ -12,8 +12,9 @@ body:
     id: description
     attributes:
       label: 資源描述
-      description: 簡要說明這個資源的內容。
-      placeholder: 這份教學涵蓋了最佳設定，適用於…
+      description: 簡要說明這個資源的內容。（最多 500 字元，超出部分會被截斷。）
+      placeholder: Snapmaker U1 嘅 Input Shaper 同 Pressure Advance 
+        校準步驟指南，幫你高速打印都保持靚效果。
     validations:
       required: true
   - type: input

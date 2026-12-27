@@ -15,8 +15,10 @@ body:
     id: description
     attributes:
       label: Ressourcebeskrivelse
-      description: Giv et kort resumé af, hvad denne ressource handler om.
-      placeholder: Denne guide dækker de bedste indstillinger for…
+      description: Giv et kort resumé af, hvad denne ressource handler om. 
+        (Maks. 500 tegn; længere tekst bliver afkortet.)
+      placeholder: Trin-for-trin-guide til kalibrering af input shaper og 
+        pressure advance på Snapmaker U1 for skarpere højhastighedsprint.
     validations:
       required: true
   - type: input

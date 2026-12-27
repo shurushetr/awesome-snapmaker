@@ -1,0 +1,9 @@
+# Ruff security-lint configuration.
+# All `S*` (Bandit) checks remain enforced across the repository.
+# Narrow, audited per-file exceptions:
+# - tests/*.py: S101 (pytest uses `assert` for test expectations).
+# - .github/scripts/gh_utils.py: S603 (single audited `gh` CLI wrapper using
+#   shutil.which("gh"), shell=False, check=True, and allow-listed subcommands).
+[lint.per-file-ignores]
+"tests/*.py" = ["S101"]
+".github/scripts/gh_utils.py" = ["S603"]
