@@ -1,6 +1,5 @@
 # locales/ru.yml
-# Russian translation of the Awesome Snapmaker List UI strings.
-# Auto-generated from en.yml. Keys must not be translated.
+# Translations for Awesome Snapmaker List. See locales/en.yml and locales/STATUS.md.
 
 # --- Main UI Frontend Elements ---
 ui_title: "Snapmaker - Замечательный Список"
@@ -9,6 +8,7 @@ ui_contribute: "Поучавствовать"
 ui_discuss: "Обсудить"
 ui_contact_author: "Участники"
 ui_translate_site: "Помочь с переводом"
+ui_translate_title: "Помогите перевести сайт на GitHub (прогресс в locales/STATUS.md)"
 ui_btn_submit: "Добавить новую запись"
 ui_btn_show_favs: "★ Показать избранное"
 ui_btn_share: "Поделиться конфигурацией"
@@ -20,11 +20,10 @@ ui_filter_official: "Фильтр по Источнику:"
 ui_filter_difficulty: "Фильтр по Сложности:"
 ui_filter_cost: "Фильтр по Стоимости:"
 ui_filter_lang: "Фильтр по Языку:"
-ui_filter_tips: "<strong>Как пользоваться:</strong> Нажмите на тэг один раз, чтобы
-  <span style='color: #10b981; font-weight: bold;'>ВКЛЮЧИТЬ</span> его (зелёный).
-  Нажмите ещё раз, чтобы <span style='color: #ef4444; font-weight: bold; text-decoration:
-  line-through;'>ИСКЛЮЧИТЬ</span> его (красный)."
+ui_filter_tips_label: "Как пользоваться:"
+ui_filter_tips: "Нажмите на тег один раз, чтобы включить его (зелёный). Нажмите ещё раз, чтобы исключить (красный), или в третий раз для сброса."
 ui_sort_label: "Сортировка:"
+ui_sort_relevance: "По релевантности"
 ui_sort_newest: "Сначала новые"
 ui_sort_oldest: "Сначала старые"
 ui_show_limit: "Лимит отображения:"
@@ -35,6 +34,68 @@ ui_item_found: "запись найдена"
 ui_view_resource: "Открыть запись"
 ui_content_author: "Автор контента:"
 ui_added: "Добавлено:"
+ui_copied: "Скопировано!"
+ui_no_results: "Подходящих записей не найдено. Попробуйте изменить запрос или сбросить фильтры."
+ui_load_error: "Не удалось загрузить список ресурсов. Обновите страницу, чтобы попробовать снова."
+ui_aria_select_language: "Выбрать язык"
+ui_aria_toggle_theme: "Переключить светлую и тёмную тему"
+ui_aria_replay_tour: "Запустить интерактивный тур"
+ui_aria_search: "Поиск ресурсов"
+ui_aria_limit: "Ограничить количество результатов"
+ui_aria_jump_top: "Наверх"
+ui_aria_toggle_favorite: "Добавить в избранное или убрать"
+ui_aria_copy_link: "Скопировать прямую ссылку"
+
+# --- Web Submission Modal ---
+submit_modal_title: "Добавить ресурс"
+submit_modal_subtitle: "Поделитесь руководством, модом, инструментом или видео для Snapmaker — аккаунт GitHub не требуется."
+submit_modal_close: "Закрыть окно"
+submit_github_prompt: "Предпочитаете GitHub?"
+submit_github_link: "Открыть шаблон Issue"
+submit_field_title: "Название ресурса"
+submit_field_title_hint: "От 3 до 140 символов."
+submit_field_title_placeholder: "Руководство по калибровке Input Shaper для Snapmaker U1"
+submit_field_description: "Описание ресурса"
+submit_field_description_hint: "От 10 до 500 символов. Краткое текстовое описание пользы ресурса."
+submit_field_original_link: "Ссылка на ресурс"
+submit_field_original_link_hint: "Публичная ссылка https:// или http:// (прямые ссылки на исполняемые файлы запрещены)."
+submit_field_author_name: "Имя автора"
+submit_field_author_link: "Ссылка на профиль автора (необязательно)"
+submit_field_machine: "Модель станка"
+submit_field_tool: "Инструмент / модуль"
+submit_field_category: "Тип ресурса"
+submit_field_language: "Язык ресурса"
+submit_field_difficulty: "Уровень сложности (необязательно)"
+submit_field_cost: "Стоимость / лицензия (необязательно)"
+submit_field_select_optional: "Не указано"
+submit_field_official: "Официальный ресурс Snapmaker"
+submit_field_free_tags: "Дополнительные теги (необязательно)"
+submit_field_free_tags_hint: "До 10 тегов через запятую (например: enclosure, cooling, orcaslicer)."
+submit_field_free_tags_placeholder: "enclosure, cooling, orcaslicer"
+submit_field_extra_section: "Дополнительная кнопка загрузки или ссылки (необязательно)"
+submit_field_extra_label: "Подпись кнопки (необязательно)"
+submit_field_extra_label_placeholder: "Скачать STL"
+submit_field_extra_link: "Ссылка кнопки (необязательно)"
+submit_field_select_one_hint: "Выберите хотя бы один вариант."
+submit_btn_send: "Отправить ресурс на проверку"
+submit_btn_sending: "Отправка…"
+submit_btn_cancel: "Отмена"
+submit_btn_another: "Отправить ещё один ресурс"
+submit_unavailable_notice: "Прямая отправка через сайт ещё не включена в этом развёртывании. Используйте ссылку на шаблон GitHub Issue выше."
+submit_turnstile_required: "Пройдите проверку перед отправкой."
+submit_turnstile_error: "Не удалось загрузить проверку. Перезагрузите страницу или используйте шаблон GitHub Issue."
+submit_error_prefix: "Заявка не была отправлена."
+submit_error_network: "Не удалось связаться с сервисом отправки. Проверьте соединение и повторите попытку или используйте шаблон GitHub Issue."
+submit_error_fix_fields: "Проверьте выделенные поля и попробуйте снова."
+submit_error_title_len: "Введите название длиной от 3 до 140 символов."
+submit_error_desc_len: "Введите описание длиной от 10 до 500 символов."
+submit_error_url: "Введите корректную публичную ссылку, начинающуюся с https:// или http://."
+submit_error_author_name: "Введите имя автора (до 100 символов)."
+submit_error_extra_pair: "Укажите и подпись, и ссылку кнопки либо оставьте оба поля пустыми."
+submit_error_free_tags: "Укажите не более 10 тегов длиной до 40 символов каждый."
+submit_success_title: "Ресурс отправлен на проверку"
+submit_success_body: "Ваш ресурс зарегистрирован как GitHub Issue #{number}. Следить за проверкой можно по ссылке ниже без аккаунта GitHub."
+submit_success_track_link: "Отслеживать статус на GitHub"
 
 # --- Tags ---
 tag_universal: "УНИВЕРСАЛЬНО"
@@ -43,7 +104,6 @@ tag_laser: "ЛАЗЕР"
 tag_cnc: "ФРЕЗА"
 tag_rotary: "ПОВОРОТНЫЙ МОДУЛЬ"
 tag_combined: "КОМБИНАЦИЯ"
-
 tag_article: "СТАТЬЯ"
 tag_create: "СДЕЛАТЬ"
 tag_discussion: "ОБСУЖДЕНИЕ"
@@ -54,18 +114,14 @@ tag_online_tool: "ОНЛАЙН-ИНСТРУМЕНТ"
 tag_repair: "РЕМОНТ"
 tag_shop: "КУПИТЬ"
 tag_video: "ВИДЕО"
-
 tag_official: "ОФИЦИАЛЬНЫЙ"
 tag_unofficial: "НЕОФИЦИАЛЬНЫЙ"
-
 tag_beginner: "НОВИЧОК"
 tag_intermediate: "СРЕДНИЙ"
 tag_advanced: "ПРОДВИНУТЫЙ"
-
 tag_free: "БЕСПЛАТНО"
 tag_paid: "ПЛАТНО"
 tag_freemium: "FREEMIUM"
-
 tag_ar: "AR"
 tag_da: "DA"
 tag_de: "DE"
@@ -80,34 +136,59 @@ tag_zh-cn: "ZH-CN"
 tag_zh-hk: "ZH-HK"
 tag_en-pirate: "EN-PIRATE"
 
+# --- Interactive Filter Tour ---
+tour_btn_next: "Далее →"
+tour_btn_prev: "← Назад"
+tour_btn_done: "Понятно!"
+tour_step1_title: "Добро пожаловать в Snapmaker - Замечательный Список!"
+tour_step1_desc: "Давайте совершим короткую экскурсию, чтобы узнать, как легко фильтровать и находить именно то, что вам нужно."
+tour_step2_title: "Нечеткий Поиск"
+tour_step2_desc: "Ищете специализированную прошивку? Попробуйте ввести «PAXX12» здесь. Нечеткий поиск мгновенно найдет самые близкие совпадения!"
+tour_step2b_title: "Мгновенный Результат"
+tour_step2b_desc: "Список мгновенно обновляется, чтобы показать только совпадающие записи."
+tour_step2c_title: "Совпадение Найдено"
+tour_step2c_desc: "Вот нужная прошивка PAXX12, выделенная среди результатов!"
+tour_step3_title: "Фильтр по Модели"
+tour_step3_desc: "Теперь очистите поле поиска, и давайте найдем ту же самую прошивку PAXX12 с помощью тегов. Сначала нажмите на тег модели 'U1'."
+tour_step4_title: "Фильтр по Типу"
+tour_step4_desc: "Вы можете комбинировать фильтры! Теперь нажмите «FIRMWARE», чтобы найти обновления прошивки для U1."
+tour_step5_title: "Исключающий Фильтр"
+tour_step5_desc: "Вы можете дважды щелкнуть на теги, чтобы выделить их красным и мгновенно ИСКЛЮЧИТЬ их из результатов. Дважды щелкните на другие теги моделей, чтобы исключить их, затем прокрутите вниз, чтобы увидеть запись PAXX12!"
+tour_step5b_title: "Поиск с использованием тегов"
+tour_step5b_desc: "Сочетая включения и исключения, мы отфильтровали весь список до той самой записи прошивки PAXX12 — и всё это без ввода текста!"
+tour_step6_title: "Сохранить в Избранное"
+tour_step6_desc: "Нажмите ★ на любом ресурсе, чтобы сохранить его локально на вашем устройстве."
+tour_step6b_title: "Избранное"
+tour_step6b_desc: "Затем нажмите «★ Показать избранное» вверху, чтобы отфильтровать весь список и оставить только сохраненные элементы."
+tour_step7_title: "Поделиться Конфигурацией"
+tour_step7_desc: "Нашли идеальную конфигурацию? Нажмите «Поделиться Конфигурацией», чтобы скопировать ваши точные фильтры в виде ссылки."
+tour_step8_title: "Поделиться Ссылками"
+tour_step8_desc: "Вы также можете использовать иконку ссылки на отдельных карточках для прямой публикации конкретного ресурса."
+tour_step9_title: "Сбросить Фильтры"
+tour_step9_desc: "Нажмите «Сбросить Фильтры», чтобы быстро вернуть исходный вид и увидеть весь список. Удачи в поиске!"
+tour_prompt_title: "Добро пожаловать в Awesome Snapmaker List!"
+tour_prompt_desc: "Похоже, вы здесь впервые. Хотите пройти короткий тур, чтобы быстро находить нужные материалы?"
+tour_prompt_note: "Вы всегда сможете запустить тур позже, нажав кнопку ❓ в верхней части страницы."
+tour_btn_skip: "Пропустить"
+tour_btn_take_tour: "Пройти тур"
+tour_return_msg: "Возвращаем вас к ссылке, по которой вы перешли…"
+
 # --- Bot Comments ---
-bot_duplicate: "Спасибо за отправку! Однако этот ресурс уже есть в нашем каталоге:\n\
-  \n🔗 https://awesome-sm-list.xyz/#"
-bot_duplicate_issue: "Спасибо за отправку! Однако кто-то другой уже отправил этот
-  ресурс, и он ожидает рассмотрения в "
-bot_rejected: "Спасибо за отправку! Ради безопасности наших пользователей мы не принимаем
-  прямые ссылки на исполняемые файлы (.exe, .msi и т.д.). Пожалуйста, укажите ссылку
-  на главную страницу проекта или его репозиторий."
-bot_unique: "Спасибо за отправку! Модератор скоро рассмотрит вашу заявку. Ценим ваш
-  вклад в Awesome Snapmaker List! 🚀"
-bot_merged: "🎉 Ваша заявка успешно добавлена в каталог!\n\nСпасибо за участие в развитии
-  Awesome Snapmaker List. Этот тикет официально закрыт."
+bot_duplicate: "Спасибо за отправку! Однако этот ресурс уже есть в нашем каталоге:\n\n🔗 {link}"
+bot_duplicate_issue: "Спасибо за отправку! Однако кто-то другой уже отправил этот ресурс, и он ожидает рассмотрения в {link}."
+bot_rejected: "Спасибо за отправку! Ради безопасности наших пользователей мы не принимаем прямые ссылки на исполняемые файлы (.exe, .msi и т.д.). Пожалуйста, укажите ссылку на главную страницу проекта или его репозиторий."
+bot_unique: "Спасибо за отправку! Модератор скоро рассмотрит вашу заявку. Ценим ваш вклад в Awesome Snapmaker List! 🚀"
+bot_merged: "🎉 Ваша заявка успешно добавлена в каталог!\n\nСпасибо за участие в развитии Awesome Snapmaker List. Этот тикет официально закрыт."
 
 # --- GitHub Issue Template (Submit) ---
 issue_submit_title: "👉 Добавить новую запись"
-issue_submit_desc: "Отправьте новый ресурс (инструмент, руководство, мод и т.д.) в
-  Awesome Snapmaker List!"
-issue_submit_body: "Спасибо, что нашли время для добавления нового ресурса в Awesome
-  Snapmaker List!\n\nПожалуйста, заполните форму ниже. После отправки наш автоматический
-  бот создаст Pull Request для добавления в базу данных, и модератор сможет одобрить
-  это одним кликом!"
+issue_submit_desc: "Отправьте новый ресурс (инструмент, руководство, мод и т.д.) в Awesome Snapmaker List!"
+issue_submit_body: "Спасибо, что нашли время для добавления нового ресурса в Awesome Snapmaker List!\n\nПожалуйста, заполните форму ниже. После отправки наш автоматический бот создаст Pull Request для добавления в базу данных, и модератор сможет одобрить это одним кликом!"
 issue_description_label: "Описание ресурса"
-issue_description_desc: "Дайте краткое описание, о чём этот ресурс."
-issue_description_placeholder: "ПРИМЕР - Это руководство охватывает лучшие настройки
-  для…"
+issue_description_desc: "Дайте краткое описание, о чём этот ресурс. (Максимум 500 символов; более длинный текст будет обрезан.)"
+issue_description_placeholder: "Пошаговое руководство по калибровке Input Shaper и Pressure Advance на Snapmaker U1 для чистой быстрой печати."
 issue_author_name_label: "Имя автора"
-issue_author_name_desc: "Кто создал этот ресурс? (Используйте своё имя или ник, если
-  это ваш ресурс)"
+issue_author_name_desc: "Кто создал этот ресурс? (Используйте своё имя или ник, если это ваш ресурс)"
 issue_author_link_label: "Ссылка на автора"
 issue_author_link_desc: "Ссылка на профиль автора (GitHub, Thingiverse, Форум и т.д.)"
 issue_original_link_label: "Ссылка на контент (оригинальный URL)"
@@ -132,66 +213,3 @@ issue_extra_btn1_label: "(Необязательно) Дополнительна
 issue_extra_btn1_desc: "Полезно для прямых загрузок PDF/STL."
 issue_extra_btn1_link: "(Необязательно) Дополнительная кнопка 1 - ССЫЛКА"
 issue_confirm: "Отправляя этот тикет, вы подтверждаете, что ссылка безопасна и действительна."
-
-# --- GitHub Issue Template (Modify/Remove) ---
-issue_modify_title: "✏️ Изменить или удалить ресурс"
-issue_modify_desc: "Запросить исправление, обновление или удаление существующего ресурса
-  из Awesome List."
-issue_modify_body: "Спасибо, что помогаете поддерживать Awesome Snapmaker List актуальным
-  и точным!\n\nУкажите детали ниже, чтобы модератор мог рассмотреть и применить изменения."
-issue_modify_type_label: "Что вы хотите сделать?"
-issue_modify_type_update: "Обновить существующий ресурс (нерабочая ссылка, неверные
-  теги, опечатка и т.д.)"
-issue_modify_type_remove: "Удалить ресурс (больше не существует, неуместен, устарел)"
-issue_modify_current_link_label: "Текущая ссылка на ресурс"
-issue_modify_current_link_desc: "Вставьте 'Ссылку на контент' из записи на awesome-sm-list.xyz"
-issue_modify_new_link_label: "Новая ссылка на ресурс (если применимо)"
-issue_modify_new_link_desc: "Если ресурс переехал на новый URL, вставьте новую ссылку
-  сюда. Оставьте пустым, если не применимо."
-issue_modify_reason_label: "Причина изменения / Новые детали"
-issue_modify_reason_desc: "Объясните, что нужно изменить (например «Ссылка не работает»
-  или «Пожалуйста, измените стоимость на FREE и машину на Artisan»)."
-issue_modify_reason_placeholder: "Кратко опишите необходимое исправление здесь…"
-tour_btn_next: Далее →
-tour_btn_prev: ← Назад
-tour_btn_done: Понятно!
-tour_step1_title: Добро пожаловать в Snapmaker - Замечательный Список!
-tour_step1_desc: Давайте совершим короткую экскурсию, чтобы узнать, как легко 
-  фильтровать и находить именно то, что вам нужно.
-tour_step2_title: Нечеткий Поиск
-tour_step2_desc: Ищете специализированную прошивку? Попробуйте ввести «PAXX12» 
-  здесь. Нечеткий поиск мгновенно найдет самые близкие совпадения!
-tour_step3_title: Фильтр по Модели
-tour_step3_desc: Теперь очистите поле поиска, и давайте найдем ту же самую 
-  прошивку PAXX12 с помощью тегов. Сначала нажмите на тег модели 'U1'.
-tour_step4_title: Фильтр по Типу
-tour_step4_desc: Вы можете комбинировать фильтры! Теперь нажмите «FIRMWARE», 
-  чтобы найти обновления прошивки для U1.
-tour_step5_title: Исключающий Фильтр
-tour_step5_desc: Вы можете дважды щелкнуть на теги, чтобы выделить их красным и 
-  мгновенно ИСКЛЮЧИТЬ их из результатов. Дважды щелкните на другие теги моделей,
-  чтобы исключить их, затем прокрутите вниз, чтобы увидеть запись PAXX12!
-tour_step6_title: Сохранить в Избранное
-tour_step6_desc: Нажмите на ★ на любом ресурсе, чтобы добавить его в закладки. 
-  Затем нажмите «★ Показать Избранное», чтобы отфильтровать весь список и 
-  оставить только сохраненные элементы.
-tour_step7_title: Поделиться Конфигурацией
-tour_step7_desc: Нашли идеальную конфигурацию? Нажмите «Поделиться 
-  Конфигурацией», чтобы скопировать ваши точные фильтры в виде ссылки.
-tour_step8_title: Поделиться Ссылками
-tour_step8_desc: Вы также можете использовать иконку ссылки на отдельных 
-  карточках для прямой публикации конкретного ресурса.
-tour_step2b_title: Мгновенный Результат
-tour_step2b_desc: Список мгновенно обновляется, чтобы показать только 
-  совпадающие записи.
-tour_step2c_title: Совпадение Найдено
-tour_step2c_desc: Вот нужная прошивка PAXX12, выделенная среди результатов!
-tour_step5b_title: Поиск с использованием тегов
-tour_step5b_desc: Сочетая включения и исключения, мы отфильтровали весь список 
-  до той самой записи прошивки PAXX12 — и всё это без ввода текста!
-tour_step6b_title: Избранное
-tour_step6b_desc: Затем нажмите «★ Показать избранное» вверху, чтобы 
-  отфильтровать весь список и оставить только сохраненные элементы.
-tour_step9_title: Сбросить Фильтры
-tour_step9_desc: Нажмите «Сбросить Фильтры», чтобы быстро вернуть исходный вид и
-  увидеть весь список. Удачи в поиске!

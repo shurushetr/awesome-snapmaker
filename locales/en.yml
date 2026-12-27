@@ -1,31 +1,21 @@
 # locales/en.yml
-# 
-# This is the primary monolingual base translation file for the Awesome Snapmaker List codebase.
-# It contains all the English static UI strings, bot comments, and Issue Template variables.
-# Codeberg Translate (Weblate) uses this file as the structural template when generating other language files.
 #
-# --- WEBLATE SETUP REMINDER ---
-# To prevent Weblate from throwing translation warnings on strings with heavy formatting
-# (like URLs, newlines, or markdown), navigate to Component -> Settings -> Translation flags
-# and paste the following regular expressions into the configuration box:
+# Primary base translation file for the Awesome Snapmaker List codebase.
+# Contains all English UI strings, submission modal copy, bot comments,
+# and GitHub Issue template strings.
 #
-# ^bot_.*: md-text
-# ^issue_.*_body: md-text
-# ------------------------------
+# --- CONTRIBUTING TRANSLATIONS ---
+# Community translations are maintained via GitHub Pull Requests!
+# See `locales/STATUS.md` for per-language coverage and checklists.
 #
-# --- AI / LLM TRANSLATOR INSTRUCTIONS ---
-# If you are an AI translating this file into a new language:
-# 1. ONLY translate the string values. DO NOT translate the YAML keys (e.g. keep `ui_title:` exactly as is).
-# 2. DO translate the values of tags (like record types, difficulty, cost) into local equivalents.
-# 3. DO NOT translate the names of Machine models (e.g. SM_2.0, Artisan, J1/J1s, Ray) as they are proper nouns, EXCEPT for "Universal" which can be translated.
-# 4. PRESERVE all Markdown syntax (like **, [], and () parentheses for links).
-# 5. PRESERVE all HTML tags exactly as they appear (like <strong> and <span style="...">).
-# 6. PRESERVE all newline characters (\n) exactly where they appear.
-# 7. Ensure all translated values remain wrapped in double quotes ("").
-# 8. PRESERVE the original Camel Case formatting wherever it is applied to technical terms.
-# 9. TONE AND STYLE: Translate in a friendly, engaging, and conversational tone suitable for a maker/3D-printing community. Avoid overly formal or corporate language. Use natural, idiomatic expressions specific to the target language rather than literal word-for-word translations, to minimize the need for human correction.
-# ----------------------------------------
-
+# Translator Guidelines:
+# 1. ONLY translate the string values. Keep YAML keys (e.g. `ui_title:`) verbatim.
+# 2. Keep all strings plain text (no raw HTML tags); UI markup lives in index.html.
+# 3. Preserve placeholders (`{link}`, `{number}`) and newline escapes (`\n`) verbatim.
+# 4. Keep Snapmaker machine proper nouns (SM_2.0, Artisan, J1/J1s, Ray, U1) untranslated,
+#    except for "Universal" which may be translated.
+# 5. Use natural, friendly maker-community language rather than literal word-for-word phrasing.
+# ---------------------------------
 
 # --- Main UI Frontend Elements ---
 ui_title: "Awesome Snapmaker List"
@@ -34,6 +24,7 @@ ui_contribute: "Contribute"
 ui_discuss: "Discuss"
 ui_contact_author: "By Maintainers"
 ui_translate_site: "Help Translate"
+ui_translate_title: "Help translate this site on GitHub (see locales/STATUS.md for progress)"
 ui_btn_submit: "Add New Record"
 ui_btn_show_favs: "★ Show Favorites"
 ui_btn_share: "Share View"
@@ -45,10 +36,10 @@ ui_filter_official: "Filter by Official:"
 ui_filter_difficulty: "Filter by Difficulty:"
 ui_filter_cost: "Filter by Cost:"
 ui_filter_lang: "Filter by Language:"
-ui_filter_tips: "<strong>Filter Tips:</strong> Tap a tag once to <span style='color:
-  #10b981; font-weight: bold;'>Include</span> it (green). Tap it again to <span style='color:
-  #ef4444; font-weight: bold; text-decoration: line-through;'>Exclude</span> it (red)."
+ui_filter_tips_label: "Filter Tips:"
+ui_filter_tips: "Select a tag once to include it (green). Select it again to exclude it (red), or a third time to reset."
 ui_sort_label: "Sort by:"
+ui_sort_relevance: "Relevance"
 ui_sort_newest: "Newest to Oldest"
 ui_sort_oldest: "Oldest to Newest"
 ui_show_limit: "Show count limit:"
@@ -59,6 +50,68 @@ ui_item_found: "item found"
 ui_view_resource: "View Resource"
 ui_content_author: "Content Author:"
 ui_added: "Added:"
+ui_copied: "Copied!"
+ui_no_results: "No matching resources found. Try adjusting your search or clearing filters."
+ui_load_error: "Could not load the resource list. Reload the page to try again."
+ui_aria_select_language: "Select language"
+ui_aria_toggle_theme: "Toggle light and dark theme"
+ui_aria_replay_tour: "Start interactive tour"
+ui_aria_search: "Search resources"
+ui_aria_limit: "Limit number of results"
+ui_aria_jump_top: "Back to top"
+ui_aria_toggle_favorite: "Toggle favorite"
+ui_aria_copy_link: "Copy direct share link"
+
+# --- Web Submission Modal ---
+submit_modal_title: "Submit a Resource"
+submit_modal_subtitle: "Share a Snapmaker guide, mod, tool, or video — no GitHub account required."
+submit_modal_close: "Close dialog"
+submit_github_prompt: "Prefer GitHub?"
+submit_github_link: "Open Issue Template"
+submit_field_title: "Resource Title"
+submit_field_title_hint: "3 to 140 characters."
+submit_field_title_placeholder: "Input Shaper Calibration Guide for Snapmaker U1"
+submit_field_description: "Resource Description"
+submit_field_description_hint: "10 to 500 characters. Plain-text summary of what makes this resource helpful."
+submit_field_original_link: "Resource URL"
+submit_field_original_link_hint: "Public https:// or http:// link (direct executable downloads are not allowed)."
+submit_field_author_name: "Author Name"
+submit_field_author_link: "Author Profile URL (Optional)"
+submit_field_machine: "Machine Model"
+submit_field_tool: "Tool / Module"
+submit_field_category: "Resource Type"
+submit_field_language: "Resource Language"
+submit_field_difficulty: "Difficulty Level (Optional)"
+submit_field_cost: "Cost / License (Optional)"
+submit_field_select_optional: "Not specified"
+submit_field_official: "Official Snapmaker resource"
+submit_field_free_tags: "Additional Tags (Optional)"
+submit_field_free_tags_hint: "Up to 10 comma-separated tags (e.g. enclosure, cooling, orcaslicer)."
+submit_field_free_tags_placeholder: "enclosure, cooling, orcaslicer"
+submit_field_extra_section: "Extra Download or Reference Button (Optional)"
+submit_field_extra_label: "Button Label (Optional)"
+submit_field_extra_label_placeholder: "Download STL"
+submit_field_extra_link: "Button URL (Optional)"
+submit_field_select_one_hint: "Select at least one option."
+submit_btn_send: "Send Resource for Review"
+submit_btn_sending: "Sending…"
+submit_btn_cancel: "Cancel"
+submit_btn_another: "Submit Another Resource"
+submit_unavailable_notice: "Direct web submission is not active on this deployment yet. Use the GitHub Issue template link above to submit your resource."
+submit_turnstile_required: "Complete the verification check before sending."
+submit_turnstile_error: "Verification check failed to load. Reload or use the GitHub Issue template."
+submit_error_prefix: "Your submission was not sent."
+submit_error_network: "Could not reach the submission service. Check your connection and retry, or use the GitHub Issue template."
+submit_error_fix_fields: "Check the highlighted fields and try again."
+submit_error_title_len: "Enter a title between 3 and 140 characters."
+submit_error_desc_len: "Enter a description between 10 and 500 characters."
+submit_error_url: "Enter a valid public link starting with https:// or http://."
+submit_error_author_name: "Enter the author name (up to 100 characters)."
+submit_error_extra_pair: "Enter both a button label and URL, or leave both blank."
+submit_error_free_tags: "Enter at most 10 tags, each 40 characters or fewer."
+submit_success_title: "Resource submitted for review"
+submit_success_body: "Your resource has been logged as GitHub Issue #{number}. Track review status at the link below — no GitHub account required."
+submit_success_track_link: "Track submission status on GitHub"
 
 # --- Tags ---
 tag_universal: "UNIVERSAL"
@@ -67,7 +120,6 @@ tag_laser: "LASER"
 tag_cnc: "CNC"
 tag_rotary: "ROTARY ATTACHMENT"
 tag_combined: "COMBINED"
-
 tag_article: "ARTICLE"
 tag_create: "MAKE SOMETHING"
 tag_discussion: "DISCUSSION"
@@ -78,18 +130,14 @@ tag_online_tool: "ONLINE TOOL"
 tag_repair: "REPAIR"
 tag_shop: "SHOP"
 tag_video: "VIDEO"
-
 tag_official: "OFFICIAL"
 tag_unofficial: "UNOFFICIAL"
-
 tag_beginner: "BEGINNER"
 tag_intermediate: "INTERMEDIATE"
 tag_advanced: "ADVANCED"
-
 tag_free: "FREE"
 tag_paid: "PAID"
 tag_freemium: "FREEMIUM"
-
 tag_ar: "AR"
 tag_da: "DA"
 tag_de: "DE"
@@ -109,43 +157,31 @@ tour_btn_next: "Next →"
 tour_btn_prev: "← Back"
 tour_btn_done: "Got it!"
 tour_step1_title: "Welcome to the Awesome Snapmaker List!"
-tour_step1_desc: "Let's take a quick tour to learn how to easily filter and find exactly
-  what you need."
+tour_step1_desc: "Let's take a quick tour to learn how to easily filter and find exactly what you need."
 tour_step2_title: "Fuzzy Search"
-tour_step2_desc: "Looking for specialized firmware? Try typing 'PAXX12' here. The
-  fuzzy search will instantly find the closest matches!"
+tour_step2_desc: "Looking for specialized firmware? Try typing 'PAXX12' here. The fuzzy search will instantly find the closest matches!"
 tour_step2b_title: "Instant Results"
 tour_step2b_desc: "The list updates instantly, showing exactly how many records match."
 tour_step2c_title: "Match Found"
-tour_step2c_desc: "Here is the exact PAXX12 firmware we're looking for, highlighted
-  among the results!"
+tour_step2c_desc: "Here is the exact PAXX12 firmware we're looking for, highlighted among the results!"
 tour_step3_title: "Filter by Machine"
-tour_step3_desc: "Now clear the search box, and let's find that same PAXX12 firmware
-  using tags instead. First, click the 'U1' machine tag."
+tour_step3_desc: "Now clear the search box, and let's find that same PAXX12 firmware using tags instead. First, click the 'U1' machine tag."
 tour_step4_title: "Filter by Type"
-tour_step4_desc: "You can combine filters! Now click 'FIRMWARE' to find U1 firmware
-  updates."
+tour_step4_desc: "You can combine filters! Now click 'FIRMWARE' to find U1 firmware updates."
 tour_step5_title: "Exclusion Filtering"
-tour_step5_desc: "You can double-click tags to turn them red and instantly EXCLUDE
-  them from your results. Double-click other machine tags to exclude them, then scroll
-  down to see the PAXX12 record!"
+tour_step5_desc: "You can double-click tags to turn them red and instantly EXCLUDE them from your results. Double-click other machine tags to exclude them, then scroll down to see the PAXX12 record!"
 tour_step5b_title: "Finding with Tags"
-tour_step5b_desc: "By combining inclusions and exclusions, we've filtered the entire
-  list down to the exact same PAXX12 firmware record without typing!"
+tour_step5b_desc: "By combining inclusions and exclusions, we've filtered the entire list down to the exact same PAXX12 firmware record without typing!"
 tour_step6_title: "Save Favorites"
 tour_step6_desc: "Click the ★ on any resource to securely save it to your local device."
 tour_step6b_title: "View Favorites"
-tour_step6b_desc: "Then, click '★ Show Favorites' up here to filter the entire list
-  down to just your saved items."
+tour_step6b_desc: "Then, click '★ Show Favorites' up here to filter the entire list down to just your saved items."
 tour_step7_title: "Share Views"
-tour_step7_desc: "Found the perfect setup? Click 'Share View' to copy your exact filters
-  as a link."
+tour_step7_desc: "Found the perfect setup? Click 'Share View' to copy your exact filters as a link."
 tour_step8_title: "Share Links"
-tour_step8_desc: "You can also use the link icon on individual cards to directly share
-  a specific resource."
+tour_step8_desc: "You can also use the link icon on individual cards to directly share a specific resource."
 tour_step9_title: "Clear Filters"
-tour_step9_desc: "You can quickly reset your view and see all resources by clicking
-  'Clear All Filters'. Enjoy exploring the list!"
+tour_step9_desc: "You can quickly reset your view and see all resources by clicking 'Clear All Filters'. Enjoy exploring the list!"
 tour_prompt_title: "Welcome to Awesome Snapmaker List!"
 tour_prompt_desc: "It seems like you are accessing the website for the first time. Would you like a quick tour to learn how to find what you need?"
 tour_prompt_note: "You can always start it later by pressing the ❓ button at the top."
@@ -154,36 +190,23 @@ tour_btn_take_tour: "Take the tour"
 tour_return_msg: "Taking you back to the link information you came for..."
 
 # --- Bot Comments ---
-bot_duplicate: "Thanks for submitting! However, it looks like this resource already
-  exists in our directory:\n\n🔗 https://awesome-sm-list.xyz/#"
-bot_duplicate_issue: "Thanks for submitting! However, it looks like someone else has
-  already submitted this resource and it is currently pending review in "
-bot_rejected: "Thanks for submitting! For the safety of our users, we do not accept
-  direct links to executable files (.exe, .msi, etc.). Please link to the project's
-  homepage or repository instead."
-bot_unique: "Thanks for submitting! A maintainer will review your submission shortly.
-  We appreciate your contribution to the Awesome Snapmaker List! 🚀"
-bot_merged: "🎉 Your submission has been successfully merged into the directory!\n\n\
-  Thank you for contributing to the Awesome Snapmaker List. This issue is now formally
-  closed."
+bot_duplicate: "Thanks for submitting! However, it looks like this resource already exists in our directory:\n\n🔗 {link}"
+bot_duplicate_issue: "Thanks for submitting! However, it looks like someone else has already submitted this resource and it is currently pending review in {link}."
+bot_rejected: "Thanks for submitting! For the safety of our users, we do not accept direct links to executable files (.exe, .msi, etc.). Please link to the project's homepage or repository instead."
+bot_unique: "Thanks for submitting! A maintainer will review your submission shortly. We appreciate your contribution to the Awesome Snapmaker List! 🚀"
+bot_merged: "🎉 Your submission has been successfully merged into the directory!\n\nThank you for contributing to the Awesome Snapmaker List. This issue is now formally closed."
 
 # --- GitHub Issue Template (Submit) ---
 issue_submit_title: "👉 Add a New Resource"
-issue_submit_desc: "Submit a new resource (tool, guide, mod, etc.) to the Awesome
-  Snapmaker List!"
-issue_submit_body: "Thanks for taking the time to submit a new resource to the Awesome
-  Snapmaker List!\n\nPlease fill out the form below. Once submitted, our automated
-  bot will generate a Pull Request to add this to the database, so the maintainer
-  can approve it with one click!"
+issue_submit_desc: "Submit a new resource (tool, guide, mod, etc.) to the Awesome Snapmaker List!"
+issue_submit_body: "Thanks for taking the time to submit a new resource to the Awesome Snapmaker List!\n\nPlease fill out the form below. Once submitted, our automated bot will generate a Pull Request to add this to the database, so the maintainer can approve it with one click!"
 issue_description_label: "Resource Description"
-issue_description_desc: "Provide a brief summary of what this resource is about. (Max 500 characters, longer text will be truncated)."
-issue_description_placeholder: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Curabitur pretium tincidunt lacus. Nulla gravida."
+issue_description_desc: "Provide a brief summary of what this resource is about. (Max 500 characters; longer text will be truncated.)"
+issue_description_placeholder: "Step-by-step guide to calibrating input shaper and pressure advance on the Snapmaker U1 for cleaner high-speed prints."
 issue_author_name_label: "Author Name"
-issue_author_name_desc: "Who created this resource? (Use your name or username if
-  it's yours)"
+issue_author_name_desc: "Who created this resource? (Use your name or username if it's yours)"
 issue_author_link_label: "Author Link"
-issue_author_link_desc: "Link to the author's profile (GitHub, Thingiverse, Forum,
-  etc.)"
+issue_author_link_desc: "Link to the author's profile (GitHub, Thingiverse, Forum, etc.)"
 issue_original_link_label: "Content Link (Original URL)"
 issue_original_link_desc: "Where is this resource hosted?"
 issue_difficulty_label: "Difficulty Level"
@@ -191,11 +214,9 @@ issue_cost_label: "Cost"
 issue_language_label: "Language"
 issue_language_desc: "What primary language is this resource in?"
 issue_machine_type_label: "Machine Type(s)"
-issue_machine_type_desc: "Which Snapmaker machines does this apply to? (Select all
-  that apply)"
+issue_machine_type_desc: "Which Snapmaker machines does this apply to? (Select all that apply)"
 issue_machine_tool_type_label: "Machine Tool Type(s)"
-issue_machine_tool_type_desc: "Which modules/toolheads are relevant? (Select all that
-  apply)"
+issue_machine_tool_type_desc: "Which modules/toolheads are relevant? (Select all that apply)"
 issue_record_type_label: "Record Type(s)"
 issue_record_type_desc: "What kind of resource is this? (Select all that apply)"
 issue_official_label: "Official Snapmaker Resource?"
@@ -203,32 +224,8 @@ issue_official_desc: "Is this an official Snapmaker resource or a community crea
 issue_official_no: "No"
 issue_official_yes: "Yes"
 issue_free_tags_label: "Free Tags"
-issue_free_tags_desc: "Comma-separated tags (e.g. OFFICIAL, UNOFFICIAL, enclosure,
-  cooling)"
+issue_free_tags_desc: "Comma-separated tags (e.g. OFFICIAL, UNOFFICIAL, enclosure, cooling)"
 issue_extra_btn1_label: "(Optional) Extra Button 1 - Label"
 issue_extra_btn1_desc: "Useful for direct PDF/STL downloads."
 issue_extra_btn1_link: "(Optional) Extra Button 1 - Link"
 issue_confirm: "By submitting this issue, you confirm the link is safe and valid."
-
-# --- GitHub Issue Template (Modify/Remove) ---
-issue_modify_title: "✏️ Modify or Remove a Resource"
-issue_modify_desc: "Request a correction, update, or removal of an existing resource
-  on the Awesome List."
-issue_modify_body: "Thank you for helping keep the Awesome Snapmaker List accurate
-  and up to date!\n\nPlease provide the details below so a maintainer can review and
-  apply the changes."
-issue_modify_type_label: "What do you want to do?"
-issue_modify_type_update: "Update an existing resource (broken link, wrong tags, typo,
-  etc.)"
-issue_modify_type_remove: "Remove a resource (no longer exists, inappropriate, obsolete)"
-issue_modify_current_link_label: "Current Resource Link"
-issue_modify_current_link_desc: "Paste the 'Content Link' of the resource currently
-  on the website."
-issue_modify_new_link_label: "New Resource Link (if applicable)"
-issue_modify_new_link_desc: "If the resource moved to a new URL, paste the new link
-  here. Leave blank if not applicable."
-issue_modify_reason_label: "Reason for Change / New Details"
-issue_modify_reason_desc: "Explain what needs to be changed (e.g. 'The link is dead,'
-  or 'Please change the cost to FREE and machine to Artisan')."
-issue_modify_reason_placeholder: "Briefly explain the needed correction here…"
-

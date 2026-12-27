@@ -1,6 +1,5 @@
 # locales/es.yml
-# Spanish translation of the Awesome Snapmaker List UI strings.
-# Auto-generated from en.yml. Keys must not be translated.
+# Translations for Awesome Snapmaker List. See locales/en.yml and locales/STATUS.md.
 
 # --- Main UI Frontend Elements ---
 ui_title: "Awesome Snapmaker List"
@@ -9,6 +8,7 @@ ui_contribute: "Contribuir"
 ui_discuss: "Discutir"
 ui_contact_author: "Contactar al autor"
 ui_translate_site: "Ayudar a traducir"
+ui_translate_title: "Ayuda a traducir este sitio en GitHub (consulta locales/STATUS.md para ver el progreso)"
 ui_btn_submit: "Enviar un nuevo elemento"
 ui_btn_show_favs: "★ Mostrar favoritos"
 ui_btn_share: "Compartir vista"
@@ -20,11 +20,10 @@ ui_filter_official: "Filtrar por oficial:"
 ui_filter_difficulty: "Filtrar por dificultad:"
 ui_filter_cost: "Filtrar por costo:"
 ui_filter_lang: "Filtrar por idioma:"
-ui_filter_tips: "<strong>Consejos de filtrado:</strong> Toca una etiqueta una vez
-  para <span style='color: #10b981; font-weight: bold;'>incluirla</span> (verde).
-  Tócala de nuevo para <span style='color: #ef4444; font-weight: bold; text-decoration:
-  line-through;'>excluirla</span> (rojo)."
+ui_filter_tips_label: "Consejos de filtro:"
+ui_filter_tips: "Selecciona una etiqueta una vez para incluirla (verde). Selecciónala de nuevo para excluirla (rojo), o una tercera vez para restablecerla."
 ui_sort_label: "Ordenar por:"
+ui_sort_relevance: "Relevancia"
 ui_sort_newest: "Más reciente primero"
 ui_sort_oldest: "Más antiguo primero"
 ui_show_limit: "Límite de visualización:"
@@ -35,6 +34,68 @@ ui_item_found: "elemento encontrado"
 ui_view_resource: "Ver Recurso"
 ui_content_author: "Autor del Contenido:"
 ui_added: "Añadido:"
+ui_copied: "¡Copiado!"
+ui_no_results: "No se encontraron recursos que coincidan. Prueba a ajustar tu búsqueda o limpiar los filtros."
+ui_load_error: "No se pudo cargar la lista de recursos. Recarga la página para intentarlo de nuevo."
+ui_aria_select_language: "Seleccionar idioma"
+ui_aria_toggle_theme: "Cambiar entre tema claro y oscuro"
+ui_aria_replay_tour: "Iniciar recorrido interactivo"
+ui_aria_search: "Buscar recursos"
+ui_aria_limit: "Limitar número de resultados"
+ui_aria_jump_top: "Volver arriba"
+ui_aria_toggle_favorite: "Guardar o quitar de favoritos"
+ui_aria_copy_link: "Copiar enlace directo"
+
+# --- Web Submission Modal ---
+submit_modal_title: "Enviar un recurso"
+submit_modal_subtitle: "Comparte una guía, mod, herramienta o vídeo de Snapmaker — no necesitas cuenta de GitHub."
+submit_modal_close: "Cerrar ventana"
+submit_github_prompt: "¿Prefieres GitHub?"
+submit_github_link: "Abrir plantilla de Issue"
+submit_field_title: "Título del recurso"
+submit_field_title_hint: "De 3 a 140 caracteres."
+submit_field_title_placeholder: "Guía de calibración de Input Shaper para Snapmaker U1"
+submit_field_description: "Descripción del recurso"
+submit_field_description_hint: "De 10 a 500 caracteres. Resumen en texto plano de por qué este recurso resulta útil."
+submit_field_original_link: "URL del recurso"
+submit_field_original_link_hint: "Enlace público https:// o http:// (no se permiten descargas directas de ejecutables)."
+submit_field_author_name: "Nombre del autor"
+submit_field_author_link: "URL del perfil del autor (Opcional)"
+submit_field_machine: "Modelo de máquina"
+submit_field_tool: "Herramienta / módulo"
+submit_field_category: "Tipo de recurso"
+submit_field_language: "Idioma del recurso"
+submit_field_difficulty: "Nivel de dificultad (Opcional)"
+submit_field_cost: "Coste / licencia (Opcional)"
+submit_field_select_optional: "Sin especificar"
+submit_field_official: "Recurso oficial de Snapmaker"
+submit_field_free_tags: "Etiquetas adicionales (Opcional)"
+submit_field_free_tags_hint: "Hasta 10 etiquetas separadas por comas (p. ej. enclosure, cooling, orcaslicer)."
+submit_field_free_tags_placeholder: "enclosure, cooling, orcaslicer"
+submit_field_extra_section: "Botón adicional de descarga o referencia (Opcional)"
+submit_field_extra_label: "Etiqueta del botón (Opcional)"
+submit_field_extra_label_placeholder: "Descargar STL"
+submit_field_extra_link: "URL del botón (Opcional)"
+submit_field_select_one_hint: "Selecciona al menos una opción."
+submit_btn_send: "Enviar recurso para revisión"
+submit_btn_sending: "Enviando…"
+submit_btn_cancel: "Cancelar"
+submit_btn_another: "Enviar otro recurso"
+submit_unavailable_notice: "El envío directo desde la web aún no está activo en este despliegue. Usa el enlace a la plantilla de GitHub Issue de arriba."
+submit_turnstile_required: "Completa la verificación antes de enviar."
+submit_turnstile_error: "No se pudo cargar la verificación. Recarga o usa la plantilla de GitHub Issue."
+submit_error_prefix: "Tu envío no se pudo realizar."
+submit_error_network: "No se pudo conectar con el servicio de envío. Comprueba tu conexión e inténtalo de nuevo, o usa la plantilla de GitHub Issue."
+submit_error_fix_fields: "Revisa los campos resaltados e inténtalo de nuevo."
+submit_error_title_len: "Introduce un título de entre 3 y 140 caracteres."
+submit_error_desc_len: "Introduce una descripción de entre 10 y 500 caracteres."
+submit_error_url: "Introduce un enlace público válido que comience con https:// o http://."
+submit_error_author_name: "Introduce el nombre del autor (máximo 100 caracteres)."
+submit_error_extra_pair: "Introduce tanto la etiqueta como la URL del botón, o deja ambos campos vacíos."
+submit_error_free_tags: "Introduce como máximo 10 etiquetas de hasta 40 caracteres cada una."
+submit_success_title: "Recurso enviado para revisión"
+submit_success_body: "Tu recurso se registró como el Issue de GitHub #{number}. Puedes seguir el estado de la revisión en el enlace de abajo sin cuenta de GitHub."
+submit_success_track_link: "Seguir estado en GitHub"
 
 # --- Tags ---
 tag_universal: "UNIVERSAL"
@@ -43,7 +104,6 @@ tag_laser: "LÁSER"
 tag_cnc: "CNC"
 tag_rotary: "ROTATIVO"
 tag_combined: "COMBINADO"
-
 tag_article: "ARTÍCULO"
 tag_create: "CREAR"
 tag_discussion: "DISCUSIÓN"
@@ -54,18 +114,14 @@ tag_online_tool: "HERRAMIENTA EN LÍNEA"
 tag_repair: "REPARACIÓN"
 tag_shop: "TIENDA"
 tag_video: "VÍDEO"
-
 tag_official: "OFICIAL"
 tag_unofficial: "NO OFICIAL"
-
 tag_beginner: "PRINCIPIANTE"
 tag_intermediate: "INTERMEDIO"
 tag_advanced: "AVANZADO"
-
 tag_free: "GRATIS"
 tag_paid: "DE PAGO"
 tag_freemium: "FREEMIUM"
-
 tag_ar: "AR"
 tag_da: "DA"
 tag_de: "DE"
@@ -80,33 +136,59 @@ tag_zh-cn: "ZH-CN"
 tag_zh-hk: "ZH-HK"
 tag_en-pirate: "EN-PIRATE"
 
+# --- Interactive Filter Tour ---
+tour_btn_next: "Siguiente →"
+tour_btn_prev: "← Atrás"
+tour_btn_done: "¡Entendido!"
+tour_step1_title: "¡Bienvenido a la Increíble Lista Snapmaker!"
+tour_step1_desc: "Demos un pequeño paseo para aprender a filtrar fácilmente y encontrar exactamente lo que necesitas."
+tour_step2_title: "Búsqueda Difusa"
+tour_step2_desc: "¿Buscas un firmware especializado? Intenta escribir 'PAXX12' aquí. ¡La búsqueda difusa encontrará las coincidencias más cercanas al instante!"
+tour_step2b_title: "Resultados instantáneos"
+tour_step2b_desc: "La lista se actualiza al instante y muestra exactamente cuántos recursos coinciden."
+tour_step2c_title: "Coincidencia encontrada"
+tour_step2c_desc: "¡Aquí tienes el firmware PAXX12 exacto que buscábamos, destacado entre los resultados!"
+tour_step3_title: "Filtrar por Máquina"
+tour_step3_desc: "Ahora limpia el cuadro de búsqueda y busquemos ese mismo firmware PAXX12 usando etiquetas en su lugar. Primero, haz clic en la etiqueta de máquina 'U1'."
+tour_step4_title: "Filtrar por Tipo"
+tour_step4_desc: "¡Puedes combinar filtros! Ahora haz clic en 'FIRMWARE' para encontrar actualizaciones de firmware para la U1."
+tour_step5_title: "Filtro de Exclusión"
+tour_step5_desc: "Puedes hacer doble clic en las etiquetas para volverlas rojas y EXCLUIRLAS al instante de tus resultados. ¡Haz doble clic en otras etiquetas de máquinas para excluirlas y luego desplázate hacia abajo para ver el registro PAXX12!"
+tour_step5b_title: "Encontrar con etiquetas"
+tour_step5b_desc: "¡Al combinar inclusiones y exclusiones, filtramos toda la lista hasta dar con el mismo firmware PAXX12 sin escribir nada!"
+tour_step6_title: "Guardar Favoritos"
+tour_step6_desc: "Selecciona la ★ en cualquier recurso para guardarlo localmente en tu dispositivo."
+tour_step6b_title: "Ver favoritos"
+tour_step6b_desc: "Luego selecciona '★ Mostrar favoritos' aquí arriba para ver únicamente tus elementos guardados."
+tour_step7_title: "Compartir Vistas"
+tour_step7_desc: "¿Encontraste la configuración perfecta? Haz clic en 'Compartir Vista' para copiar tus filtros exactos como enlace."
+tour_step8_title: "Compartir Enlaces"
+tour_step8_desc: "También puedes usar el ícono de enlace en tarjetas individuales para compartir directamente un recurso específico."
+tour_step9_title: "Limpiar filtros"
+tour_step9_desc: "Puedes restablecer rápidamente la vista y mostrar todos los recursos seleccionando 'Limpiar todos los filtros'. ¡Disfruta explorando!"
+tour_prompt_title: "¡Bienvenido a Awesome Snapmaker List!"
+tour_prompt_desc: "Parece que es tu primera visita al sitio. ¿Quieres hacer un recorrido rápido para aprender a encontrar lo que necesitas?"
+tour_prompt_note: "Siempre puedes iniciarlo más tarde pulsando el botón ❓ en la parte superior."
+tour_btn_skip: "Omitir"
+tour_btn_take_tour: "Hacer el recorrido"
+tour_return_msg: "Llevándote de vuelta al enlace que viniste a ver…"
+
 # --- Bot Comments ---
-bot_duplicate: "¡Gracias por tu envío! Sin embargo, parece que este recurso ya existe
-  en nuestro directorio:\n\n🔗 https://awesome-sm-list.xyz/#"
-bot_duplicate_issue: "¡Gracias por tu envío! Sin embargo, parece que alguien más ya
-  ha enviado este recurso y actualmente está pendiente de revisión en "
-bot_rejected: "¡Gracias por tu envío! Por la seguridad de nuestros usuarios, no aceptamos
-  enlaces directos a archivos ejecutables (.exe, .msi, etc.). Por favor, enlaza a
-  la página principal del proyecto o a su repositorio."
-bot_unique: "¡Gracias por tu envío! Un mantenedor revisará tu aportación en breve.
-  ¡Apreciamos tu contribución a la Awesome Snapmaker List! 🚀"
-bot_merged: "🎉 ¡Tu aportación se ha fusionado con éxito en el directorio!\n\nGracias
-  por contribuir a la Awesome Snapmaker List. Este issue está ahora formalmente cerrado."
+bot_duplicate: "¡Gracias por tu envío! Sin embargo, parece que este recurso ya existe en nuestro directorio:\n\n🔗 {link}"
+bot_duplicate_issue: "¡Gracias por tu envío! Sin embargo, parece que otra persona ya envió este recurso y actualmente está pendiente de revisión en {link}."
+bot_rejected: "¡Gracias por tu envío! Por la seguridad de nuestros usuarios, no aceptamos enlaces directos a archivos ejecutables (.exe, .msi, etc.). Por favor, enlaza a la página principal del proyecto o a su repositorio."
+bot_unique: "¡Gracias por tu envío! Un mantenedor revisará tu aportación en breve. ¡Apreciamos tu contribución a la Awesome Snapmaker List! 🚀"
+bot_merged: "🎉 ¡Tu aportación se ha fusionado con éxito en el directorio!\n\nGracias por contribuir a la Awesome Snapmaker List. Este issue está ahora formalmente cerrado."
 
 # --- GitHub Issue Template (Submit) ---
 issue_submit_title: "👉 Añadir un nuevo recurso"
-issue_submit_desc: "¡Envía un nuevo recurso (herramienta, guía, mod, etc.) a la Awesome
-  Snapmaker List!"
-issue_submit_body: "¡Gracias por tomarte el tiempo de enviar un nuevo recurso a la
-  Awesome Snapmaker List!\n\nPor favor, rellena el formulario a continuación. Una
-  vez enviado, nuestro bot automatizado generará un Pull Request para añadirlo a la
-  base de datos, ¡para que el mantenedor pueda aprobarlo con un solo clic!"
+issue_submit_desc: "¡Envía un nuevo recurso (herramienta, guía, mod, etc.) a la Awesome Snapmaker List!"
+issue_submit_body: "¡Gracias por tomarte el tiempo de enviar un nuevo recurso a la Awesome Snapmaker List!\n\nPor favor, rellena el formulario a continuación. Una vez enviado, nuestro bot automatizado generará un Pull Request para añadirlo a la base de datos, ¡para que el mantenedor pueda aprobarlo con un solo clic!"
 issue_description_label: "Descripción del recurso"
-issue_description_desc: "Proporciona un breve resumen de qué trata este recurso."
-issue_description_placeholder: "Esta guía cubre los mejores ajustes para…"
+issue_description_desc: "Proporciona un breve resumen de qué trata este recurso. (Máximo 500 caracteres; el texto más largo se recortará.)"
+issue_description_placeholder: "Guía paso a paso para calibrar Input Shaper y Pressure Advance en Snapmaker U1 y conseguir impresiones rápidas más limpias."
 issue_author_name_label: "Nombre del autor"
-issue_author_name_desc: "¿Quién creó este recurso? (Usa tu nombre o nombre de usuario
-  si es tuyo)"
+issue_author_name_desc: "¿Quién creó este recurso? (Usa tu nombre o nombre de usuario si es tuyo)"
 issue_author_link_label: "Enlace del autor"
 issue_author_link_desc: "Enlace al perfil del autor (GitHub, Thingiverse, Foro, etc.)"
 issue_original_link_label: "Enlace del contenido (URL original)"
@@ -116,90 +198,18 @@ issue_cost_label: "Costo"
 issue_language_label: "Idioma"
 issue_language_desc: "¿En qué idioma principal está este recurso?"
 issue_machine_type_label: "Tipo(s) de máquina"
-issue_machine_type_desc: "¿A qué máquinas Snapmaker aplica esto? (Selecciona todas
-  las que correspondan)"
+issue_machine_type_desc: "¿A qué máquinas Snapmaker aplica esto? (Selecciona todas las que correspondan)"
 issue_machine_tool_type_label: "Tipo(s) de herramienta de máquina"
-issue_machine_tool_type_desc: "¿Qué módulos/cabezales de herramienta son relevantes?
-  (Selecciona todos los que correspondan)"
+issue_machine_tool_type_desc: "¿Qué módulos/cabezales de herramienta son relevantes? (Selecciona todos los que correspondan)"
 issue_record_type_label: "Tipo(s) de registro"
 issue_record_type_desc: "¿Qué tipo de recurso es este? (Selecciona todos los que correspondan)"
 issue_official_label: "¿Recurso oficial de Snapmaker?"
-issue_official_desc: "¿Es este un recurso oficial de Snapmaker o una creación de la
-  comunidad?"
+issue_official_desc: "¿Es este un recurso oficial de Snapmaker o una creación de la comunidad?"
 issue_official_no: "No"
 issue_official_yes: "Sí"
 issue_free_tags_label: "Etiquetas libres"
-issue_free_tags_desc: "Etiquetas separadas por comas (p. ej. OFFICIAL, UNOFFICIAL,
-  enclosure, cooling)"
+issue_free_tags_desc: "Etiquetas separadas por comas (p. ej. OFFICIAL, UNOFFICIAL, enclosure, cooling)"
 issue_extra_btn1_label: "(Opcional) Botón extra 1 - Etiqueta"
 issue_extra_btn1_desc: "Útil para descargas directas de PDF/STL."
 issue_extra_btn1_link: "(Opcional) Botón extra 1 - Enlace"
 issue_confirm: "Al enviar este issue, confirmas que el enlace es seguro y válido."
-
-# --- GitHub Issue Template (Modify/Remove) ---
-issue_modify_title: "✏️ Modificar o eliminar un recurso"
-issue_modify_desc: "Solicita una corrección, actualización o eliminación de un recurso
-  existente en la Awesome List."
-issue_modify_body: "¡Gracias por ayudar a mantener la Awesome Snapmaker List precisa
-  y actualizada!\n\nPor favor, proporciona los detalles a continuación para que un
-  mantenedor pueda revisar y aplicar los cambios."
-issue_modify_type_label: "¿Qué quieres hacer?"
-issue_modify_type_update: "Actualizar un recurso existente (enlace roto, etiquetas
-  incorrectas, error tipográfico, etc.)"
-issue_modify_type_remove: "Eliminar un recurso (ya no existe, inapropiado, obsoleto)"
-issue_modify_current_link_label: "Enlace del recurso actual"
-issue_modify_current_link_desc: "Pega el 'Enlace del contenido' del recurso que actualmente
-  está en el sitio web."
-issue_modify_new_link_label: "Nuevo enlace del recurso (si aplica)"
-issue_modify_new_link_desc: "Si el recurso se movió a una nueva URL, pega el nuevo
-  enlace aquí. Déjalo en blanco si no aplica."
-issue_modify_reason_label: "Motivo del cambio / Nuevos detalles"
-issue_modify_reason_desc: "Explica qué necesita cambiarse (p. ej. 'El enlace está
-  muerto' o 'Por favor cambia el costo a FREE y la máquina a Artisan')."
-issue_modify_reason_placeholder: "Explica brevemente la corrección necesaria aquí…"
-tour_btn_next: Siguiente →
-tour_btn_prev: ← Atrás
-tour_btn_done: ¡Entendido!
-tour_step1_title: ¡Bienvenido a la Increíble Lista Snapmaker!
-tour_step1_desc: Demos un pequeño paseo para aprender a filtrar fácilmente y 
-  encontrar exactamente lo que necesitas.
-tour_step2_title: Búsqueda Difusa
-tour_step2_desc: ¿Buscas un firmware especializado? Intenta escribir 'PAXX12' 
-  aquí. ¡La búsqueda difusa encontrará las coincidencias más cercanas al 
-  instante!
-tour_step3_title: Filtrar por Máquina
-tour_step3_desc: Ahora limpia el cuadro de búsqueda y busquemos ese mismo 
-  firmware PAXX12 usando etiquetas en su lugar. Primero, haz clic en la etiqueta
-  de máquina 'U1'.
-tour_step4_title: Filtrar por Tipo
-tour_step4_desc: ¡Puedes combinar filtros! Ahora haz clic en 'FIRMWARE' para 
-  encontrar actualizaciones de firmware para la U1.
-tour_step5_title: Filtro de Exclusión
-tour_step5_desc: Puedes hacer doble clic en las etiquetas para volverlas rojas y
-  EXCLUIRLAS al instante de tus resultados. ¡Haz doble clic en otras etiquetas 
-  de máquinas para excluirlas y luego desplázate hacia abajo para ver el 
-  registro PAXX12!
-tour_step6_title: Guardar Favoritos
-tour_step6_desc: Haz clic en la ★ de cualquier recurso para guardarlo de forma 
-  segura en tu dispositivo. Luego, haz clic en '★ Mostrar Favoritos' aquí arriba
-  para filtrar toda la lista y ver solo los elementos guardados.
-tour_step7_title: Compartir Vistas
-tour_step7_desc: ¿Encontraste la configuración perfecta? Haz clic en 'Compartir 
-  Vista' para copiar tus filtros exactos como enlace.
-tour_step8_title: Compartir Enlaces
-tour_step8_desc: También puedes usar el ícono de enlace en tarjetas individuales
-  para compartir directamente un recurso específico.
-tour_step2b_title: "Instant Results"
-tour_step2b_desc: "The list updates instantly, showing exactly how many records match."
-tour_step2c_title: "Match Found"
-tour_step2c_desc: "Here is the exact PAXX12 firmware we're looking for, highlighted
-  among the results!"
-tour_step5b_title: "Finding with Tags"
-tour_step5b_desc: "By combining inclusions and exclusions, we've filtered the entire
-  list down to the exact same PAXX12 firmware record without typing!"
-tour_step6b_title: "View Favorites"
-tour_step6b_desc: "Then, click '★ Show Favorites' up here to filter the entire list
-  down to just your saved items."
-tour_step9_title: "Clear Filters"
-tour_step9_desc: "You can quickly reset your view and see all resources by clicking
-  'Clear All Filters'. Enjoy exploring the list!"
