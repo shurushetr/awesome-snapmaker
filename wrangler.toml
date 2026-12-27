@@ -1,0 +1,10 @@
+name = "awesome-snapmaker"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-17"
+
+[vars]
+ALLOWED_ORIGIN = "https://awesome-sm-list.xyz"
+TURNSTILE_EXPECTED_HOSTNAME = "awesome-sm-list.xyz"
+TURNSTILE_EXPECTED_ACTION = "submit-resource"
+GITHUB_REPO = "shurushetr/awesome-snapmaker"
+MAX_OPEN_WEB_ISSUES = "25"
