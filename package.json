@@ -1,9 +1,9 @@
 {
-  "name": "awesome-snapmaker-pages",
+  "name": "awesome-snapmaker-worker",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Cloudflare Pages Functions tooling and security test suite for Awesome Snapmaker List.",
+  "description": "Cloudflare Workers with Static Assets tooling and security test suite for Awesome Snapmaker List.",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

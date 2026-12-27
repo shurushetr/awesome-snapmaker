@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Synchronize allowed tags and locales into the Pages submit Function schema.
+"""Synchronize allowed tags and locales into the Worker submit API schema.
 
 Reads ``data.yml`` (``allowed_tags``) and ``locales/*.yml`` (lowercase locale
-codes) and deterministically generates ``functions/_lib/generated-schema.ts``.
+codes) and deterministically generates ``src/_lib/generated-schema.ts``.
 
 Usage:
     python3 scripts/sync_submit_schema.py          # Regenerate schema file
@@ -140,14 +140,14 @@ def render_schema_ts(repo_root: Path) -> str:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Generate functions/_lib/generated-schema.ts from data.yml allowed_tags "
+            "Generate src/_lib/generated-schema.ts from data.yml allowed_tags "
             "and locales/*.yml, or verify no drift with --check."
         )
     )
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Exit non-zero if functions/_lib/generated-schema.ts is missing or out of date.",
+        help="Exit non-zero if src/_lib/generated-schema.ts is missing or out of date.",
     )
     return parser.parse_args(argv)
 
@@ -155,7 +155,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     repo_root = Path(__file__).resolve().parent.parent
-    output_path = (repo_root / "functions" / "_lib" / "generated-schema.ts").resolve()
+    output_path = (repo_root / "src" / "_lib" / "generated-schema.ts").resolve()
     if not output_path.is_relative_to(repo_root):
         raise ValueError("Resolved output path escaped repository root")
 

@@ -1,6 +1,13 @@
 name = "awesome-snapmaker"
-pages_build_output_dir = "dist"
-compatibility_date = "2026-12-17"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# WHY: Preserve plaintext runtime variables configured in the Cloudflare Dashboard
+# (e.g., GITHUB_APP_ID, GITHUB_APP_INSTALLATION_ID) across Wrangler deploys.
+keep_vars = true
+
+[assets]
+directory = "./dist"
+run_worker_first = ["/api/*"]
 
 [vars]
 ALLOWED_ORIGIN = "https://awesome-sm-list.xyz"

@@ -2,7 +2,7 @@ import type { SubmitResourceResponse, ValidatedSubmission } from "./types";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const GITHUB_API_VERSION = "2022-11-28";
-const GITHUB_USER_AGENT = "awesome-snapmaker-pages-submit";
+const GITHUB_USER_AGENT = "awesome-snapmaker-submit-worker";
 const GITHUB_TIMEOUT_MS = 10000;
 
 const REPO_SLUG_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
