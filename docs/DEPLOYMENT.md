@@ -68,9 +68,9 @@ Ensure these lowercase labels exist on `shurushetr/awesome-snapmaker` before ena
 3. Configure the build and deploy commands:
    - **Project / Worker name:** `awesome-snapmaker` (matches `name` in `wrangler.toml`)
    - **Production branch:** `main`
-   - **Build command:**
+   - **Build command:** *(Cloudflare Workers Builds auto-runs `pip install -r requirements.txt` before this command)*
      ```bash
-     pip install --require-hashes -r requirements.txt && python3 scripts/sync_submit_schema.py --check && python3 .github/scripts/build_site.py
+     python3 scripts/sync_submit_schema.py --check && python3 .github/scripts/build_site.py
      ```
    - **Deploy command:**
      ```bash
