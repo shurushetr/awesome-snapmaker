@@ -63,7 +63,7 @@ project_info:
   repo_url: https://github.com/shurushetr/awesome-snapmaker
   repo_text: Contribute
   site_url: https://awesome-sm-list.xyz
-  hero_image: https://github.com/shurushetr/awesome-snapmaker/raw/main/images/Cropped_Lineup.jpg
+  hero_image: /images/Cropped_Lineup.jpg
 allowed_tags:
   machine_type:
   - SM_2.0
@@ -123,7 +123,7 @@ records:
   title: Snapmaker 2.0 WIKI
   description: Official wiki dedicated to Snapmaker 2.0 machines
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://wiki.snapmaker.com/en/Snapmaker_2
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -145,7 +145,7 @@ records:
   title: Snapmaker 2.0 3D Printing Quick Start Guide
   description: Official Quick Start Guide for 3D printing with Snapmaker 2.0
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/articles/360041733553-Snapmaker-2-0-3D-Printing-V1-0-0
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -168,7 +168,7 @@ records:
   title: 3D Printing tips&tricks from Snapmaker
   description: Snapmaker Academy - resource full of tips and tricks related to 3D printing.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/sections/360008076253-3D-Printing
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -192,7 +192,7 @@ records:
   title: Laser Engraving Academy
   description: From theoretical knowledge to high-level tips and tricks on using your Snapmaker, here is everything you need on your way to mastery of creating.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/sections/360009734754-Laser
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -214,7 +214,7 @@ records:
   title: Snapmaker 2.0 CNC Quick Start Guide
   description: How to quickly start with CNC engraving on Snapmaker 2.0
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/articles/360041252474-Snapmaker-2-0-CNC-V1-0-0
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -236,7 +236,7 @@ records:
   title: Snapmaker 2.0 Firmware Updates and Downloads
   description: Official forum thread where stable firmware releases are posted.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/snapmaker-2-0-firmware-updates-and-downloads/5443
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -257,7 +257,7 @@ records:
   title: Discussion of Snapmaker 2.0 Firmware Updates
   description: Dedicated discussion topic to stable firmware updates.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/discussion-of-snapmaker-2-0-firmware-updates/5441
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -276,7 +276,7 @@ records:
   title: "Vibration Compensation Beta Firmware for 2.0 Series: Stable Print Quality at Higher Speed"
   description: Forum thread dedicated to the new vibration compensation firmware by Snapmaker. Same as J1. Considered to be stable starting from v2.3.1.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/now-compatible-with-8-lead-vibration-compensation-beta-firmware-for-2-0-series-stable-print-quality-at-higher-speed/29136
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -296,7 +296,7 @@ records:
   title: Snapmaker ARTISAN - SPECS
   description: Specifications for Snapmaker Artisan
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.snapmaker.com/snapmaker-artisan/specs
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -316,7 +316,7 @@ records:
   title: Snapmaker ARTISAN - WIKI
   description: Wiki for Artisan by Snapmaker Team
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://wiki.snapmaker.com/en/snapmaker_artisan
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -336,7 +336,7 @@ records:
   title: Snapmaker Artisan Firmware Updates and Downloads
   description: Official forum thread where stable firmware releases are posted.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/snapmaker-artisan-firmware-updates-and-downloads/29975
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -356,7 +356,7 @@ records:
   title: Discussion of Snapmaker Artisan Firmware Updates
   description: Dedicated discussion topic to stable firmware updates.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/discussion-of-snapmaker-artisan-firmware-updates/29974
   date_added: '2026-03-07'
   difficulty: BEGINNER
@@ -376,7 +376,7 @@ records:
   title: Snapmaker J1/J1s Specification
   description: All the specs in one place
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.snapmaker.com/en-US/j1s-idex-3d-printer/specs
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -396,7 +396,7 @@ records:
   title: Snapmaker J1/J1s WIKI
   description: Official Wikipedia
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://wiki.snapmaker.com/en/snapmaker_j1
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -416,7 +416,7 @@ records:
   title: Snapmaker J1/J1s Firmware forum topic
   description: Official forum thread where stable firmware releases are posted.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/snapmaker-j1-j1s-firmware-updates-and-downloads/29972
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -436,7 +436,7 @@ records:
   title: Discussion of Snapmaker J1/J1s Firmware Updates
   description: Dedicated discussion topic to stable firmware updates.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/discussion-of-snapmaker-j1-j1s-firmware-updates/29973
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -457,7 +457,7 @@ records:
   title: Snapmaker RAY Specification
   description: All the specs in one page
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.snapmaker.com/snapmaker-ray-20w-40w-laser-engraver-and-cutter-with-air-assist/specs
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -477,7 +477,7 @@ records:
   title: Snapmaker Luban
   description: Topic with Luban, the 3 in 1 software updates posted
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://forum.snapmaker.com/t/snapmaker-luban-downloads-and-updates/4949
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -504,7 +504,7 @@ records:
   title: Snapmaker Luban WIKI
   description: Wikipedia section dedicated to Luban
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://wiki.snapmaker.com/en/Snapmaker_Luban
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -531,8 +531,8 @@ records:
   title: Snapmaker Forum
   description: Official Community from Snapmaker
   author_name: Snapmaker
-  author_link: snapmaker.com
-  original_link: forum.snapmaker.com
+  author_link: https://www.snapmaker.com/
+  original_link: https://forum.snapmaker.com/
   date_added: '2026-03-08'
   difficulty: BEGINNER
   cost: FREE
@@ -562,7 +562,7 @@ records:
   title: Snapmaker Discord server
   description: Created by community members. Supported by Snapmaker.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://discord.com/invite/EQHM67MJBh?utm_source=Awesome_Github_List&utm_medium=publication
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -593,7 +593,7 @@ records:
   title: Snapmaker Sub Reddit
   description: Redditors gather here.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.reddit.com/r/snapmaker/
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -624,7 +624,7 @@ records:
   title: Snapmaker U1 Facebook Group
   description: Facebook group of Snapmaker U1 printer owners.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.facebook.com/groups/snapmakeru1
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -646,7 +646,7 @@ records:
   title: Snapmaker Original/2.0 Owners
   description: Facebook group of Snapmaker 2.0 & Snapmaker Original owners.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.facebook.com/groups/snapmaker
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -672,7 +672,7 @@ records:
   title: Snapmaker Artisan Owners
   description: Facebook group of Artisan owners.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.facebook.com/groups/591569232338285
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -698,7 +698,7 @@ records:
   title: Snapmaker J1 Owners
   description: Facebook group of Snapmaker J1 owners.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.facebook.com/groups/snapmakerj1
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -720,7 +720,7 @@ records:
   title: Snapmaker GitHub
   description: Home of the Snapmaker source code.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://github.com/Snapmaker
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -743,7 +743,7 @@ records:
   title: Snapmaker YouTube
   description: YouTube channel by Snapmaker team.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.youtube.com/c/snapmaker
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -765,7 +765,7 @@ records:
   title: Snapmaker Community Page
   description: Contests, Creator Spotlight, etc.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.snapmaker.com/community
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -787,7 +787,7 @@ records:
   title: Snapmaker Thingiverse repo
   description: Official Snapmaker profile on Thingiverse with bunch of models.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.thingiverse.com/snapmakerinc
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -1665,8 +1665,9 @@ records:
     link: https://www.youtube.com/watch?v=ZgytQDoaD5M
 
 - id: tray-generator-aebc
-  title: Tray generator
-  description: Make up any tray in a few minutes with or without lids.
+  title: Tray & Paper Box Generator (Deck in a Box)
+  description: Generate custom 3D-printable trays (with or without lids) and foldable
+    cardboard or paper boxes in minutes.
   author_name: sgenoud
   author_link: https://github.com/sgenoud
   original_link: https://deckinabox.sgenoud.com/
@@ -1680,18 +1681,21 @@ records:
     - ARTISAN
     - U1
     - J1/J1s
+    - RAY
     machine_tool_type:
     - FDM
+    - LASER
     record_type:
     - CREATE
     - DOWNLOAD
     - ONLINE TOOL
     official_flag:
     - UNOFFICIAL
+    free_tags:
+    - CARDBOARD
   extra_buttons:
   - label: Support this
     link: https://ko-fi.com/stevegenoud
-
 - id: cookie-cutter-generator-ad19
   title: Cookie Cutter Generator
   description: Turn an image into a cookie cutter by uploading it.
@@ -1779,7 +1783,7 @@ records:
   title: Stencil Generator
   description: The interface on this website can support you to generate a multi-layer stencil from an input image. Handy for all kinds of lasering projects.
   author_name: StencilCreator.org
-  author_link: StencilCreator.org
+  author_link: https://www.stencilcreator.org/
   original_link: https://www.stencilcreator.org/
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -1876,32 +1880,6 @@ records:
     - ONLINE TOOL
     official_flag:
     - UNOFFICIAL
-
-- id: paper-box-generator-c80f
-  title: Paper box generator
-  description: Ever wanted to cut a foldable box?
-  author_name: Steve Genoud
-  author_link: https://ko-fi.com/stevegenoud
-  original_link: https://deckinabox.sgenoud.com/
-  date_added: '2026-03-08'
-  difficulty: BEGINNER
-  cost: FREE
-  language: EN
-  tags:
-    machine_type:
-    - SM_2.0
-    - ARTISAN
-    - RAY
-    machine_tool_type:
-    - LASER
-    record_type:
-    - CREATE
-    - DOWNLOAD
-    - ONLINE TOOL
-    official_flag:
-    - UNOFFICIAL
-    free_tags:
-    - CARDBOARD
 
 - id: slopes-wave-pattern-generator-ddeb
   title: Slopes - Wave pattern generator
@@ -2064,7 +2042,7 @@ records:
   title: "GUIDE: Resuming a failed 3D print"
   description: A way to save your 3d print. Printer got clogged and printed air for a while or the model got loose - it can be saved.
   author_name: CNC Kitchen
-  author_link: cnckitchen.com
+  author_link: https://www.cnckitchen.com/
   original_link: https://www.cnckitchen.com/blog/guide-resuming-a-failed-3d-print
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -2090,7 +2068,7 @@ records:
   title: Troubleshooting articles related to Dual Extruder issues
   description: Collection of articles for troubleshooting Dual extruder issues.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://wiki.snapmaker.com/t/dual%20extrusion
   date_added: '2026-03-08'
   difficulty: BEGINNER
@@ -2145,10 +2123,11 @@ records:
     - [Pin_Out](https://github.com/shurushetr/awesome-snapmaker/blob/main/images/Snapmaker_Parts/SP_2.0/LCD_Connector/Pinout_Ref_Img_3_Pinout.jpg)"
   author_name: nweolu
   author_link: https://forum.snapmaker.com/u/nweolu
-  original_link: snapmaker.com
+  original_link: https://github.com/shurushetr/awesome-snapmaker/tree/main/images/Snapmaker_Parts/SP_2.0/LCD_Connector
   date_added: '2026-03-08'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -2281,7 +2260,7 @@ records:
   title: Related to bed rocking - adjusting bearings in linear module
   description: Adjusting bearings in linear module - official guide on how to disassemble the linear module and adjust bearings.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/articles/1500000110341-What-should-I-do-when-the-slider-of-the-Linear-Module-comes-loose-
   date_added: '2026-03-08'
   difficulty: INTERMEDIATE
@@ -3582,7 +3561,7 @@ records:
   title: Snapmaker 2.0 A350 platform drawing
   description: DWG file of the platform.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://github.com/shurushetr/awesome-snapmaker/blob/main/files/files_from_snapmaker_team/Snapmake_2.0_A350_new_platform_design.dwg
   date_added: '2026-03-09'
   difficulty: BEGINNER
@@ -3608,7 +3587,7 @@ records:
   title: Model of the 200w CNC Shell
   description: STL file released by Snapmaker team to accelerate community contribution for accessories.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://github.com/shurushetr/awesome-snapmaker/blob/main/files/files_from_snapmaker_team/200WCNC_Shell.STL
   date_added: '2026-03-09'
   difficulty: BEGINNER
@@ -3632,7 +3611,7 @@ records:
   title: Model of the Dual Extruder Shell
   description: STL file released by Snapmaker team to accelerate community contribution for accessories.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://github.com/shurushetr/awesome-snapmaker/blob/main/files/files_from_snapmaker_team/Dual_Extruder_Shell_3DP.STL
   date_added: '2026-03-09'
   difficulty: BEGINNER
@@ -4068,7 +4047,7 @@ records:
   title: Recommended Parameters for Snapmaker 20W and 40W Laser Modules
   description: What it says in the title.
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://wiki.snapmaker.com/Snapmaker_2/manual/recommended_parameters_for_20w_and_40w_laser_modules
   date_added: '2026-03-09'
   difficulty: BEGINNER
@@ -4091,7 +4070,7 @@ records:
   title: Laser Engraving and Cutting with the 10W Laser Module.
   description: The Definitive Guide
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/articles/8072478934935-The-Definitive-Guide-to-Laser-Engraving-and-Cutting-with-the-10W-High-Power-Laser-Module-
   date_added: '2026-03-09'
   difficulty: BEGINNER
@@ -4116,7 +4095,7 @@ records:
   title: Laser Engraving and Cutting with the 200mW and 1600mW Laser Module
   description: The Definitive Guide.
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://support.snapmaker.com/hc/en-us/articles/360019025954-The-Definitive-Guide-to-Laser-Engraving-and-Cutting-with-the-200mW-and-1600mW-Laser-Module
   date_added: '2026-03-09'
   difficulty: BEGINNER
@@ -4146,11 +4125,12 @@ records:
     post](https://www.facebook.com/groups/371401856611467/user/100027477288104/)|\n\
     ||||||||[]()|"
   author_name: Community
-  author_link: forum.snapmaker.com
-  original_link: https://awesome-sm-list.xyz/
+  author_link: https://forum.snapmaker.com/
+  original_link: https://awesome-sm-list.xyz/r/collection-of-cnc-settings-feeds-and-rates-21/
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4185,11 +4165,12 @@ records:
     |Snapmaker 2.0 <br> Snapmaker J1/J1s <br> Snapmaker Artisan |Cura||Snapmaker Official|[Cura
     Plugin Link](https://wiki.snapmaker.com/en/Snapmaker_Luban/cura_plugin)|||\n||||[]()|[]()|||"
   author_name: Community
-  author_link: forum.snapmaker.com
-  original_link: https://awesome-sm-list.xyz/
+  author_link: https://forum.snapmaker.com/
+  original_link: https://awesome-sm-list.xyz/r/collection-of-3d-printing-settins-and-profiles-20/
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4232,11 +4213,12 @@ records:
     post by Alex Jennings](https://www.facebook.com/groups/snapmaker/posts/2114673665617602/)
     |\n||||||||||"
   author_name: Community
-  author_link: forum.snapmaker.com
-  original_link: n/a
+  author_link: https://forum.snapmaker.com/
+  original_link: https://awesome-sm-list.xyz/r/collection-of-laser-settings-recommended-by-community-members-19/
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4254,12 +4236,13 @@ records:
   description: Collection of videos produced by Snapmaker team about Snapmaker 
     U1
   author_name: Snapmaker
-  author_link: Snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: 
     https://forum.snapmaker.com/t/snapmaker-u1-official-video-guides/39977
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4286,6 +4269,7 @@ records:
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4316,6 +4300,7 @@ records:
   date_added: '2026-03-09'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4332,7 +4317,7 @@ records:
 - id: full-spectrum-layer-blending-with-orcaslicer-fork-12
   title: Full Spectrum layer blending with OrcaSlicer Fork
   description: |
-    <img src="images/Cards_Files/id-full-spectrum-layer-blending-with-orcaslicer-fork-12/1.jpg" alt="Mug" class="float-right" />
+    <img src="/images/Cards_Files/id-full-spectrum-layer-blending-with-orcaslicer-fork-12/1.jpg" alt="Mug" class="float-right" />
     Full Spectrum is an open source slicer for FDM printers based on 
     Snapmaker Orca and OrcaSlicer, optimized for Snapmaker's U1 multi-color 3D 
     printer with independent tool heads. This fork adds support for virtual 
@@ -4344,6 +4329,7 @@ records:
   date_added: '2026-03-09'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4372,6 +4358,7 @@ records:
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4393,6 +4380,7 @@ records:
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4423,6 +4411,7 @@ records:
   date_added: '2026-03-09'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4449,6 +4438,7 @@ records:
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4476,6 +4466,7 @@ records:
   date_added: '2026-03-09'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4501,6 +4492,7 @@ records:
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4529,6 +4521,7 @@ records:
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4548,11 +4541,12 @@ records:
   title: Snapmaker RAY Owners Facebook Group
   description: Official community for owners of the Snapmaker Ray
   author_name: Snapmaker
-  author_link: snapmaker.com
+  author_link: https://www.snapmaker.com/
   original_link: https://www.facebook.com/groups/snapmakerray
   date_added: '2026-03-09'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - RAY
@@ -4583,6 +4577,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4615,6 +4610,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4639,6 +4635,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4669,6 +4666,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREEMIUM
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4697,6 +4695,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4734,6 +4733,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4770,6 +4770,7 @@ records:
   date_added: '2026-03-10'
   difficulty: BEGINNER
   cost: FREEMIUM
+  language: EN
   tags:
     machine_type:
     - RAY
@@ -4793,6 +4794,7 @@ records:
   date_added: '2026-03-11'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4819,6 +4821,7 @@ records:
   date_added: '2026-03-11'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4851,6 +4854,7 @@ records:
   date_added: '2026-03-12'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4873,6 +4877,7 @@ records:
   date_added: '2026-03-14'
   difficulty: INTERMEDIATE
   cost: PAID
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4900,6 +4905,7 @@ records:
   date_added: '2026-03-16'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4917,11 +4923,12 @@ records:
   description: A bunch of official presets from Polymaker for Orcaslicer 
     (Snapmaker Orca compatible) for U1.
   author_name: Polymaker
-  author_link: polymaker.com
+  author_link: https://polymaker.com/
   original_link: https://presets.polymaker.com/
   date_added: '2026-03-16'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -4952,6 +4959,7 @@ records:
   date_added: '2026-03-20'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -4980,6 +4988,7 @@ records:
   date_added: '2026-03-24'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5011,6 +5020,7 @@ records:
   date_added: '2026-03-24'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5070,6 +5080,7 @@ records:
   date_added: '2026-04-20'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5093,6 +5104,7 @@ records:
   date_added: '2026-04-20'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5122,6 +5134,7 @@ records:
   date_added: '2026-04-20'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5149,6 +5162,7 @@ records:
   date_added: '2026-05-10'
   difficulty: INTERMEDIATE
   cost: FREEMIUM
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5178,6 +5192,7 @@ records:
   date_added: '2026-05-10'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5202,6 +5217,7 @@ records:
   date_added: '2026-05-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5234,6 +5250,7 @@ records:
   date_added: '2026-05-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5265,6 +5282,7 @@ records:
   date_added: '2026-05-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5298,6 +5316,7 @@ records:
   date_added: '2026-05-10'
   difficulty: BEGINNER
   cost: PAID
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5329,6 +5348,7 @@ records:
   date_added: '2026-05-10'
   difficulty: BEGINNER
   cost: FREEMIUM
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5357,6 +5377,7 @@ records:
   date_added: '2026-05-10'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5388,6 +5409,7 @@ records:
   date_added: '2026-05-10'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5420,6 +5442,7 @@ records:
   date_added: '2026-05-18'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5451,6 +5474,7 @@ records:
   date_added: '2026-05-18'
   difficulty: BEGINNER
   cost: PAID
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5481,6 +5505,7 @@ records:
   date_added: '2026-07-28'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5511,6 +5536,7 @@ records:
   date_added: '2026-07-28'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5541,6 +5567,7 @@ records:
   date_added: '2026-07-28'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5572,9 +5599,12 @@ records:
   date_added: '2026-07-28'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
+    machine_tool_type:
+    - FDM
     record_type:
     - MODS
     official_flag:
@@ -5598,6 +5628,7 @@ records:
   date_added: '2026-07-28'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5624,6 +5655,7 @@ records:
   date_added: '2026-08-01'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5650,6 +5682,7 @@ records:
   date_added: '2026-08-01'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5676,6 +5709,7 @@ records:
   date_added: '2026-08-03'
   difficulty: INTERMEDIATE
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - SM_2.0
@@ -5704,6 +5738,7 @@ records:
   date_added: '2026-09-18'
   difficulty: ADVANCED
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - U1
@@ -5736,9 +5771,13 @@ records:
   date_added: '2026-11-23'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - UNIVERSAL
+    machine_tool_type:
+    - FDM
+    - CNC
     record_type:
     - ONLINE TOOL
     official_flag:
@@ -5758,6 +5797,7 @@ records:
   date_added: '2026-11-23'
   difficulty: BEGINNER
   cost: FREE
+  language: EN
   tags:
     machine_type:
     - ARTISAN
@@ -5789,6 +5829,7 @@ records:
   date_added: '2026-11-23'
   difficulty: BEGINNER
   cost: FREEMIUM
+  language: EN
   tags:
     machine_type:
     - U1
