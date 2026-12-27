@@ -67,7 +67,7 @@ Ensure these lowercase labels exist on `shurushetr/awesome-snapmaker` before ena
    - **Production branch:** `main`
    - **Build command:**
      ```bash
-     python3 scripts/sync_submit_schema.py --check && python3 .github/scripts/build_site.py
+     pip install --require-hashes -r requirements.txt && python3 scripts/sync_submit_schema.py --check && python3 .github/scripts/build_site.py
      ```
    - **Build output directory:** `dist`
 3. Attach the custom domain **`awesome-sm-list.xyz`** under **Pages Project -> Custom domains** (Cloudflare provisions TLS automatically for the proxied apex record).
