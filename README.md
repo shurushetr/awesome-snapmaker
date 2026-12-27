@@ -1649,6 +1649,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### FDM
 
+#### [Image to 3MF - picture to multicolor 3MF in the browser](https://printaro-tools.com/convert/image-to-3mf)
+> Image to 3MF turns a picture into a multicolor 3MF in the browser. It reduces the picture to 2 to 6 colors and makes one part per color on a thin base, with a filament color stored per part, so the slicer sees separate parts to assign to toolheads. The picture is not uploaded and no account is needed. It is a general tool, not made for Snapmaker and not tested on a Snapmaker printer; the 3MF is a plain multi-part file.
+
+**Content Author:** Printaro Tools | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
 #### [snaporca-cad - Snapmaker Orca with CAD](https://github.com/tommasobbianchi/snaporca-cad)
 > Design it. Slice it. Print it. All in one window — no export, no re-import, no round-trips.
 > 
@@ -3748,6 +3757,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### FDM
 
+#### [Image to 3MF - picture to multicolor 3MF in the browser](https://printaro-tools.com/convert/image-to-3mf)
+> Image to 3MF turns a picture into a multicolor 3MF in the browser. It reduces the picture to 2 to 6 colors and makes one part per color on a thin base, with a filament color stored per part, so the slicer sees separate parts to assign to toolheads. The picture is not uploaded and no account is needed. It is a general tool, not made for Snapmaker and not tested on a Snapmaker printer; the 3MF is a plain multi-part file.
+
+**Content Author:** Printaro Tools | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
 #### [snaporca-cad - Snapmaker Orca with CAD](https://github.com/tommasobbianchi/snaporca-cad)
 > Design it. Slice it. Print it. All in one window — no export, no re-import, no round-trips.
 > 
@@ -5549,6 +5567,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### FDM
 
+#### [Image to 3MF - picture to multicolor 3MF in the browser](https://printaro-tools.com/convert/image-to-3mf)
+> Image to 3MF turns a picture into a multicolor 3MF in the browser. It reduces the picture to 2 to 6 colors and makes one part per color on a thin base, with a filament color stored per part, so the slicer sees separate parts to assign to toolheads. The picture is not uploaded and no account is needed. It is a general tool, not made for Snapmaker and not tested on a Snapmaker printer; the 3MF is a plain multi-part file.
+
+**Content Author:** Printaro Tools | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
 #### [Printer Tools — Snapmaker U1 monitoring and control app](https://printertools.app/compatibility/snapmaker-u1)
 > Printer Tools is a native iOS, Android, and macOS dashboard for the Snapmaker U1. It connects over the local network to original or paxx12 firmware and shows print progress, up to four toolheads, the live camera, files, and print history. It can pause, resume, or stop jobs. Developed by FixoLab; the app also supports other printer brands.
 
@@ -6644,6 +6671,42 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 ---
 
 ### FDM
+
+#### [How to quote a multi-part FDM print order (worked example and offline checker)](https://github.com/masa2codex/fdm-quote-worked-example)
+> A worked quote for a 21-piece FDM order, with a free two-page PDF and a Python checker. Use slicer weights and times to account for partial plates, expected reprints, labor and order fees. The example shows break-even and target prices. No printer connection, sign-in or customer STL upload is required. We wrote the guide at Benchfold Studio. The README discloses our optional paid spreadsheet.
+
+**Content Author:** Benchfold Studio | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, UNIVERSAL, FDM, ARTICLE, DOWNLOAD, UNOFFICIAL, Print Farm Management, Quoting, Cost Estimation
+
+---
+
+#### [STLWorkbench - Free Local Browser STL Editor, Repair & Model Splitter](https://stlworkbench.com/)
+> Free, no-login browser pre-slicer toolkit for 3D printing (runs 100% locally with zero file uploads). Includes millimeter scaling, lay-flat orientation, surface measurement, capped plane cropping, manifold mesh repair with 3D hole highlighting, oversized model splitting for Snapmaker build plates (with alignment dowels/pegs), and lossless 3MF <-> Binary STL conversion.
+
+**Content Author:** STLWorkbench | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, UNIVERSAL, FDM, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, STL, 3MF, mesh repair, model splitter, pre-slicer
+
+---
+
+#### [Image to 3MF - picture to multicolor 3MF in the browser](https://printaro-tools.com/convert/image-to-3mf)
+> Image to 3MF turns a picture into a multicolor 3MF in the browser. It reduces the picture to 2 to 6 colors and makes one part per color on a thin base, with a filament color stored per part, so the slicer sees separate parts to assign to toolheads. The picture is not uploaded and no account is needed. It is a general tool, not made for Snapmaker and not tested on a Snapmaker printer; the 3MF is a plain multi-part file.
+
+**Content Author:** Printaro Tools | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
+#### [Gridfinity Gen: free browser generator for Gridfinity bins and baseplates](https://gridfinitygen.com/)
+> Gridfinity Gen is a free browser generator for Gridfinity bins and baseplates, built on ostat's Gridfinity Extended OpenSCAD library. Set the size in grid units or millimetres, check it in 3D and download the STL. The drawer planner sizes a baseplate to a real drawer and splits it to fit your print bed. No account and no OpenSCAD install.
+
+**Content Author:** Gridfinity Gen | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, UNIVERSAL, FDM, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Gridfinity, storage, generator, STL
+
+---
 
 #### [STL2STEP converter - Universal STL (mesh) to STEP (B-Rep solid) conversion engine.](https://github.com/BlinkingSun/stl2step)
 > Geometry definition — what converts well. stl2step works best on purely geometric shapes: parts built from planes, cylinders, arcs, fillets and other analytic surfaces — the kind of geometry a CAD kernel authored in the first place. Organic, freeform, sculpted or 3D-scanned meshes still convert and still produce a valid solid, but their curved surfaces stay faceted, because a parametric surface can only be recovered where one actually existed. The set of shapes recognised analytically is getting...
