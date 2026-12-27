@@ -76,21 +76,18 @@ Ensure these lowercase labels exist on `shurushetr/awesome-snapmaker` before ena
      ```bash
      npx wrangler deploy
      ```
-   - **Non-production branch / Preview command:**
-     ```bash
-     npx wrangler preview
-     ```
+   - **Enable Preview builds (`Settings -> Builds -> Previews Base -> Builds for Preview branches`):** Recommend toggling **Off** — GitHub Actions (`[CI] Validate Repository`) already smoke-builds `./dist` and runs the full Python/TypeScript test suites on every PR, avoiding redundant Cloudflare builds and bot comments on automated submission or Dependabot PRs. *(If you choose to enable Preview builds, note that `Settings -> Builds` stores separate `Production` and `Previews Base` build commands, and `Previews Base` defaults to `npx wrangler preview`.)*
 4. **Advanced settings -> Build variables:** Leave **empty** during initial creation (the build step only compiles static assets and checks schema parity; runtime secrets are never needed at build time).
 5. Click **Create and deploy** to complete the initial build and Worker creation.
 
 ### Configure Runtime Variables and Secrets (Post-Deploy)
 
-After the initial deploy succeeds, open the Worker's **Settings -> Variables and Secrets** and add these 4 runtime bindings (or push secrets via `npx wrangler secret put <NAME>`):
+After the initial deploy succeeds, open the Worker's **Settings -> Variables and secrets** (under **Production**) and add the 2 required encrypted secrets (or push them via `npx wrangler secret put <NAME>`). `GITHUB_APP_ID` and `GITHUB_APP_INSTALLATION_ID` can stay in `wrangler.toml` `[vars]` or be overridden as plaintext Variables in the Dashboard:
 
 | Name | Type | Value |
 | :--- | :--- | :--- |
-| `GITHUB_APP_ID` | Text (or Secret) | Numeric GitHub App ID |
-| `GITHUB_APP_INSTALLATION_ID` | Text (or Secret) | Numeric installation ID on `shurushetr/awesome-snapmaker` |
+| `GITHUB_APP_ID` | Variable (in `wrangler.toml` `[vars]`) | Numeric GitHub App ID |
+| `GITHUB_APP_INSTALLATION_ID` | Variable (in `wrangler.toml` `[vars]`) | Numeric installation ID on `shurushetr/awesome-snapmaker` |
 | `GITHUB_APP_PRIVATE_KEY` | **Secret** (Encrypted) | Full PEM contents of the GitHub App private key |
 | `TURNSTILE_SECRET_KEY` | **Secret** (Encrypted) | Cloudflare Turnstile widget Secret Key |
 
@@ -106,11 +103,11 @@ The remaining non-secret configuration variables already have safe production de
 
 ### Connect Custom Domain & Rate Limiting
 
-1. Open the Worker's **Settings -> Domains & Routes -> `+ Add` -> Custom Domain** and add **`awesome-sm-list.xyz`**. Cloudflare automatically provisions TLS and routes the apex domain to the Worker and its static assets.
+1. Open the Worker's **Domains** tab -> add Custom Domain **`awesome-sm-list.xyz`**. Cloudflare automatically provisions TLS and routes the apex domain to the Worker and its static assets.
    - Keep `awesome-snapmaker.xyz` configured as a `301` redirect to `https://awesome-sm-list.xyz/` (no separate Worker route needed).
-2. Add a **Cloudflare WAF Rate Limiting Rule** (Free plan) on the `awesome-sm-list.xyz` zone:
-   - **URI Path** equals `/api/submit` and **Request Method** equals `POST`
-   - **Rate:** `5 requests per 10 minutes` per IP -> **Action:** `Block` (`429 Too Many Requests`).
+2. Add a **Cloudflare WAF Rate Limiting Rule** on the `awesome-sm-list.xyz` zone:
+   - **Expression:** `URI Path` equals `/api/submit`
+   - **Free plan rate:** `5 requests per 10 seconds` per IP (`10s` mitigation timeout, the Free-plan maximum) -> **Action:** `Block` (`429 Too Many Requests`). *(Higher plans can widen the window, e.g., `5 requests per 10 minutes`.)*
 
 ---
 
