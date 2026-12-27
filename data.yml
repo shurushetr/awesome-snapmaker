@@ -5973,3 +5973,34 @@ records:
     - storage
     - generator
     - STL
+- id: image-to-stl-printable-relief-from-a-picture-100
+  title: 'Image to STL: printable relief from a picture'
+  description: Turns a picture into a flat relief you can print or carve. Bright
+    areas stand high, dark areas stay low. You set the width in mm, the base and
+    the relief height, then download an STL or 3MF. It runs in the browser and 
+    the picture is not uploaded. No account. I work on the site.
+  author_name: Shapeweld
+  author_link: https://shapeweld.com
+  original_link: https://shapeweld.com/tools/image-to-stl
+  date_added: '2026-12-27'
+  difficulty: BEGINNER
+  cost: FREE
+  language: EN
+  tags:
+    machine_type:
+    - SM_2.0
+    - ARTISAN
+    - U1
+    - J1/J1s
+    machine_tool_type:
+    - FDM
+    - CNC
+    record_type:
+    - ONLINE TOOL
+    official_flag:
+    - UNOFFICIAL
+    free_tags:
+    - UNOFFICIAL
+    - relief
+    - height map
+    - image to STL

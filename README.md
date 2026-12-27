@@ -28,6 +28,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### CNC
 
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
+
+---
+
 #### [Artisan Android App source code](https://github.com/Snapmaker/Snapmaker-Artisan-Screen-App)
 > Snapmaker finally published the source code for Artisan screen - we can go wild all the way now :)
 
@@ -455,6 +464,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 ---
 
 ### FDM
+
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
+
+---
 
 #### [Artisan Android App source code](https://github.com/Snapmaker/Snapmaker-Artisan-Screen-App)
 > Snapmaker finally published the source code for Artisan screen - we can go wild all the way now :)
@@ -1474,6 +1492,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### CNC
 
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
+
+---
+
 #### [Kiri:Moto](https://grid.space/kiri/)
 > 3DP/Laser/CNC slicer in browser. It has some unique features, like slicing the model in layers for laser cutting
 
@@ -1655,6 +1682,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Printaro Tools | **Added:** 2026-12-27
 
 **Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
 
 ---
 
@@ -3020,6 +3056,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### CNC
 
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
+
+---
+
 #### [TopoMiller - Transform Any Landscape Into CNC Relief Carvings](https://www.topomiller.com/)
 > Select any location worldwide, adjust your settings, and get a perfect STL file ready for your CNC machine. Create stunning topographic relief carvings in minutes.
 
@@ -3763,6 +3808,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Printaro Tools | **Added:** 2026-12-27
 
 **Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
 
 ---
 
@@ -5455,6 +5509,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 
 ### CNC
 
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
+
+---
+
 #### [Kiri:Moto](https://grid.space/kiri/)
 > 3DP/Laser/CNC slicer in browser. It has some unique features, like slicing the model in layers for laser cutting
 
@@ -5573,6 +5636,15 @@ Maintained by [Maintainers](https://github.com/shurushetr/awesome-snapmaker/grap
 **Content Author:** Printaro Tools | **Added:** 2026-12-27
 
 **Tags:** BEGINNER, FREE, SM_2.0, U1, J1/J1s, UNIVERSAL, FDM, CREATE, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, Multi-color print, image to 3MF
+
+---
+
+#### [Image to STL: printable relief from a picture](https://shapeweld.com/tools/image-to-stl)
+> Turns a picture into a flat relief you can print or carve. Bright areas stand high, dark areas stay low. You set the width in mm, the base and the relief height, then download an STL or 3MF. It runs in the browser and the picture is not uploaded. No account. I work on the site.
+
+**Content Author:** Shapeweld | **Added:** 2026-12-27
+
+**Tags:** BEGINNER, FREE, SM_2.0, ARTISAN, U1, J1/J1s, FDM, CNC, ONLINE TOOL, UNOFFICIAL, UNOFFICIAL, relief, height map, image to STL
 
 ---
 
