@@ -1,0 +1,18 @@
+{
+  "name": "awesome-snapmaker-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Pages Functions tooling and security test suite for Awesome Snapmaker List.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync:schema": "python3 scripts/sync_submit_schema.py",
+    "sync:schema:check": "python3 scripts/sync_submit_schema.py --check"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
