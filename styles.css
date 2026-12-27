@@ -5,8 +5,9 @@
     --text-color: #212529;
     --card-bg: #ffffff;
     --card-border: #ced4da;
-    --primary-color: #0d6efd;
-    --primary-hover: #0b5ed7;
+    --primary-color: #0b5ed7;
+    --primary-hover: #0a53be;
+    --link-color: #1d4ed8;
     --secondary-bg: #e9ecef;
     --secondary-text: #596068;
     --tag-bg: #e2e3e5;
@@ -14,12 +15,12 @@
     --header-overlay: rgba(0, 0, 0, 0.62);
     --header-text: #ffffff;
     --focus-ring: #0b5ed7;
-    --success-color: #047857;
+    --success-color: #046c4e;
     --success-bg: rgba(16, 185, 129, 0.14);
     --danger-color: #b91c1c;
     --danger-bg: rgba(239, 68, 68, 0.14);
     --share-accent: #1d4ed8;
-    --fav-accent: #b45309;
+    --fav-accent: #92400e;
 }
 
 /* Dark Theme Support via System Preference OR Explicit Override */
@@ -34,8 +35,9 @@
         --text-color: #e6e8ec;
         --card-bg: #1c1f24;
         --card-border: #3a404a;
-        --primary-color: #3b82f6;
-        --primary-hover: #60a5fa;
+        --primary-color: #2563eb;
+        --primary-hover: #1d4ed8;
+        --link-color: #60a5fa;
         --secondary-bg: #2a2f38;
         --secondary-text: #aeb5bf;
         --tag-bg: #323946;
@@ -44,7 +46,7 @@
         --focus-ring: #60a5fa;
         --success-color: #34d399;
         --success-bg: rgba(52, 211, 153, 0.18);
-        --danger-color: #f87171;
+        --danger-color: #fca5a5;
         --danger-bg: rgba(248, 113, 113, 0.18);
         --share-accent: #60a5fa;
         --fav-accent: #fbbf24;
@@ -57,8 +59,9 @@
     --text-color: #e6e8ec;
     --card-bg: #1c1f24;
     --card-border: #3a404a;
-    --primary-color: #3b82f6;
-    --primary-hover: #60a5fa;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --link-color: #60a5fa;
     --secondary-bg: #2a2f38;
     --secondary-text: #aeb5bf;
     --tag-bg: #323946;
@@ -67,7 +70,7 @@
     --focus-ring: #60a5fa;
     --success-color: #34d399;
     --success-bg: rgba(52, 211, 153, 0.18);
-    --danger-color: #f87171;
+    --danger-color: #fca5a5;
     --danger-bg: rgba(248, 113, 113, 0.18);
     --share-accent: #60a5fa;
     --fav-accent: #fbbf24;
@@ -95,7 +98,7 @@ body {
 }
 
 a {
-    color: var(--primary-color);
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -749,7 +752,7 @@ select {
 }
 
 .card-description a {
-    color: var(--primary-color);
+    color: var(--link-color);
     text-decoration: underline;
 }
 
@@ -906,7 +909,7 @@ select {
     }
 
     .copy-link-btn:hover {
-        color: var(--primary-color);
+        color: var(--link-color);
         transform: scale(1.08);
     }
 }
@@ -1181,6 +1184,7 @@ dialog.submit-dialog[open] {
 }
 
 .submit-github-banner a {
+    color: var(--link-color);
     font-weight: 700;
     text-decoration: underline;
     min-height: 32px;
