@@ -1,6 +1,5 @@
 # locales/en-pirate.yml
-# Pirate English translation of the Awesome Snapmaker List UI strings.
-# Auto-generated from en.yml. Keys must not be translated.
+# Translations for Awesome Snapmaker List. See locales/en.yml and locales/STATUS.md.
 
 # --- Main UI Frontend Elements ---
 ui_title: "Awesome Snapmaker List"
@@ -9,25 +8,25 @@ ui_contribute: "Lend yer Aid"
 ui_discuss: "Parley"
 ui_contact_author: "Hail the Cap'n"
 ui_translate_site: "Help with the Scrolls"
+ui_translate_title: "Help chart this ship in other tongues on GitHub (check locales/STATUS.md)"
 ui_btn_submit: "Log a New Treasure"
 ui_btn_show_favs: "★ Show Me Booty"
 ui_btn_share: "Fly the Same Colors"
 ui_btn_clear_filters: "Toss All Filters Overboard"
 ui_filter_machine: "Filter by Vessel:"
 ui_filter_tool: "Filter by Weapon:"
-ui_filter_type: "Filter by Type:"
-ui_filter_official: "Filter by Official:"
-ui_filter_difficulty: "Filter by Difficulty:"
-ui_filter_cost: "Filter by Cost:"
+ui_filter_type: "Filter by Kind o' Plunder:"
+ui_filter_official: "Filter by Official Seal:"
+ui_filter_difficulty: "Filter by Rough Seas:"
+ui_filter_cost: "Filter by Doubloons:"
 ui_filter_lang: "Filter by Tongue:"
-ui_filter_tips: "<strong>Filter Tips, ye scallywag:</strong> Tap a tag once to <span
-  style='color: #10b981; font-weight: bold;'>Claim</span> it (green). Tap again to
-  <span style='color: #ef4444; font-weight: bold; text-decoration: line-through;'>Walk
-  the Plank</span> (red)."
-ui_sort_label: "Sort by:"
+ui_filter_tips_label: "Filter Tips, ye scallywag:"
+ui_filter_tips: "Pick a tag once to claim it (green). Pick it again to make it walk the plank (red), or a third time to clear it."
+ui_sort_label: "Arrange by:"
+ui_sort_relevance: "Closest Match, Matey"
 ui_sort_newest: "Freshest Catch First"
 ui_sort_oldest: "Old as Davy Jones First"
-ui_show_limit: "Show count limit:"
+ui_show_limit: "Cap the haul:"
 ui_limit_all: "The Whole Fleet"
 ui_search_placeholder: "Hunt fer resources…"
 ui_items_found: "treasures found"
@@ -35,6 +34,68 @@ ui_item_found: "treasure found"
 ui_view_resource: "View Treasure"
 ui_content_author: "Captain:"
 ui_added: "Looted:"
+ui_copied: "Stashed!"
+ui_no_results: "No treasure matches yer spyglass. Loosen yer search or toss the filters overboard."
+ui_load_error: "Blimey, couldn't haul the treasure ledger aboard. Reload the deck and try again."
+ui_aria_select_language: "Choose yer tongue"
+ui_aria_toggle_theme: "Switch day and night watch"
+ui_aria_replay_tour: "Set sail on the tour"
+ui_aria_search: "Search the treasure ledger"
+ui_aria_limit: "Cap number of results"
+ui_aria_jump_top: "Climb back to the crow's nest"
+ui_aria_toggle_favorite: "Stash or drop from yer booty"
+ui_aria_copy_link: "Copy direct map link"
+
+# --- Web Submission Modal ---
+submit_modal_title: "Log a New Treasure"
+submit_modal_subtitle: "Share a Snapmaker guide, mod, tool, or video — no GitHub passport needed."
+submit_modal_close: "Close hatch"
+submit_github_prompt: "Prefer sailin' via GitHub?"
+submit_github_link: "Open GitHub Issue Template"
+submit_field_title: "Treasure Name"
+submit_field_title_hint: "3 to 140 letters, matey."
+submit_field_title_placeholder: "Input Shaper Calibration Chart fer Snapmaker U1"
+submit_field_description: "Treasure Description"
+submit_field_description_hint: "10 to 500 characters. Plain-text summary o' why this haul be useful."
+submit_field_original_link: "Treasure URL"
+submit_field_original_link_hint: "Public https:// or http:// link (no direct executable downloads aboard)."
+submit_field_author_name: "Captain / Maker Name"
+submit_field_author_link: "Captain Profile URL (Optional)"
+submit_field_machine: "Machine Rig"
+submit_field_tool: "Deck Tool / Module"
+submit_field_category: "Kind o' Plunder"
+submit_field_language: "Tongue / Language"
+submit_field_difficulty: "Roughness o' the Seas (Optional)"
+submit_field_cost: "Doubloons / License (Optional)"
+submit_field_select_optional: "Not charted"
+submit_field_official: "Official Snapmaker treasure"
+submit_field_free_tags: "Extra Tags (Optional)"
+submit_field_free_tags_hint: "Up to 10 comma-separated deck tags (e.g. enclosure, cooling, orcaslicer)."
+submit_field_free_tags_placeholder: "enclosure, cooling, orcaslicer"
+submit_field_extra_section: "Extra Download or Chart Button (Optional)"
+submit_field_extra_label: "Spyglass Button Label (Optional)"
+submit_field_extra_label_placeholder: "Haul STL Aboard"
+submit_field_extra_link: "Spyglass Button URL (Optional)"
+submit_field_select_one_hint: "Pick at least one option, matey."
+submit_btn_send: "Send Treasure fer Review"
+submit_btn_sending: "Dispatchin'…"
+submit_btn_cancel: "Belay that"
+submit_btn_another: "Log Another Treasure"
+submit_unavailable_notice: "Direct deck submissions aren't hoisted on this port yet. Use the GitHub Issue template link above instead."
+submit_turnstile_required: "Clear the lookout verification check before dispatchin'."
+submit_turnstile_error: "Verification check couldn't load. Reload or use the GitHub Issue template."
+submit_error_prefix: "Yer submission wasn't dispatched."
+submit_error_network: "Couldn't hail the submission port. Check yer signal and retry, or use the GitHub Issue template."
+submit_error_fix_fields: "Check the marked fields and try again."
+submit_error_title_len: "Scribble a title between 3 and 140 letters, matey."
+submit_error_desc_len: "Scribble a description between 10 and 500 letters, matey."
+submit_error_url: "Enter a valid public link startin' with https:// or http://."
+submit_error_author_name: "Enter the maker's name (up to 100 characters)."
+submit_error_extra_pair: "Fill in both button label and URL, or leave both empty."
+submit_error_free_tags: "Log at most 10 tags, each 40 letters or fewer."
+submit_success_title: "Treasure logged fer review"
+submit_success_body: "Yer haul be logged as GitHub Issue #{number}. Track its voyage at the link below — no GitHub account needed."
+submit_success_track_link: "Track voyage status on GitHub"
 
 # --- Tags ---
 tag_universal: "ANY SHIP"
@@ -43,7 +104,6 @@ tag_laser: "LASER"
 tag_cnc: "CNC"
 tag_rotary: "SPINNIN'"
 tag_combined: "COMBINED"
-
 tag_article: "SCROLL"
 tag_create: "CRAFT"
 tag_discussion: "PARLEY"
@@ -54,18 +114,14 @@ tag_online_tool: "ONLINE TOOL"
 tag_repair: "PATCH UP"
 tag_shop: "TRADINGPOST"
 tag_video: "MOVIN' PICTURES"
-
 tag_official: "OFFICIAL"
 tag_unofficial: "ROGUE"
-
 tag_beginner: "LANDLUBBER"
 tag_intermediate: "SEA DOG"
 tag_advanced: "CAPTAIN"
-
 tag_free: "FREE BOOTY"
 tag_paid: "COSTS DOUBLOONS"
 tag_freemium: "FREEMIUM"
-
 tag_ar: "AR"
 tag_da: "DA"
 tag_de: "DE"
@@ -80,129 +136,80 @@ tag_zh-cn: "ZH-CN"
 tag_zh-hk: "ZH-HK"
 tag_en-pirate: "EN-PIRATE"
 
+# --- Interactive Filter Tour ---
+tour_btn_next: "Onwarrd →"
+tour_btn_prev: "← Retreat"
+tour_btn_done: "Arr, got it!"
+tour_step1_title: "Welcome aboard the Awesome Snapmaker List!"
+tour_step1_desc: "Let's take a quick sail to learn how to easily filter and spy exactly what ye be needin'."
+tour_step2_title: "Fuzzy Searchin'"
+tour_step2_desc: "Lookin' fer specialized firmware? Try tyin' 'PAXX12' here. The fuzzy search will instantly find the closest matches in the seven seas!"
+tour_step2b_title: "Instant Sightings"
+tour_step2b_desc: "The ledger updates on the spot, showin' how many treasures fit yer heading."
+tour_step2c_title: "Land Ho!"
+tour_step2c_desc: "There she blows — the exact PAXX12 firmware we be huntin', highlighted right in the haul!"
+tour_step3_title: "Filter by Vessel"
+tour_step3_desc: "Now clear the search box, and let's find that same PAXX12 firmware usin' flags instead. First, click the 'U1' machine flag."
+tour_step4_title: "Filter by Kind o' Plunder"
+tour_step4_desc: "Ye can combine filters! Now click 'FIRMWARE' to find U1 firmware updates."
+tour_step5_title: "Exclusion Filterin'"
+tour_step5_desc: "Ye can double-click tags to turn 'em red and instantly BANISH 'em from yer results. Double-click other machine flags to exclude 'em, then scroll down to spy the PAXX12 treasure!"
+tour_step5b_title: "Chartin' by Tags Alone"
+tour_step5b_desc: "By combinin' claims and exclusions, we narrowed the whole cargo hold down to that exact PAXX12 firmware without typin' a letter!"
+tour_step6_title: "Save Ye Favorites"
+tour_step6_desc: "Pick the ★ on any treasure to stash it safely in yer local cabin."
+tour_step6b_title: "Inspect Yer Booty"
+tour_step6b_desc: "Then pick '★ Show Me Booty' up top to filter the ledger down to yer stashed plunder alone."
+tour_step7_title: "Share Yer Spyglass"
+tour_step7_desc: "Found the perfect coordinates? Click 'Share View' to copy yer exact filters as a map link."
+tour_step8_title: "Share Map Links"
+tour_step8_desc: "Ye can also use the link icon on individual cards to directly share a specific chest of gold."
+tour_step9_title: "Clear the Deck"
+tour_step9_desc: "Reset yer spyglass and view the whole cargo hold by pickin' 'Toss All Filters Overboard'. Fair winds, matey!"
+tour_prompt_title: "Ahoy! Welcome aboard Awesome Snapmaker List!"
+tour_prompt_desc: "Looks like it be yer first voyage on this deck. Fancy a quick tour o' the rigging so ye find yer treasure fast?"
+tour_prompt_note: "Ye can always hoist the tour again later with the ❓ button up top."
+tour_btn_skip: "Skip it"
+tour_btn_take_tour: "Take the tour, aye!"
+tour_return_msg: "Steerin' ye back to the chart link ye sailed in for…"
+
 # --- Bot Comments ---
-bot_duplicate: "Arr, thanks fer the submission, matey! But shiver me timbers, this
-  treasure be already in our hold:\n\n🔗 https://awesome-sm-list.xyz/#"
-bot_duplicate_issue: "Arr, thanks fer the submission! But it seems another sea dog
-  has already logged this treasure and it be waitin' fer review in "
-bot_rejected: "Arrr, thanks fer submitting! For the safety of our crew, we don't accept
-  direct links to executable files (.exe, .msi, etc.). Please link to the project's
-  port o' call or repository instead, ya hear?"
-bot_unique: "Ahoy and thanks fer submitting! A maintainer will review yer find shortly.
-  We be grateful for yer contribution to the Awesome Snapmaker List! 🚀"
-bot_merged: "🎉 Yer submission has been welcomed into the fleet!\n\nThank ye for contributing
-  to the Awesome Snapmaker List, brave sailor. This issue be now officially sealed
-  in Davy Jones' locker."
+bot_duplicate: "Arr, thanks fer the submission, matey! But shiver me timbers, this treasure be already in our hold:\n\n🔗 {link}"
+bot_duplicate_issue: "Arr, thanks fer the submission! Another sea dog already logged this treasure and it be waitin' fer review in {link}."
+bot_rejected: "Arrr, thanks fer submitting! For the safety of our crew, we don't accept direct links to executable files (.exe, .msi, etc.). Please link to the project's port o' call or repository instead, ya hear?"
+bot_unique: "Ahoy and thanks fer submitting! A maintainer will review yer find shortly. We be grateful for yer contribution to the Awesome Snapmaker List! 🚀"
+bot_merged: "🎉 Yer submission has been welcomed into the fleet!\n\nThank ye for contributing to the Awesome Snapmaker List, brave sailor. This issue be now officially sealed in Davy Jones' locker."
 
 # --- GitHub Issue Template (Submit) ---
 issue_submit_title: "👉 Log a New Treasure"
-issue_submit_desc: "Submit a new plunder (tool, guide, mod, etc.) to the Awesome Snapmaker
-  List, ye scalawag!"
-issue_submit_body: "Ahoy, and thanks fer takin' the time to submit a new treasure
-  to the Awesome Snapmaker List!\n\nFill out the form below, matey. Once submitted,
-  our automated parrot will conjure up a Pull Request to add it to the map, so the
-  maintainer can approve it with a single slash of the cutlass!"
+issue_submit_desc: "Submit a new plunder (tool, guide, mod, etc.) to the Awesome Snapmaker List, ye scalawag!"
+issue_submit_body: "Ahoy, and thanks fer takin' the time to submit a new treasure to the Awesome Snapmaker List!\n\nFill out the form below, matey. Once submitted, our automated parrot will conjure up a Pull Request to add it to the map, so the maintainer can approve it with a single slash of the cutlass!"
 issue_description_label: "Treasure Description"
-issue_description_desc: "Give a brief account of what this treasure be about."
-issue_description_placeholder: "This here guide covers the best settings fer…"
+issue_description_desc: "Give a brief account o' what this treasure be about. (Max 500 letters; longer tales get trimmed.)"
+issue_description_placeholder: "Step-by-step log fer tunin' input shaper and pressure advance on the Snapmaker U1 fer crisp high-speed prints."
 issue_author_name_label: "Cap'n's Name"
-issue_author_name_desc: "Who crafted this treasure? (Use yer name or ship's alias
-  if it be yers)"
+issue_author_name_desc: "Who crafted this treasure? (Use yer name or ship's alias if it be yers)"
 issue_author_link_label: "Cap'n's Port"
-issue_author_link_desc: "Link to the cap'n's home port (GitHub, Thingiverse, Forum,
-  etc.)"
+issue_author_link_desc: "Link to the cap'n's home port (GitHub, Thingiverse, Forum, etc.)"
 issue_original_link_label: "Treasure Map (Original URL)"
 issue_original_link_desc: "Where be this treasure buried?"
-issue_difficulty_label: "Difficulty Level"
-issue_cost_label: "Cost"
+issue_difficulty_label: "Roughness o' the Seas"
+issue_cost_label: "Doubloons Required"
 issue_language_label: "Tongue"
 issue_language_desc: "What tongue be this treasure written in?"
 issue_machine_type_label: "Vessel Type(s)"
-issue_machine_type_desc: "Which Snapmaker ships does this apply to? (Mark all that
-  be true)"
+issue_machine_type_desc: "Which Snapmaker ships does this apply to? (Mark all that be true)"
 issue_machine_tool_type_label: "Weapon Type(s)"
-issue_machine_tool_type_desc: "Which modules/toolheads be relevant? (Mark all that
-  be true)"
-issue_record_type_label: "Record Type(s)"
+issue_machine_tool_type_desc: "Which modules/toolheads be relevant? (Mark all that be true)"
+issue_record_type_label: "Kind o' Plunder"
 issue_record_type_desc: "What manner of treasure is this? (Mark all that be true)"
 issue_official_label: "Official Snapmaker Treasure?"
-issue_official_desc: "Did Snapmaker's own crew make this, or be it the work of rogue
-  pirates?"
+issue_official_desc: "Did Snapmaker's own crew make this, or be it the work of rogue pirates?"
 issue_official_no: "Nay"
 issue_official_yes: "Aye"
-issue_free_tags_label: "Free Tags"
-issue_free_tags_desc: "Comma-separated tags (e.g. OFFICIAL, UNOFFICIAL, enclosure,
-  cooling)"
-issue_extra_btn1_label: "(Optional) Extra Button 1 - Label"
+issue_free_tags_label: "Extra Deck Tags"
+issue_free_tags_desc: "Comma-separated tags, matey (e.g. OFFICIAL, UNOFFICIAL, enclosure, cooling)"
+issue_extra_btn1_label: "(Optional) Extra Spyglass 1 - Label"
 issue_extra_btn1_desc: "Handy fer direct PDF/STL plunder."
-issue_extra_btn1_link: "(Optional) Extra Button 1 - Link"
-issue_confirm: "By submitting this issue, ye swear on Davy Jones' beard that the link
-  be safe and true."
-
-# --- GitHub Issue Template (Modify/Remove) ---
-issue_modify_title: "✏️ Alter or Scuttle a Resource"
-issue_modify_desc: "Request a fix, update, or removal of an existing resource from
-  the Awesome List, sailor."
-issue_modify_body: "Thank ye fer helping keep the Awesome Snapmaker List ship-shape
-  and up to date!\n\nProvide the details below so a maintainer can review and apply
-  the changes, arrr."
-issue_modify_type_label: "What be yer intention?"
-issue_modify_type_update: "Update an existing resource (broken link, wrong tags, typo,
-  etc.)"
-issue_modify_type_remove: "Scuttle a resource (no longer exists, inappropriate, obsolete)"
-issue_modify_current_link_label: "Current Treasure Map Link"
-issue_modify_current_link_desc: "Paste the 'Treasure Map' link of the resource currently
-  on the website."
-issue_modify_new_link_label: "New Treasure Map Link (if applicable)"
-issue_modify_new_link_desc: "If the treasure moved to a new port, paste the new link
-  here. Leave blank if not applicable."
-issue_modify_reason_label: "Reason fer Change / New Details"
-issue_modify_reason_desc: "Explain what needs to be changed (e.g. 'The link be dead,
-  arrr' or 'Please change the cost to FREE and machine to Artisan')."
-issue_modify_reason_placeholder: "Briefly explain the needed correction here, matey…"
-tour_btn_next: Onwarrd →
-tour_btn_prev: ← Retreat
-tour_btn_done: Arr, got it!
-tour_step1_title: Welcome aboard the Awesome Snapmaker List!
-tour_step1_desc: Let's take a quick sail to learn how to easily filter and spy 
-  exactly what ye be needin'.
-tour_step2_title: Fuzzy Searchin'
-tour_step2_desc: Lookin' fer specialized firmware? Try tyin' 'PAXX12' here. The 
-  fuzzy search will instantly find the closest matches in the seven seas!
-tour_step3_title: Filter by Vessel
-tour_step3_desc: Now clear the search box, and let's find that same PAXX12 
-  firmware usin' flags instead. First, click the 'U1' machine flag.
-tour_step4_title: Filter by Type
-tour_step4_desc: Ye can combine filters! Now click 'FIRMWARE' to find U1 
-  firmware updates.
-tour_step5_title: Exclusion Filterin'
-tour_step5_desc: Ye can double-click tags to turn 'em red and instantly BANISH 
-  'em from yer results. Double-click other machine flags to exclude 'em, then 
-  scroll down to spy the PAXX12 treasure!
-tour_step6_title: Save Ye Favorites
-tour_step6_desc: Click the ★ on any booty to securely stash it on yer local 
-  ship. Then, click '★ Show Favorites' up 'ere to filter the entire list down to
-  just yer saved plunder.
-tour_step7_title: Share Yer Spyglass
-tour_step7_desc: Found the perfect coordinates? Click 'Share View' to copy yer 
-  exact filters as a map link.
-tour_step8_title: Share Map Links
-tour_step8_desc: Ye can also use the link icon on individual cards to directly 
-  share a specific chest of gold.
-tour_step2b_title: Instant Rewarrds
-tour_step2b_desc: The manifest shifts like the tides, showin the exact tally 
-  souls or spoils the moment they’re spotted!
-tour_step2c_title: Target Sighted!
-tour_step2c_desc: Behold! The PAXX12 cipher shines like a gold doubloon amidst 
-  the dross—the very key to the vessel's heart be right here!
-tour_step5b_title: Huntin' by the Markings
-tour_step5b_desc: By keepin' the gold and heavin' the stones to the deep, we’ve 
-  boiled the whole manifest down to the PAXX12 cipher—all without dippin' a 
-  single nib in the ink!
-tour_step6b_title: Prize Jewels!
-tour_step6b_desc: Now, strike the '★ Star of the Sea' aloft! It’ll scuttle the 
-  chaff and leave naught but your prized plunder in plain sight!
-tour_step9_title: Scour the Hull
-tour_step9_desc: Scuttle the lot! Strike the 'Purge the Fog' mark to bring the 
-  whole fleet back into sight. Now, go forth and pillage the manifest to your 
-  heart's content!
+issue_extra_btn1_link: "(Optional) Extra Spyglass 1 - Link"
+issue_confirm: "By submitting this issue, ye swear on Davy Jones' beard that the link be safe and true."

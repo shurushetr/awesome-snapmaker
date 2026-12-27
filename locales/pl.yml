@@ -1,15 +1,14 @@
 # locales/pl.yml
-# Polish translation of the Awesome Snapmaker List UI strings.
-# Auto-generated from en.yml. Keys must not be translated.
+# Translations for Awesome Snapmaker List. See locales/en.yml and locales/STATUS.md.
 
 # --- Main UI Frontend Elements ---
 ui_title: "Awesome Snapmaker List"
-ui_subtitle: "Starannie zebrana lista świetnych zasobów, modyfikacji i poradników
-  dla Snapmaker."
+ui_subtitle: "Starannie zebrana lista świetnych zasobów, modyfikacji i poradników dla Snapmaker."
 ui_contribute: "Dodaj swój wkład"
 ui_discuss: "Dyskutuj"
 ui_contact_author: "Skontaktuj się z autorem"
 ui_translate_site: "Pomóż w tłumaczeniu"
+ui_translate_title: "Pomóż tłumaczyć tę stronę na GitHubie (sprawdź postęp w locales/STATUS.md)"
 ui_btn_submit: "Dodaj nowy element"
 ui_btn_show_favs: "★ Pokaż ulubione"
 ui_btn_share: "Udostępnij widok"
@@ -21,11 +20,10 @@ ui_filter_official: "Filtruj po oficjalności:"
 ui_filter_difficulty: "Filtruj po trudności:"
 ui_filter_cost: "Filtruj po koszcie:"
 ui_filter_lang: "Filtruj po języku:"
-ui_filter_tips: "<strong>Wskazówki dotyczące filtrów:</strong> Dotknij tag raz, aby
-  go <span style='color: #10b981; font-weight: bold;'>uwzględnić</span> (zielony).
-  Dotknij ponownie, aby go <span style='color: #ef4444; font-weight: bold; text-decoration:
-  line-through;'>wykluczyć</span> (czerwony)."
+ui_filter_tips_label: "Wskazówki dotyczące filtrów:"
+ui_filter_tips: "Wybierz tag raz, aby go uwzględnić (zielony). Wybierz ponownie, aby go wykluczyć (czerwony), lub trzeci raz, aby zresetować."
 ui_sort_label: "Sortuj według:"
+ui_sort_relevance: "Trafność"
 ui_sort_newest: "Od najnowszych"
 ui_sort_oldest: "Od najstarszych"
 ui_show_limit: "Limit wyświetlania:"
@@ -36,6 +34,68 @@ ui_item_found: "element znaleziono"
 ui_view_resource: "Zobacz Zasób"
 ui_content_author: "Autor Treści:"
 ui_added: "Dodano:"
+ui_copied: "Skopiowano!"
+ui_no_results: "Nie znaleziono pasujących zasobów. Spróbuj zmienić wyszukiwanie lub wyczyścić filtry."
+ui_load_error: "Nie udało się załadować listy zasobów. Odśwież stronę, aby spróbować ponownie."
+ui_aria_select_language: "Wybierz język"
+ui_aria_toggle_theme: "Przełącz jasny i ciemny motyw"
+ui_aria_replay_tour: "Uruchom interaktywny przewodnik"
+ui_aria_search: "Szukaj zasobów"
+ui_aria_limit: "Ogranicz liczbę wyników"
+ui_aria_jump_top: "Wróć na górę"
+ui_aria_toggle_favorite: "Dodaj lub usuń z ulubionych"
+ui_aria_copy_link: "Kopiuj bezpośredni link"
+
+# --- Web Submission Modal ---
+submit_modal_title: "Zgłoś nowy zasób"
+submit_modal_subtitle: "Podziel się poradnikiem, modem, narzędziem lub filmem dla Snapmaker — konto GitHub nie jest wymagane."
+submit_modal_close: "Zamknij okno"
+submit_github_prompt: "Wolisz GitHub?"
+submit_github_link: "Otwórz szablon Issue"
+submit_field_title: "Tytuł zasobu"
+submit_field_title_hint: "Od 3 do 140 znaków."
+submit_field_title_placeholder: "Poradnik kalibracji Input Shaper dla Snapmaker U1"
+submit_field_description: "Opis zasobu"
+submit_field_description_hint: "Od 10 do 500 znaków. Zwięzły opis tekstowy wyjaśniający przydatność zasobu."
+submit_field_original_link: "URL zasobu"
+submit_field_original_link_hint: "Publiczny link https:// lub http:// (bezpośrednie linki do plików wykonywalnych są niedozwolone)."
+submit_field_author_name: "Nazwa autora"
+submit_field_author_link: "URL profilu autora (Opcjonalnie)"
+submit_field_machine: "Model urządzenia"
+submit_field_tool: "Narzędzie / moduł"
+submit_field_category: "Typ zasobu"
+submit_field_language: "Język zasobu"
+submit_field_difficulty: "Poziom trudności (Opcjonalnie)"
+submit_field_cost: "Koszt / licencja (Opcjonalnie)"
+submit_field_select_optional: "Nie określono"
+submit_field_official: "Oficjalny zasób Snapmaker"
+submit_field_free_tags: "Dodatkowe tagi (Opcjonalnie)"
+submit_field_free_tags_hint: "Do 10 tagów rozdzielonych przecinkami (np. enclosure, cooling, orcaslicer)."
+submit_field_free_tags_placeholder: "enclosure, cooling, orcaslicer"
+submit_field_extra_section: "Dodatkowy przycisk pobierania lub odnośnika (Opcjonalnie)"
+submit_field_extra_label: "Etykieta przycisku (Opcjonalnie)"
+submit_field_extra_label_placeholder: "Pobierz STL"
+submit_field_extra_link: "URL przycisku (Opcjonalnie)"
+submit_field_select_one_hint: "Wybierz co najmniej jedną opcję."
+submit_btn_send: "Wyślij zasób do weryfikacji"
+submit_btn_sending: "Wysyłanie…"
+submit_btn_cancel: "Anuluj"
+submit_btn_another: "Zgłoś kolejny zasób"
+submit_unavailable_notice: "Bezpośrednie zgłoszenia przez stronę nie są jeszcze włączone w tym wdrożeniu. Skorzystaj z linku do szablonu GitHub Issue powyżej."
+submit_turnstile_required: "Ukończ weryfikację przed wysłaniem."
+submit_turnstile_error: "Nie udało się załadować weryfikacji. Odśwież lub użyj szablonu GitHub Issue."
+submit_error_prefix: "Twoje zgłoszenie nie zostało wysłane."
+submit_error_network: "Nie udało się połączyć z usługą zgłoszeń. Sprawdź połączenie i spróbuj ponownie lub użyj szablonu GitHub Issue."
+submit_error_fix_fields: "Sprawdź wyróżnione pola i spróbuj ponownie."
+submit_error_title_len: "Wpisz tytuł o długości od 3 do 140 znaków."
+submit_error_desc_len: "Wpisz opis o długości od 10 do 500 znaków."
+submit_error_url: "Wpisz poprawny publiczny link zaczynający się od https:// lub http://."
+submit_error_author_name: "Wpisz nazwę autora (maks. 100 znaków)."
+submit_error_extra_pair: "Podaj jednocześnie etykietę i adres URL przycisku albo zostaw oba pola puste."
+submit_error_free_tags: "Wpisz maksymalnie 10 tagów, każdy do 40 znaków."
+submit_success_title: "Zasób przesłany do weryfikacji"
+submit_success_body: "Twój zasób został zapisany jako zgłoszenie GitHub #{number}. Możesz śledzić status recenzji pod linkiem poniżej bez konta GitHub."
+submit_success_track_link: "Śledź status na GitHubie"
 
 # --- Tags ---
 tag_universal: "UNIWERSALNY"
@@ -44,7 +104,6 @@ tag_laser: "LASER"
 tag_cnc: "CNC"
 tag_rotary: "OBROTOWY"
 tag_combined: "KOMBINOWANY"
-
 tag_article: "ARTYKUŁ"
 tag_create: "TWÓRZ"
 tag_discussion: "DYSKUSJA"
@@ -55,18 +114,14 @@ tag_online_tool: "NARZĘDZIE ONLINE"
 tag_repair: "NAPRAWA"
 tag_shop: "SKLEP"
 tag_video: "WIDEO"
-
 tag_official: "OFICJALNY"
 tag_unofficial: "NIEOFICJALNY"
-
 tag_beginner: "POCZĄTKUJĄCY"
 tag_intermediate: "ŚREDNIOZAAWANSOWANY"
 tag_advanced: "ZAAWANSOWANY"
-
 tag_free: "DARMOWY"
 tag_paid: "PŁATNY"
 tag_freemium: "FREEMIUM"
-
 tag_ar: "AR"
 tag_da: "DA"
 tag_de: "DE"
@@ -81,33 +136,59 @@ tag_zh-cn: "ZH-CN"
 tag_zh-hk: "ZH-HK"
 tag_en-pirate: "EN-PIRATE"
 
+# --- Interactive Filter Tour ---
+tour_btn_next: "Dalej →"
+tour_btn_prev: "← Wstecz"
+tour_btn_done: "Rozumiem!"
+tour_step1_title: "Witamy na Niesamowitej Liście Snapmaker!"
+tour_step1_desc: "Zróbmy krótką wycieczkę, aby dowiedzieć się, jak łatwo filtrować i znajdować dokładnie to, czego potrzebujesz."
+tour_step2_title: "Wyszukiwanie Rozmyte"
+tour_step2_desc: "Szukasz specjalistycznego oprogramowania sprzętowego? Spróbuj wpisać tutaj 'PAXX12'. Wyszukiwanie rozmyte natychmiast znajdzie najbardziej dopasowane wyniki!"
+tour_step2b_title: "Natychmiastowe wyniki"
+tour_step2b_desc: "Lista odświeża się od razu, pokazując dokładnie, ile zasobów pasuje."
+tour_step2c_title: "Znaleziono dopasowanie"
+tour_step2c_desc: "Oto dokładnie ten firmware PAXX12, którego szukamy, wyróżniony wśród wyników!"
+tour_step3_title: "Filtruj według maszyny"
+tour_step3_desc: "Teraz wyczyść pole wyszukiwania i znajdźmy to samo oprogramowanie sprzętowe PAXX12 za pomocą tagów. Najpierw kliknij tag urządzenia 'U1'."
+tour_step4_title: "Filtruj według Typu"
+tour_step4_desc: "Możesz łączyć filtry! Teraz kliknij 'FIRMWARE', aby znaleźć aktualizacje oprogramowania układowego U1."
+tour_step5_title: "Filtrowanie Wykluczające"
+tour_step5_desc: "Możesz kliknąć dwukrotnie tagi, aby zmieniły kolor na czerwony i natychmiastowo WYKLUCZYĆ je z wyników. Kliknij dwukrotnie inne tagi maszyn, aby je wykluczyć, a następnie przewiń w dół, aby zobaczyć rekord PAXX12!"
+tour_step5b_title: "Wyszukiwanie tagami"
+tour_step5b_desc: "Łącząc uwzględnienia i wykluczenia, zawęziliśmy całą listę do tego samego wpisu PAXX12 bez wpisywania ani jednego słowa!"
+tour_step6_title: "Zapisz Ulubione"
+tour_step6_desc: "Wybierz ★ przy dowolnym zasobie, aby zapisać go lokalnie na swoim urządzeniu."
+tour_step6b_title: "Pokaż ulubione"
+tour_step6b_desc: "Następnie wybierz tutaj „★ Pokaż ulubione”, aby wyświetlić wyłącznie zapisane elementy."
+tour_step7_title: "Udostępnij Widoki"
+tour_step7_desc: "Znalazłeś idealną konfigurację? Kliknij „Udostępnij Widok”, aby skopiować Twoje dokładne filtry w postaci linku."
+tour_step8_title: "Udostępnij Linki"
+tour_step8_desc: "Możesz również użyć ikony linku na poszczególnych kartach, aby bezpośrednio udostępnić konkretny zasób."
+tour_step9_title: "Wyczyść filtry"
+tour_step9_desc: "Możesz szybko zresetować widok i zobaczyć wszystkie zasoby, wybierając „Wyczyść wszystkie filtry”. Miłego przeglądania!"
+tour_prompt_title: "Witaj na Awesome Snapmaker List!"
+tour_prompt_desc: "Wygląda na to, że odwiedzasz tę stronę po raz pierwszy. Chcesz przejść krótki przewodnik, żeby szybko znajdować to, czego potrzebujesz?"
+tour_prompt_note: "Zawsze możesz go uruchomić później przyciskiem ❓ u góry strony."
+tour_btn_skip: "Pomiń"
+tour_btn_take_tour: "Rozpocznij przewodnik"
+tour_return_msg: "Przenosimy Cię z powrotem do linku, z którego przyszedłeś…"
+
 # --- Bot Comments ---
-bot_duplicate: "Dzięki za przesłanie! Wygląda jednak na to, że ten zasób już istnieje
-  w naszym katalogu:\n\n🔗 https://awesome-sm-list.xyz/#"
-bot_duplicate_issue: "Dzięki za przesłanie! Wygląda jednak na to, że ktoś inny już
-  przesłał ten zasób i oczekuje on na recenzję w "
-bot_rejected: "Dzięki za przesłanie! Ze względu na bezpieczeństwo naszych użytkowników,
-  nie akceptujemy bezpośrednich linków do plików wykonywalnych (.exe, .msi itp.).
-  Prosimy, podaj link do strony głównej projektu lub jego repozytorium."
-bot_unique: "Dzięki za przesłanie! Opiekun wkrótce przejrzy Twój wpis. Doceniamy Twój
-  wkład do Awesome Snapmaker List! 🚀"
-bot_merged: "🎉 Twoje zgłoszenie zostało pomyślnie dodane do katalogu!\n\nDziękujemy
-  za wkład w Awesome Snapmaker List. Ten issue jest teraz oficjalnie zamknięty."
+bot_duplicate: "Dzięki za przesłanie! Wygląda jednak na to, że ten zasób już istnieje w naszym katalogu:\n\n🔗 {link}"
+bot_duplicate_issue: "Dzięki za przesłanie! Wygląda jednak na to, że ktoś inny już przesłał ten zasób i oczekuje on na recenzję w {link}."
+bot_rejected: "Dzięki za przesłanie! Ze względu na bezpieczeństwo naszych użytkowników, nie akceptujemy bezpośrednich linków do plików wykonywalnych (.exe, .msi itp.). Prosimy, podaj link do strony głównej projektu lub jego repozytorium."
+bot_unique: "Dzięki za przesłanie! Opiekun wkrótce przejrzy Twój wpis. Doceniamy Twój wkład do Awesome Snapmaker List! 🚀"
+bot_merged: "🎉 Twoje zgłoszenie zostało pomyślnie dodane do katalogu!\n\nDziękujemy za wkład w Awesome Snapmaker List. Ten issue jest teraz oficjalnie zamknięty."
 
 # --- GitHub Issue Template (Submit) ---
 issue_submit_title: "👉 Dodaj nowy zasób"
-issue_submit_desc: "Prześlij nowy zasób (narzędzie, poradnik, modyfikację itp.) do
-  Awesome Snapmaker List!"
-issue_submit_body: "Dzięki, że poświęcasz czas na dodanie nowego zasobu do Awesome
-  Snapmaker List!\n\nWypełnij poniższy formularz. Po przesłaniu nasz automatyczny
-  bot wygeneruje Pull Request, aby dodać go do bazy danych, a opiekun będzie mógł
-  zatwierdzić to jednym kliknięciem!"
+issue_submit_desc: "Prześlij nowy zasób (narzędzie, poradnik, modyfikację itp.) do Awesome Snapmaker List!"
+issue_submit_body: "Dzięki, że poświęcasz czas na dodanie nowego zasobu do Awesome Snapmaker List!\n\nWypełnij poniższy formularz. Po przesłaniu nasz automatyczny bot wygeneruje Pull Request, aby dodać go do bazy danych, a opiekun będzie mógł zatwierdzić to jednym kliknięciem!"
 issue_description_label: "Opis zasobu"
-issue_description_desc: "Podaj krótkie podsumowanie, czego dotyczy ten zasób."
-issue_description_placeholder: "Ten poradnik omawia najlepsze ustawienia dla…"
+issue_description_desc: "Podaj krótkie podsumowanie, czego dotyczy ten zasób. (Maks. 500 znaków; dłuższy tekst zostanie skrócony.)"
+issue_description_placeholder: "Poradnik krok po kroku kalibracji Input Shaper i Pressure Advance w Snapmaker U1 dla czystszych szybkich wydruków."
 issue_author_name_label: "Imię autora"
-issue_author_name_desc: "Kto stworzył ten zasób? (Użyj swojego imienia lub nazwy użytkownika,
-  jeśli to Twój zasób)"
+issue_author_name_desc: "Kto stworzył ten zasób? (Użyj swojego imienia lub nazwy użytkownika, jeśli to Twój zasób)"
 issue_author_link_label: "Link do autora"
 issue_author_link_desc: "Link do profilu autora (GitHub, Thingiverse, Forum itp.)"
 issue_original_link_label: "Link do treści (oryginalny URL)"
@@ -117,11 +198,9 @@ issue_cost_label: "Koszt"
 issue_language_label: "Język"
 issue_language_desc: "W jakim języku głównie napisany jest ten zasób?"
 issue_machine_type_label: "Typ/typy maszyny"
-issue_machine_type_desc: "Do których maszyn Snapmaker to pasuje? (Zaznacz wszystkie
-  odpowiednie)"
+issue_machine_type_desc: "Do których maszyn Snapmaker to pasuje? (Zaznacz wszystkie odpowiednie)"
 issue_machine_tool_type_label: "Typ/typy narzędzia maszyny"
-issue_machine_tool_type_desc: "Które moduły/głowice narzędziowe są istotne? (Zaznacz
-  wszystkie odpowiednie)"
+issue_machine_tool_type_desc: "Które moduły/głowice narzędziowe są istotne? (Zaznacz wszystkie odpowiednie)"
 issue_record_type_label: "Typ/typy rekordu"
 issue_record_type_desc: "Jakim rodzajem zasobu to jest? (Zaznacz wszystkie odpowiednie)"
 issue_official_label: "Oficjalny zasób Snapmaker?"
@@ -129,76 +208,8 @@ issue_official_desc: "Czy to oficjalny zasób Snapmaker, czy twór społecznośc
 issue_official_no: "Nie"
 issue_official_yes: "Tak"
 issue_free_tags_label: "Wolne tagi"
-issue_free_tags_desc: "Tagi oddzielone przecinkami (np. OFFICIAL, UNOFFICIAL, enclosure,
-  cooling)"
+issue_free_tags_desc: "Tagi oddzielone przecinkami (np. OFFICIAL, UNOFFICIAL, enclosure, cooling)"
 issue_extra_btn1_label: "(Opcjonalnie) Dodatkowy przycisk 1 - Etykieta"
 issue_extra_btn1_desc: "Przydatne do bezpośrednich pobrań PDF/STL."
 issue_extra_btn1_link: "(Opcjonalnie) Dodatkowy przycisk 1 - Link"
 issue_confirm: "Przesyłając ten issue, potwierdzasz, że link jest bezpieczny i prawidłowy."
-
-# --- GitHub Issue Template (Modify/Remove) ---
-issue_modify_title: "✏️ Zmodyfikuj lub usuń zasób"
-issue_modify_desc: "Zgłoś korektę, aktualizację lub usunięcie istniejącego zasobu
-  z Awesome List."
-issue_modify_body: "Dziękujemy za pomoc w utrzymaniu dokładności i aktualności Awesome
-  Snapmaker List!\n\nPodaj poniżej szczegóły, aby opiekun mógł przejrzeć i zastosować
-  zmiany."
-issue_modify_type_label: "Co chcesz zrobić?"
-issue_modify_type_update: "Zaktualizować istniejący zasób (zepsuty link, błędne tagi,
-  literówka itp.)"
-issue_modify_type_remove: "Usunąć zasób (nie istnieje, nieodpowiedni, przestarzały)"
-issue_modify_current_link_label: "Aktualny link do zasobu"
-issue_modify_current_link_desc: "Wklej 'Link do treści' zasobu, który jest obecnie
-  na stronie."
-issue_modify_new_link_label: "Nowy link do zasobu (jeśli dotyczy)"
-issue_modify_new_link_desc: "Jeśli zasób został przeniesiony pod nowy adres URL, wklej
-  nowy link tutaj. Zostaw puste, jeśli nie dotyczy."
-issue_modify_reason_label: "Powód zmiany / Nowe szczegóły"
-issue_modify_reason_desc: "Wyjaśnij, co należy zmienić (np. 'Link nie działa' lub
-  'Proszę zmienić koszt na FREE i maszynę na Artisan')."
-issue_modify_reason_placeholder: "Krótko opisz potrzebną korektę tutaj…"
-tour_btn_next: Dalej →
-tour_btn_prev: ← Wstecz
-tour_btn_done: Rozumiem!
-tour_step1_title: Witamy na Niesamowitej Liście Snapmaker!
-tour_step1_desc: Zróbmy krótką wycieczkę, aby dowiedzieć się, jak łatwo 
-  filtrować i znajdować dokładnie to, czego potrzebujesz.
-tour_step2_title: Wyszukiwanie Rozmyte
-tour_step2_desc: Szukasz specjalistycznego oprogramowania sprzętowego? Spróbuj 
-  wpisać tutaj 'PAXX12'. Wyszukiwanie rozmyte natychmiast znajdzie najbardziej 
-  dopasowane wyniki!
-tour_step3_title: Filtruj według maszyny
-tour_step3_desc: Teraz wyczyść pole wyszukiwania i znajdźmy to samo 
-  oprogramowanie sprzętowe PAXX12 za pomocą tagów. Najpierw kliknij tag 
-  urządzenia 'U1'.
-tour_step4_title: Filtruj według Typu
-tour_step4_desc: Możesz łączyć filtry! Teraz kliknij 'FIRMWARE', aby znaleźć 
-  aktualizacje oprogramowania układowego U1.
-tour_step5_title: Filtrowanie Wykluczające
-tour_step5_desc: Możesz kliknąć dwukrotnie tagi, aby zmieniły kolor na czerwony 
-  i natychmiastowo WYKLUCZYĆ je z wyników. Kliknij dwukrotnie inne tagi maszyn, 
-  aby je wykluczyć, a następnie przewiń w dół, aby zobaczyć rekord PAXX12!
-tour_step6_title: Zapisz Ulubione
-tour_step6_desc: Kliknij ★ na dowolnym zasobie, aby bezpiecznie zapisać go na 
-  swoim urządzeniu. Następnie kliknij '★ Pokaż Ulubione' tutaj, aby odfiltrować 
-  z całej listy tylko Twoje zapisane elementy.
-tour_step7_title: Udostępnij Widoki
-tour_step7_desc: Znalazłeś idealną konfigurację? Kliknij „Udostępnij Widok”, aby
-  skopiować Twoje dokładne filtry w postaci linku.
-tour_step8_title: Udostępnij Linki
-tour_step8_desc: Możesz również użyć ikony linku na poszczególnych kartach, aby 
-  bezpośrednio udostępnić konkretny zasób.
-tour_step2b_title: "Instant Results"
-tour_step2b_desc: "The list updates instantly, showing exactly how many records match."
-tour_step2c_title: "Match Found"
-tour_step2c_desc: "Here is the exact PAXX12 firmware we're looking for, highlighted
-  among the results!"
-tour_step5b_title: "Finding with Tags"
-tour_step5b_desc: "By combining inclusions and exclusions, we've filtered the entire
-  list down to the exact same PAXX12 firmware record without typing!"
-tour_step6b_title: "View Favorites"
-tour_step6b_desc: "Then, click '★ Show Favorites' up here to filter the entire list
-  down to just your saved items."
-tour_step9_title: "Clear Filters"
-tour_step9_desc: "You can quickly reset your view and see all resources by clicking
-  'Clear All Filters'. Enjoy exploring the list!"

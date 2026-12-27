@@ -1,6 +1,5 @@
 # locales/zh-hk.yml
-# Traditional Chinese (Hong Kong) translation of the Awesome Snapmaker List UI strings.
-# Auto-generated from en.yml. Keys must not be translated.
+# Translations for Awesome Snapmaker List. See locales/en.yml and locales/STATUS.md.
 
 # --- Main UI Frontend Elements ---
 ui_title: "Awesome Snapmaker List"
@@ -9,6 +8,7 @@ ui_contribute: "參與貢獻"
 ui_discuss: "討論"
 ui_contact_author: "聯絡作者"
 ui_translate_site: "協助翻譯"
+ui_translate_title: "喺 GitHub 幫手翻譯呢個網站（喺 locales/STATUS.md 查看進度）"
 ui_btn_submit: "提交新內容"
 ui_btn_show_favs: "★ 顯示收藏"
 ui_btn_share: "分享檢視"
@@ -20,10 +20,10 @@ ui_filter_official: "按官方篩選："
 ui_filter_difficulty: "按難度篩選："
 ui_filter_cost: "按費用篩選："
 ui_filter_lang: "按語言篩選："
-ui_filter_tips: "<strong>篩選提示：</strong> 點擊標籤一次可<span style='color: #10b981; font-weight:
-  bold;'>包含</span>該標籤（綠色）。再次點擊可<span style='color: #ef4444; font-weight: bold; text-decoration:
-  line-through;'>排除</span> 該標籤（紅色）。"
+ui_filter_tips_label: "篩選提示："
+ui_filter_tips: "揀標籤一次去包含佢（綠色）。再揀一次去排除佢（紅色），揀第三次就會重設。"
 ui_sort_label: "排序方式："
+ui_sort_relevance: "按相關度"
 ui_sort_newest: "最新到最舊"
 ui_sort_oldest: "最舊到最新"
 ui_show_limit: "顯示數量限制："
@@ -34,6 +34,68 @@ ui_item_found: "個結果"
 ui_view_resource: "查看資源"
 ui_content_author: "內容作者："
 ui_added: "添加時間："
+ui_copied: "已複製！"
+ui_no_results: "搵唔到符合條件嘅資源。試下改下搜尋字眼或者清除篩選條件。"
+ui_load_error: "無法載入資源列表。請重新載入頁面再試。"
+ui_aria_select_language: "選擇語言"
+ui_aria_toggle_theme: "切換淺色同深色主題"
+ui_aria_replay_tour: "開始互動導覽"
+ui_aria_search: "搜尋資源"
+ui_aria_limit: "限制顯示結果數量"
+ui_aria_jump_top: "返去頂部"
+ui_aria_toggle_favorite: "收藏或取消收藏"
+ui_aria_copy_link: "複製直接分享連結"
+
+# --- Web Submission Modal ---
+submit_modal_title: "提交新資源"
+submit_modal_subtitle: "分享 Snapmaker 教學、改裝、工具或者影片 — 唔需要 GitHub 帳戶。"
+submit_modal_close: "關閉對話框"
+submit_github_prompt: "偏好用 GitHub？"
+submit_github_link: "開啟 Issue 範本"
+submit_field_title: "資源標題"
+submit_field_title_hint: "3 至 140 個字元。"
+submit_field_title_placeholder: "Snapmaker U1 Input Shaper 校準指南"
+submit_field_description: "資源描述"
+submit_field_description_hint: "10 至 500 個字元。用純文字簡述呢個資源點樣幫到手。"
+submit_field_original_link: "資源網址"
+submit_field_original_link_hint: "公開嘅 https:// 或 http:// 連結（唔接受可執行檔直接下載連結）。"
+submit_field_author_name: "作者名稱"
+submit_field_author_link: "作者個人主頁網址（可選）"
+submit_field_machine: "適用機型"
+submit_field_tool: "工具 / 模組"
+submit_field_category: "資源類型"
+submit_field_language: "資源語言"
+submit_field_difficulty: "難度等級（可選）"
+submit_field_cost: "費用 / 授權（可選）"
+submit_field_select_optional: "未指定"
+submit_field_official: "Snapmaker 官方資源"
+submit_field_free_tags: "附加標籤（可選）"
+submit_field_free_tags_hint: "最多 10 個以逗號分隔嘅標籤（例如 enclosure, cooling, orcaslicer）。"
+submit_field_free_tags_placeholder: "enclosure, cooling, orcaslicer"
+submit_field_extra_section: "額外下載或參考按鈕（可選）"
+submit_field_extra_label: "按鈕文字（可選）"
+submit_field_extra_label_placeholder: "下載 STL"
+submit_field_extra_link: "按鈕網址（可選）"
+submit_field_select_one_hint: "請最少揀一項。"
+submit_btn_send: "提交資源等候審核"
+submit_btn_sending: "傳送緊…"
+submit_btn_cancel: "取消"
+submit_btn_another: "再提交另一個資源"
+submit_unavailable_notice: "呢個部署仲未啟用網頁直接提交。請用上面嘅 GitHub Issue 範本連結提交資源。"
+submit_turnstile_required: "傳送前請先完成驗證。"
+submit_turnstile_error: "驗證元件載入失敗。請重試或者改用 GitHub Issue 範本。"
+submit_error_prefix: "你嘅提交未有成功傳送。"
+submit_error_network: "連線唔到提交服務。請檢查網絡再試，或者改用 GitHub Issue 範本。"
+submit_error_fix_fields: "請檢查標示咗嘅欄位再試。"
+submit_error_title_len: "請輸入 3 至 140 個字元嘅標題。"
+submit_error_desc_len: "請輸入 10 至 500 個字元嘅描述。"
+submit_error_url: "請輸入以 https:// 或 http:// 開頭嘅有效公開連結。"
+submit_error_author_name: "請輸入作者名稱（最多 100 個字元）。"
+submit_error_extra_pair: "請同時填寫按鈕文字同網址，或者兩欄都留空。"
+submit_error_free_tags: "最多輸入 10 個標籤，每個唔好超過 40 個字元。"
+submit_success_title: "資源已提交審核"
+submit_success_body: "你嘅資源已經記錄為 GitHub Issue #{number}。唔使 GitHub 帳戶都可以撳下面連結追蹤審核進度。"
+submit_success_track_link: "喺 GitHub 追蹤審核狀態"
 
 # --- Tags ---
 tag_universal: "通用"
@@ -42,7 +104,6 @@ tag_laser: "鐳射"
 tag_cnc: "CNC"
 tag_rotary: "旋轉"
 tag_combined: "多功能"
-
 tag_article: "文章"
 tag_create: "創作"
 tag_discussion: "討論"
@@ -53,18 +114,14 @@ tag_online_tool: "線上工具"
 tag_repair: "維修"
 tag_shop: "商店"
 tag_video: "影片"
-
 tag_official: "官方"
 tag_unofficial: "非官方"
-
 tag_beginner: "入門"
 tag_intermediate: "進階"
 tag_advanced: "高級"
-
 tag_free: "免費"
 tag_paid: "付費"
 tag_freemium: "部分免費"
-
 tag_ar: "AR"
 tag_da: "DA"
 tag_de: "DE"
@@ -79,9 +136,46 @@ tag_zh-cn: "ZH-CN"
 tag_zh-hk: "ZH-HK"
 tag_en-pirate: "EN-PIRATE"
 
+# --- Interactive Filter Tour ---
+tour_btn_next: "下一步 →"
+tour_btn_prev: "← 退出"
+tour_btn_done: "明白喇！"
+tour_step1_title: "歡迎來到 Awesome Snapmaker List！"
+tour_step1_desc: "等我地進行一次快速參觀，了解下點樣輕鬆過濾同準確搵到你需要既野。"
+tour_step2_title: "模糊搜尋"
+tour_step2_desc: "搵緊特定韌體？試下喺度輸入'PAXX12'。模糊搜尋會即刻搵到最接近既配對項！"
+tour_step2b_title: "即時結果"
+tour_step2b_desc: "列表會即時更新，清楚顯示有幾多項資源符合搜尋。"
+tour_step2c_title: "搵到目標"
+tour_step2c_desc: "呢個就係我哋要搵嘅 PAXX12 韌體，已經喺結果入面標示出嚟！"
+tour_step3_title: "按機器類型過濾"
+tour_step3_desc: "而家清空搜尋框，等我地試下用標籤黎搵同一個 PAXX12 韌體。首先，撳'U1'機器標籤。"
+tour_step4_title: "按類型過濾"
+tour_step4_desc: "你可以組合過濾器！而家撳'FIRMWARE'以尋找 U1 韌體更新。"
+tour_step5_title: "排除過濾"
+tour_step5_desc: "你可以連撳兩下標籤令佢變紅，並即刻將佢從你既結果中排除。連撳兩下其他機器標籤將佢地排除，然後向下拉查看 PAXX12 紀錄！"
+tour_step5b_title: "用標籤搵資源"
+tour_step5b_desc: "結合包含同排除標籤，唔使打字都可以將成張清單篩到淨係得同一條 PAXX12 韌體記錄！"
+tour_step6_title: "儲存我的最愛"
+tour_step6_desc: "揀任何資源上嘅 ★，就可以將佢安全咁儲喺你嘅本地裝置。"
+tour_step6b_title: "查看收藏"
+tour_step6b_desc: "然後揀上面嘅「★ 顯示收藏」，就可以淨係睇返你儲低嘅項目。"
+tour_step7_title: "分享視圖"
+tour_step7_desc: "搵到完美既設置？撳'分享視圖'以將你既精確過濾器複製為連結。"
+tour_step8_title: "分享連結"
+tour_step8_desc: "你都可以使用個別卡片上既連結圖示直接分享特定既資源。"
+tour_step9_title: "清除篩選"
+tour_step9_desc: "揀「清除所有篩選」就可以即刻重設畫面睇返全部資源。慢慢探索啦！"
+tour_prompt_title: "歡迎嚟到 Awesome Snapmaker List！"
+tour_prompt_desc: "好似係你第一次嚟呢個網站。想唔想行個簡短導覽，學下點樣快手搵到你要嘅資料？"
+tour_prompt_note: "你隨時可以撳上面個 ❓ 掣重新開始導覽。"
+tour_btn_skip: "略過"
+tour_btn_take_tour: "開始導覽"
+tour_return_msg: "而家帶你返去啱啱嗰條連結…"
+
 # --- Bot Comments ---
-bot_duplicate: "感謝您的提交！不過這個資源已存在於我們的目錄中了：\n\n🔗 https://awesome-sm-list.xyz/#"
-bot_duplicate_issue: "感謝您的提交！不過已有人提交了這份資源，目前正在審核中，詳見 "
+bot_duplicate: "感謝您的提交！不過這個資源已存在於我們的目錄中了：\n\n🔗 {link}"
+bot_duplicate_issue: "感謝您的提交！不過已有人提交了這份資源，目前正在審核中，詳見 {link}。"
 bot_rejected: "感謝您的提交！為保障用戶安全，我們不接受直接連結至可執行檔（.exe、.msi 等）。請改為連結至專案主頁或程式碼儲存庫。"
 bot_unique: "感謝您的提交！維護者將很快審核您的提交。感謝您對 Awesome Snapmaker List 的貢獻！🚀"
 bot_merged: "🎉 您的提交已成功合併至目錄中！\n\n感謝您為 Awesome Snapmaker List 作出貢獻。此 Issue 現已正式關閉。"
@@ -89,11 +183,10 @@ bot_merged: "🎉 您的提交已成功合併至目錄中！\n\n感謝您為 Awe
 # --- GitHub Issue Template (Submit) ---
 issue_submit_title: "👉 新增資源"
 issue_submit_desc: "向 Awesome Snapmaker List 提交新資源（工具、教學、改裝方案等）！"
-issue_submit_body: "感謝您花時間向 Awesome Snapmaker List 提交新資源！\n\n請填寫以下表單。提交後，我們的自動機器人將建立
-  Pull Request 將其加入資料庫，維護者只需一鍵即可批准！"
+issue_submit_body: "感謝您花時間向 Awesome Snapmaker List 提交新資源！\n\n請填寫以下表單。提交後，我們的自動機器人將建立 Pull Request 將其加入資料庫，維護者只需一鍵即可批准！"
 issue_description_label: "資源描述"
-issue_description_desc: "簡要說明這個資源的內容。"
-issue_description_placeholder: "這份教學涵蓋了最佳設定，適用於…"
+issue_description_desc: "簡要說明這個資源的內容。（最多 500 字元，超出部分會被截斷。）"
+issue_description_placeholder: "Snapmaker U1 嘅 Input Shaper 同 Pressure Advance 校準步驟指南，幫你高速打印都保持靚效果。"
 issue_author_name_label: "作者姓名"
 issue_author_name_desc: "誰建立了這個資源？（如果是您自己的，請填寫您的名字或使用者名稱）"
 issue_author_link_label: "作者連結"
@@ -120,52 +213,3 @@ issue_extra_btn1_label: "（可選）額外按鈕 1 - 標籤"
 issue_extra_btn1_desc: "適用於直接下載 PDF/STL 檔案。"
 issue_extra_btn1_link: "（可選）額外按鈕 1 - 連結"
 issue_confirm: "提交此 Issue，即表示您確認該連結安全且有效。"
-
-# --- GitHub Issue Template (Modify/Remove) ---
-issue_modify_title: "✏️ 修改或刪除資源"
-issue_modify_desc: "請求更正、更新或刪除 Awesome List 中現有資源。"
-issue_modify_body: "感謝您協助維持 Awesome Snapmaker List 的準確性與時效性！\n\n請在下方提供詳細資訊，以便維護者審核並套用變更。"
-issue_modify_type_label: "您想做什麼？"
-issue_modify_type_update: "更新現有資源（連結失效、標籤錯誤、拼寫錯誤等）"
-issue_modify_type_remove: "刪除資源（已不存在、不當內容、已過時）"
-issue_modify_current_link_label: "目前資源連結"
-issue_modify_current_link_desc: "貼上目前網站上資源的「內容連結」。"
-issue_modify_new_link_label: "新資源連結（如適用）"
-issue_modify_new_link_desc: "如果資源已遷移至新 URL，請在此貼上新連結。如不適用請留空。"
-issue_modify_reason_label: "更改原因 / 新詳情"
-issue_modify_reason_desc: "說明需要更改的內容（例如「連結已失效」或「請將費用改為 FREE，機器改為 Artisan」）。"
-issue_modify_reason_placeholder: "請在此簡要說明所需更正…"
-tour_btn_next: 下一步 →
-tour_btn_prev: ← 退出
-tour_btn_done: 明白喇！
-tour_step1_title: 歡迎來到 Awesome Snapmaker List！
-tour_step1_desc: 等我地進行一次快速參觀，了解下點樣輕鬆過濾同準確搵到你需要既野。
-tour_step2_title: 模糊搜尋
-tour_step2_desc: 搵緊特定韌體？試下喺度輸入'PAXX12'。模糊搜尋會即刻搵到最接近既配對項！
-tour_step3_title: 按機器類型過濾
-tour_step3_desc: 而家清空搜尋框，等我地試下用標籤黎搵同一個 PAXX12 韌體。首先，撳'U1'機器標籤。
-tour_step4_title: 按類型過濾
-tour_step4_desc: 你可以組合過濾器！而家撳'FIRMWARE'以尋找 U1 韌體更新。
-tour_step5_title: 排除過濾
-tour_step5_desc: 你可以連撳兩下標籤令佢變紅，並即刻將佢從你既結果中排除。連撳兩下其他機器標籤將佢地排除，然後向下拉查看 PAXX12 紀錄！
-tour_step6_title: 儲存我的最愛
-tour_step6_desc: 撳任何資源上既 ★ 以將佢安全咁儲存到你既本地設備。然後，撳呢度既 '★ 顯示我的最愛' 
-  將成個列表過濾為淨係顯示你既儲存項目。
-tour_step7_title: 分享視圖
-tour_step7_desc: 搵到完美既設置？撳'分享視圖'以將你既精確過濾器複製為連結。
-tour_step8_title: 分享連結
-tour_step8_desc: 你都可以使用個別卡片上既連結圖示直接分享特定既資源。
-tour_step2b_title: "Instant Results"
-tour_step2b_desc: "The list updates instantly, showing exactly how many records match."
-tour_step2c_title: "Match Found"
-tour_step2c_desc: "Here is the exact PAXX12 firmware we're looking for, highlighted
-  among the results!"
-tour_step5b_title: "Finding with Tags"
-tour_step5b_desc: "By combining inclusions and exclusions, we've filtered the entire
-  list down to the exact same PAXX12 firmware record without typing!"
-tour_step6b_title: "View Favorites"
-tour_step6b_desc: "Then, click '★ Show Favorites' up here to filter the entire list
-  down to just your saved items."
-tour_step9_title: "Clear Filters"
-tour_step9_desc: "You can quickly reset your view and see all resources by clicking
-  'Clear All Filters'. Enjoy exploring the list!"
