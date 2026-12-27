@@ -1,4 +1,4 @@
-name: "[System] Build & Deploy Cloudflare Pages"
+name: "[System] Build & Deploy Cloudflare Workers"
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: "cloudflare-pages-deploy"
+  group: "cloudflare-workers-deploy"
   cancel-in-progress: false
 
 env:
@@ -47,10 +47,11 @@ jobs:
           test -f dist/data.yml
           test -f dist/de/index.html
           test -d dist/r
+          test ! -f _headers || test -f dist/_headers
 
-  deploy-cloudflare-pages:
+  deploy-cloudflare-workers:
     needs: build-and-validate
-    if: vars.CF_PAGES_DEPLOY_ENABLED == 'true'
+    if: vars.CF_WORKERS_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -71,9 +72,9 @@ jobs:
       - name: Build static site into ./dist
         run: python .github/scripts/build_site.py
 
-      - name: Deploy ./dist to Cloudflare Pages
+      - name: Deploy Worker and ./dist static assets to Cloudflare Workers
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=awesome-snapmaker
+          command: deploy
