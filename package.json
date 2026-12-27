@@ -11,7 +11,7 @@
     "sync:schema:check": "python3 scripts/sync_submit_schema.py --check"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
