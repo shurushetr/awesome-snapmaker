@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Awesome Snapmaker List">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0b5ed7"/>
+  <rect x="1.75" y="1.75" width="28.5" height="28.5" rx="6.25" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+  <path d="M16 5.5L25 10.75V21.25L16 26.5L7 21.25V10.75Z" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M12.5 11.5H19.5V15.5L16 19.75L12.5 15.5Z" fill="#ffffff"/>
+  <circle cx="16" cy="22.75" r="1.75" fill="#93c5fd"/>
+</svg>

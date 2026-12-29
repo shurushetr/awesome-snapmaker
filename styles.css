@@ -5,6 +5,7 @@
     --text-color: #212529;
     --card-bg: #ffffff;
     --card-border: #ced4da;
+    --control-border: #6c757d;
     --primary-color: #0b5ed7;
     --primary-hover: #0a53be;
     --link-color: #1d4ed8;
@@ -35,6 +36,7 @@
         --text-color: #e6e8ec;
         --card-bg: #1c1f24;
         --card-border: #3a404a;
+        --control-border: #7b8494;
         --primary-color: #2563eb;
         --primary-hover: #1d4ed8;
         --link-color: #60a5fa;
@@ -59,6 +61,7 @@
     --text-color: #e6e8ec;
     --card-bg: #1c1f24;
     --card-border: #3a404a;
+    --control-border: #7b8494;
     --primary-color: #2563eb;
     --primary-hover: #1d4ed8;
     --link-color: #60a5fa;
@@ -1547,7 +1550,411 @@ dialog.submit-dialog[open] {
     .btn,
     .filter-btn,
     dialog.submit-dialog,
-    .checkbox-pill {
+    .checkbox-pill,
+    .static-topbar,
+    .static-back-link,
+    .static-page-footer,
+    .not-found-code {
         border: 1px solid ButtonText;
+    }
+}
+
+/* Static Resource Landing Pages (/r/<id>/) & Custom 404 Page */
+body.static-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    /* WHY: Bottom safe-area inset is applied once on `.static-page-footer-inner` to avoid double padding. */
+    padding-block-end: 0;
+}
+
+.static-topbar {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.static-topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0.35rem max(1rem, env(safe-area-inset-right, 0px)) 0.35rem max(1rem, env(safe-area-inset-left, 0px));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+}
+
+.static-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1rem;
+    min-height: 44px;
+    text-decoration: none;
+}
+
+.static-brand-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 5px;
+    flex-shrink: 0;
+}
+
+.static-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid var(--control-border);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .static-back-link:hover {
+        background-color: var(--secondary-bg);
+        text-decoration: none;
+    }
+}
+
+.static-page-main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 1.5rem max(1rem, env(safe-area-inset-right, 0px)) 2.5rem max(1rem, env(safe-area-inset-left, 0px));
+}
+
+.record-detail-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    gap: 1.25rem;
+}
+
+.record-detail-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.record-detail-title {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.25;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.record-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.55rem;
+    font-size: 0.92rem;
+    color: var(--secondary-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.record-detail-meta a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.record-meta-sep {
+    color: var(--secondary-text);
+}
+
+.record-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block-end: 1.25rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.record-primary-cta,
+.record-extra-cta {
+    min-height: 44px;
+    padding: 0.6rem 1.15rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+}
+
+.record-extra-cta {
+    border-color: var(--control-border);
+}
+
+.btn-icon {
+    width: 1em;
+    height: 1em;
+    flex-shrink: 0;
+}
+
+.cta-host-muted {
+    font-weight: 500;
+    color: var(--secondary-text);
+    font-size: 0.9em;
+}
+
+.record-detail-description {
+    margin-block-end: 0;
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.65;
+    overflow-x: visible;
+}
+
+.record-detail-description p,
+.record-detail-description ul,
+.record-detail-description ol {
+    max-width: 72ch;
+}
+
+.record-detail-description code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+}
+
+.record-media {
+    margin-block: 0.75rem;
+}
+
+.record-media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--card-border);
+    margin-block-start: 0;
+}
+
+.record-detail-description .table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-block: 0.85rem;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+}
+
+.record-detail-description .table-scroll table {
+    display: table;
+    width: max-content;
+    min-width: 100%;
+    margin-block: 0;
+    border-radius: 0;
+    overflow: visible;
+    overflow-wrap: normal;
+    font-variant-numeric: tabular-nums;
+}
+
+.record-detail-description .table-scroll th {
+    white-space: nowrap;
+}
+
+.record-detail-description .table-scroll td {
+    max-width: 34ch;
+    overflow-wrap: break-word;
+}
+
+.record-detail-footer {
+    padding-block-start: 1.25rem;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.record-footer-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--link-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.static-page-footer {
+    border-top: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+.static-page-footer-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0.85rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.85rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+.static-page-footer a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Custom 404 Page */
+.static-page-main--centered {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-height: 520px) {
+    .static-page-main--centered {
+        align-items: flex-start;
+        padding-block: 1rem 1.5rem;
+    }
+}
+
+.not-found-card {
+    width: 100%;
+    padding: clamp(1.25rem, 3.5vw, 2.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+}
+
+.not-found-primary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.not-found-code {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background-color: var(--secondary-bg);
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.not-found-title {
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+    line-height: 1.2;
+    color: var(--text-color);
+    text-wrap: balance;
+}
+
+.not-found-copy {
+    font-size: 1rem;
+    color: var(--secondary-text);
+    max-width: 56ch;
+    line-height: 1.6;
+}
+
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 0.25rem;
+}
+
+.not-found-actions .btn {
+    min-height: 44px;
+    padding: 0.55rem 1.15rem;
+}
+
+.not-found-actions .secondary-btn {
+    border-color: var(--control-border);
+}
+
+.not-found-aside {
+    padding-inline-start: 1.75rem;
+    border-inline-start: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.not-found-aside-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.not-found-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.not-found-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--link-color);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* WHY: Em-based breakpoint collapses 404 split cleanly on both tablets (<= 768px) and 200% desktop text zoom. */
+@media (max-width: 56em) {
+    .not-found-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .not-found-aside {
+        padding-inline-start: 0;
+        border-inline-start: none;
+        padding-block-start: 1.1rem;
+        border-top: 1px solid var(--card-border);
+    }
+}
+
+@media (max-width: 600px) {
+    .record-detail-actions,
+    .not-found-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .record-detail-actions .btn,
+    .not-found-actions .btn {
+        width: 100%;
     }
 }

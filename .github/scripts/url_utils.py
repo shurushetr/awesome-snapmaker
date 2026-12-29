@@ -100,7 +100,10 @@ def is_executable_url(url: str) -> bool:
     if not cleaned:
         return False
 
-    parsed = urlparse(cleaned)
+    try:
+        parsed = urlparse(cleaned)
+    except ValueError:
+        return False
     if parsed.scheme.lower() not in ("http", "https") or not parsed.netloc:
         return False
 
@@ -129,7 +132,10 @@ def validate_public_url(url: str) -> tuple[bool, str]:
     if _CONTROL_OR_WS_RE.search(cleaned):
         return False, "URL contains whitespace or control characters"
 
-    parsed = urlparse(cleaned)
+    try:
+        parsed = urlparse(cleaned)
+    except ValueError:
+        return False, "URL contains malformed authority or IPv6 brackets"
     scheme = parsed.scheme.lower()
     if scheme not in ("http", "https"):
         return False, f"URL scheme '{scheme or 'missing'}' is not allowed; use https:// or http://"
@@ -168,7 +174,10 @@ def clean_tracking_params(url: str) -> str:
         return ""
 
     cleaned = url.strip()
-    parsed = urlparse(cleaned)
+    try:
+        parsed = urlparse(cleaned)
+    except ValueError:
+        return cleaned
     scheme = parsed.scheme.lower()
     if scheme not in ("http", "https") or not parsed.hostname:
         return cleaned
@@ -215,7 +224,10 @@ def normalize_url(url: str) -> str:
             return ""
         candidate = f"https://{raw}"
 
-    parsed = urlparse(candidate)
+    try:
+        parsed = urlparse(candidate)
+    except ValueError:
+        return ""
     host = (parsed.hostname or "").lower().rstrip(".")
     if not host:
         return ""

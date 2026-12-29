@@ -101,6 +101,8 @@ def test_validate_public_url_accepts_valid_public_urls(good_url):
         "https://intranet/page",
         "https://example.com/has space",
         "https://example.com:99999/badport",
+        "https://[invalid",
+        "https://foo]/bar",
         "https://example.com/" + "a" * 2100,
     ],
 )

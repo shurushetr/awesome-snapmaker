@@ -349,6 +349,35 @@ describe("Cloudflare Worker Routing (src/index.ts)", () => {
     );
     expect(response.status).toBe(201);
   });
+
+  it("delegates non-/api/* paths to env.ASSETS (serving 404.html) while keeping /api/* RFC 9457 JSON", async () => {
+    const assetsFetch = vi.fn(
+      async () =>
+        new Response("<!DOCTYPE html><h1>Page not found</h1>", {
+          status: 404,
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        }),
+    );
+    const envWithAssets = makeEnv({
+      ASSETS: { fetch: assetsFetch } as unknown as Fetcher,
+    });
+
+    const pageResp = await handleWorkerRequest(
+      new Request(`${ALLOWED_ORIGIN}/does-not-exist`, { method: "GET" }),
+      envWithAssets,
+    );
+    expect(assetsFetch).toHaveBeenCalledTimes(1);
+    expect(pageResp.status).toBe(404);
+    expect(pageResp.headers.get("Content-Type")).toContain("text/html");
+
+    const apiResp = await handleWorkerRequest(
+      new Request(`${ALLOWED_ORIGIN}/api/does-not-exist`, { method: "GET" }),
+      envWithAssets,
+    );
+    expect(assetsFetch).toHaveBeenCalledTimes(1);
+    expect(apiResp.status).toBe(404);
+    expect(apiResp.headers.get("Content-Type")).toContain("application/problem+json");
+  });
 });
 
 describe("POST /api/submit — Positive & RS256 Auth Flows", () => {
