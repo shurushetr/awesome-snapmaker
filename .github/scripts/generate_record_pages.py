@@ -19,6 +19,7 @@ import html
 import json
 import posixpath
 import re
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -511,6 +512,15 @@ def _safe_json_ld(payload: dict[str, Any]) -> str:
     )
 
 
+def _format_human_date(raw_date: str) -> str:
+    """Format `YYYY-MM-DD` into concise human-readable English (e.g. `Mar 9, 2026`)."""
+    try:
+        parsed = date.fromisoformat(raw_date)
+    except ValueError:
+        return raw_date
+    return f"{parsed.strftime('%b')} {parsed.day}, {parsed.year}"
+
+
 def _display_tag(raw_tag: str) -> str:
     return TAG_DISPLAY_LABELS.get(raw_tag, raw_tag)
 
@@ -600,8 +610,9 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
     if date_added:
         safe_date = html.escape(date_added, quote=True)
         if DATE_RE.fullmatch(date_added):
+            human_date = html.escape(_format_human_date(date_added), quote=True)
             meta_parts.append(
-                f'<span>Added <time datetime="{safe_date}">{safe_date}</time></span>'
+                f'<span>Added <time datetime="{safe_date}">{human_date}</time></span>'
             )
         else:
             meta_parts.append(f"<span>Added {safe_date}</span>")
@@ -664,20 +675,28 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
         else ""
     )
 
-    # Categorized tags matching main directory classes.
+    # Categorized tags + explicit return link at bottom of card.
     badges, keywords = _collect_tags(record)
-    tags_html = ""
+    footer_inner_parts: list[str] = []
     if badges:
         spans = [
             f'<span class="tag{" " + cls if cls else ""}">{html.escape(label, quote=True)}</span>'
             for label, cls in badges
         ]
-        tags_html = (
-            '<footer class="record-detail-footer">\n'
+        footer_inner_parts.append(
             '                <div class="card-tags" aria-label="Resource tags">\n'
             + "\n".join(f"                    {s}" for s in spans)
-            + "\n                </div>\n            </footer>"
+            + "\n                </div>"
         )
+    footer_inner_parts.append(
+        f'                <a class="record-footer-back" href="/#{safe_rid}">'
+        f'<span aria-hidden="true">&larr;</span><span>Back to {SITE_NAME}</span></a>'
+    )
+    tags_html = (
+        '<footer class="record-detail-footer">\n'
+        + "\n".join(footer_inner_parts)
+        + "\n            </footer>"
+    )
 
     # Structured Schema.org JSON-LD.
     main_entity: dict[str, Any] = {
@@ -753,9 +772,9 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
                 <img src="/favicon.svg" alt="" width="24" height="24" class="static-brand-icon" aria-hidden="true">
                 <span>{SITE_NAME}</span>
             </a>
-            <a class="static-back-link" href="/#{safe_rid}">
+            <a class="static-back-link" href="/#{safe_rid}" aria-label="Back to {SITE_NAME}">
                 <span aria-hidden="true">&larr;</span>
-                <span>Back to {SITE_NAME}</span>
+                <span>All resources</span>
             </a>
         </div>
     </header>
