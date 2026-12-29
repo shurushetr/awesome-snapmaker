@@ -8,7 +8,7 @@ keep_vars = true
 [assets]
 directory = "./dist"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/api", "/api/*"]
 
 [vars]
 ALLOWED_ORIGIN = "https://awesome-sm-list.xyz"

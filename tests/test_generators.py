@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-from html.parser import HTMLParser
 import json
-from pathlib import Path
+import time
 import tomllib
-
-import pytest
+from html.parser import HTMLParser
+from pathlib import Path
 
 import build_site
 import generate_i18n_status
@@ -15,6 +14,7 @@ import generate_localized_pages
 import generate_og_tags
 import generate_readme
 import generate_record_pages
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -210,7 +210,8 @@ def test_generate_record_pages_security_seo_and_static_landing(mini_repo: Path):
     assert 'href="https://www.github.com/maker-x/snapmaker-mod"' in html_out
     assert "Open on <bdi>github.com</bdi>" in html_out
     assert "Download STL" in html_out
-    assert "(printables.com)" in html_out
+    assert "(<bdi>printables.com</bdi>)" in html_out
+    assert "<bdi>Maker &lt;script&gt;x&lt;/script&gt;</bdi>" in html_out
     assert "Evil JS" not in html_out
     assert 'href="/#safe-mod-42"' in html_out
     assert "Back to Awesome Snapmaker List" in html_out
@@ -260,9 +261,68 @@ def test_generate_record_pages_security_seo_and_static_landing(mini_repo: Path):
     assert "<h2>Reference notes</h2>" in fallback_html
 
     # Path traversal and JS breakout IDs must be rejected.
-    for bad_id in ("../../etc", 'foo");alert(1);//', "UpperCase-1", "bad_underscore", ""):
+    for bad_id in ("../../etc", 'foo");alert(1);//', "UpperCase-1", "bad_underscore", "", "a" * 129):
         with pytest.raises(ValueError, match="Invalid record id"):
             generate_record_pages.render_record_page({"id": bad_id, "title": "Evil"})
+
+
+def test_generate_record_pages_hardening_against_redos_path_escapes_and_malformed_urls():
+    """Regression suite for CWE-1333 ReDoS, CWE-22 image escapes, and A10 malformed URLs."""
+    # 1. CWE-1333: Linear-time heading, table separator, and clean_description performance.
+    t0 = time.monotonic()
+    generate_record_pages.render_markdown_safe("# a" + (" " * 2500) + "!")
+    generate_record_pages.render_markdown_safe((" " * 5000) + "!")
+    generate_record_pages.clean_description(("\n" * 600) + "!")
+    assert time.monotonic() - t0 < 0.25
+
+    # 2. CWE-22 & control-char escapes on local image paths must fail closed.
+    for bad_img in (
+        "/images/%2e%2e/api/submit",
+        "/images/.%2e/data.yml",
+        "images/%2e%2e/data.yml",
+        "/images/foo\\bar.jpg",
+        "/images/foo?x=1",
+        "/images/foo#frag",
+        "/images/foo\nbar.jpg",
+        "http://example.com/non-https.jpg",
+        "https://127.0.0.1/internal.jpg",
+        "http://169.254.169.254/latest/meta-data/",
+    ):
+        assert generate_record_pages.render_markdown_safe(f'<img src="{bad_img}" />') == ""
+        assert (
+            generate_record_pages.extract_image(f'<img src="{bad_img}" />')
+            == generate_record_pages.DEFAULT_IMAGE
+        )
+    # HTML entity-encoded newline/tab in img src must not leak into og:image.
+    assert (
+        generate_record_pages.extract_image('<img src="/images/foo&#10;bar&#x09;baz">')
+        == generate_record_pages.DEFAULT_IMAGE
+    )
+
+    # 3. A10: Malformed bracketed IPv6 URLs and BiDi overrides must fail closed without raising.
+    for bad_url in (
+        "https://[invalid",
+        "https://foo]/bar",
+        "https://example.com/\u202eevil",
+    ):
+        assert generate_record_pages.safe_external_url(bad_url) is None
+        _, rendered = generate_record_pages.render_record_page(
+            {
+                "id": "malformed-url-safe",
+                "title": "Malformed URL Test",
+                "description": f'[link]({bad_url}) <img src="{bad_url}" width="١٢٣" />',
+                "original_link": bad_url,
+                "author_link": bad_url,
+            }
+        )
+        assert bad_url not in rendered
+
+    # 4. Non-ASCII digits in width/height must be rejected.
+    img_rendered = generate_record_pages.render_markdown_safe(
+        '<img src="/images/Cards_Files/a/1.jpg" width="١٢٣" height="400" alt="Pic" />'
+    )
+    assert 'width="' not in img_rendered
+    assert 'height="400"' in img_rendered
 
 
 def test_generate_readme_fixes_toc_slugs_and_urls(mini_repo: Path):
@@ -397,6 +457,7 @@ def test_wrangler_headers_and_spdx_license_contracts():
     assert isinstance(assets, dict)
     assert assets.get("directory") == "./dist"
     assert assets.get("not_found_handling") == "404-page"
+    assert "/api" in (assets.get("run_worker_first") or [])
     assert "/api/*" in (assets.get("run_worker_first") or [])
 
     headers_text = (REPO_ROOT / "_headers").read_text(encoding="utf-8")

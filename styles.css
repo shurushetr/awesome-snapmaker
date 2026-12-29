@@ -1564,6 +1564,8 @@ body.static-page {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    /* WHY: Bottom safe-area inset is applied once on `.static-page-footer-inner` to avoid double padding. */
+    padding-block-end: 0;
 }
 
 .static-topbar {
@@ -1574,7 +1576,7 @@ body.static-page {
 .static-topbar-inner {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 0.65rem 1rem;
+    padding: 0.65rem max(1rem, env(safe-area-inset-right, 0px)) 0.65rem max(1rem, env(safe-area-inset-left, 0px));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1629,7 +1631,7 @@ body.static-page {
     width: 100%;
     max-width: 1040px;
     margin: 0 auto;
-    padding: 1.5rem 1rem 2.5rem;
+    padding: 1.5rem max(1rem, env(safe-area-inset-right, 0px)) 2.5rem max(1rem, env(safe-area-inset-left, 0px));
 }
 
 .record-detail-card {
@@ -1775,7 +1777,7 @@ body.static-page {
 .static-page-footer-inner {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.85rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.85rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1787,7 +1789,7 @@ body.static-page {
     color: var(--link-color);
     text-decoration: underline;
     text-underline-offset: 2px;
-    min-height: 36px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
 }

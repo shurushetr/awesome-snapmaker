@@ -6,50 +6,57 @@ with zero inline executable `<script>` tags, full `<meta name="description">`,
 sanitized Markdown/HTML descriptions, destination host previews, and a direct
 return link to `/#<id>`.
 
-Hardened against path traversal (`^[a-z0-9-]+$` + `.resolve().is_relative_to()`),
-HTML/attribute XSS (`html.escape` + allow-listed Markdown/image rendering),
-unsafe URL schemes, and JSON-LD `</script>` breakout.
+Hardened against path traversal (`^[a-z0-9-]{1,128}$` + `.resolve().is_relative_to()`),
+percent-encoded/backslash local image escapes, HTML/attribute XSS (`html.escape` +
+allow-listed Markdown/image rendering), unsafe URL schemes/IPs, ReDoS (`CWE-1333`),
+malformed URL exceptions, and JSON-LD `</script>` breakout.
 """
 
 from __future__ import annotations
 
 import argparse
 import html
-from html.parser import HTMLParser
 import json
+import posixpath
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
-
-from ruamel.yaml import YAML
+from urllib.parse import unquote, urlparse
 
 from issue_parser import default_base_dir
+from ruamel.yaml import YAML
+from url_utils import validate_public_url
 
 SITE_ORIGIN = "https://awesome-sm-list.xyz"
 SITE_NAME = "Awesome Snapmaker List"
 REPO_URL = "https://github.com/shurushetr/awesome-snapmaker"
 DEFAULT_IMAGE = f"{SITE_ORIGIN}/images/AwesomeList_TopImage.jpg"
-RECORD_ID_RE = re.compile(r"^[a-z0-9-]+$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+RECORD_ID_RE = re.compile(r"^[a-z0-9-]{1,128}$")
+DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 CONTROL_OR_WS_RE = re.compile(r"[\x00-\x20\x7f]")
+BIDI_CONTROL_RE = re.compile(r"[\u202a-\u202e\u2066-\u2069]")
 ALLOWED_IMG_CLASSES: frozenset[str] = frozenset({"float-left", "float-right"})
-DIM_RE = re.compile(r"^\d{1,4}$")
+DIM_RE = re.compile(r"^[0-9]{1,4}$")
+MAX_URL_LENGTH = 2048
 
 TAG_DISPLAY_LABELS: dict[str, str] = {
     "ROTARY": "ROTARY ATTACHMENT",
     "CREATE": "MAKE SOMETHING",
 }
 
-_ATX_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
-_UL_ITEM_RE = re.compile(r"^\s*[-*]\s+(.+)$")
-_OL_ITEM_RE = re.compile(r"^\s*\d+\.\s+(.+)$")
-_TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
-_STANDALONE_IMG_RE = re.compile(r"^\s*<img\b[^>]{1,2000}>\s*$", re.IGNORECASE)
+# Linear-time regexes (zero overlapping quantifiers) to prevent CWE-1333 ReDoS.
+_ATX_HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+)$")
+_UL_ITEM_RE = re.compile(r"^[ \t]*[-*][ \t]+(.+)$")
+_OL_ITEM_RE = re.compile(r"^[ \t]*[0-9]+\.[ \t]+(.+)$")
+_TABLE_SEP_RE = re.compile(
+    r"^\|?[ \t]*:?-{3,}:?(?:[ \t]*\|[ \t]*:?-{3,}:?)+[ \t]*\|?$"
+)
+_STANDALONE_IMG_RE = re.compile(r"^[ \t]*<img\b[^>]{1,2000}>[ \t]*$", re.IGNORECASE)
 _INLINE_TOKEN_RE = re.compile(
-    r"(?P<br><br\s*/?>)"
+    r"(?P<br><br[ \t]*/?>)"
     r"|(?P<img_html><img\b[^>]{1,2000}>)"
-    r"|(?P<img_md>!\[(?P<img_alt>[^\]]{0,300})\]\((?P<img_url>[^)\s]{1,2000})(?:\s+\"[^\"]{0,200}\")?\))"
+    r"|(?P<img_md>!\[(?P<img_alt>[^\]]{0,300})\]\((?P<img_url>[^)\s]{1,2000})(?:[ \t]+\"[^\"]{0,200}\")?\))"
     r"|(?P<link_md>\[(?P<link_text>[^\]]{0,500})\]\((?P<link_url>[^)\s]{0,2000})\))"
     r"|(?P<code>`(?P<code_inner>[^`\n]{1,500})`)"
     r"|(?P<bold>\*\*(?P<bold_inner>[^*\n]{1,500})\*\*)"
@@ -72,28 +79,30 @@ def load_yaml(filepath: Path) -> dict[str, Any]:
     with open(filepath, encoding="utf-8") as f:
         data = YAML(typ="safe").load(f)
     if not isinstance(data, dict):
-        raise ValueError(f"Expected YAML mapping in {filepath}")
+        raise TypeError(f"Expected YAML mapping in {filepath}")
     return data
 
 
-def safe_external_url(raw_url: str | None) -> str | None:
-    """Return a trimmed `http://` or `https://` URL without credentials, else None."""
+def safe_external_url(raw_url: str | None, *, https_only: bool = False) -> str | None:
+    """Return a validated public `https://` (or `http://`) URL, failing closed on invalid input."""
     if not isinstance(raw_url, str):
         return None
     cleaned = raw_url.strip()
-    if not cleaned or len(cleaned) > 2048 or CONTROL_OR_WS_RE.search(cleaned):
+    if (
+        not cleaned
+        or len(cleaned) > MAX_URL_LENGTH
+        or CONTROL_OR_WS_RE.search(cleaned)
+        or BIDI_CONTROL_RE.search(cleaned)
+    ):
         return None
-    parsed = urlparse(cleaned)
-    scheme = parsed.scheme.lower()
-    if scheme not in ("https", "http"):
-        return None
-    if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
-        return None
-    if not parsed.hostname or "\\" in parsed.netloc:
+    ok, _ = validate_public_url(cleaned)
+    if not ok:
         return None
     try:
-        _ = parsed.port
+        parsed = urlparse(cleaned)
     except ValueError:
+        return None
+    if https_only and parsed.scheme.lower() != "https":
         return None
     return cleaned
 
@@ -102,51 +111,107 @@ def _safe_markdown_href(raw_url: str | None) -> str | None:
     if not isinstance(raw_url, str):
         return None
     cleaned = raw_url.strip()
-    if not cleaned or CONTROL_OR_WS_RE.search(cleaned):
+    if (
+        not cleaned
+        or len(cleaned) > MAX_URL_LENGTH
+        or CONTROL_OR_WS_RE.search(cleaned)
+        or BIDI_CONTROL_RE.search(cleaned)
+    ):
         return None
     if cleaned.lower().startswith("mailto:") and "<" not in cleaned and ">" not in cleaned:
         return cleaned
     return safe_external_url(cleaned)
 
 
-def _safe_inline_image_src(raw_url: str | None) -> str | None:
-    """Validate an image `src` for inline `<img>` rendering (root-relative or HTTP(S))."""
-    if not isinstance(raw_url, str):
-        return None
+def _normalize_local_image_path(raw_url: str) -> str | None:
+    """Validate and canonicalize a local `/images/...` path against traversal and escapes."""
     cleaned = raw_url.strip()
-    if not cleaned or CONTROL_OR_WS_RE.search(cleaned):
+    if (
+        not cleaned
+        or len(cleaned) > MAX_URL_LENGTH
+        or CONTROL_OR_WS_RE.search(cleaned)
+        or BIDI_CONTROL_RE.search(cleaned)
+    ):
         return None
-    if ".." in cleaned or cleaned.startswith("//"):
+    # Reject query/fragment/backslash/percent-encoding bypasses on local asset paths.
+    if any(ch in cleaned for ch in ("\\", "?", "#", "%")):
         return None
+
     lower = cleaned.lower()
     if lower.startswith("/images/"):
-        return cleaned
-    if lower.startswith("./images/"):
-        return f"/{cleaned[2:]}"
-    if lower.startswith("images/"):
-        return f"/{cleaned}"
-    return safe_external_url(cleaned)
+        candidate = cleaned
+    elif lower.startswith("./images/"):
+        candidate = f"/{cleaned[2:]}"
+    elif lower.startswith("images/"):
+        candidate = f"/{cleaned}"
+    else:
+        return None
+
+    # Double-check normalized POSIX segments (including after unquote) remain strictly under /images/.
+    decoded = unquote(candidate)
+    if decoded != candidate or decoded.startswith("//"):
+        return None
+    segments = [seg for seg in candidate.split("/") if seg]
+    if not segments or segments[0].lower() != "images" or any(seg in (".", "..") for seg in segments):
+        return None
+    normalized = posixpath.normpath(candidate)
+    if not normalized.lower().startswith("/images/") or normalized != candidate:
+        return None
+    return candidate
+
+
+def _safe_inline_image_src(raw_url: str | None) -> str | None:
+    """Validate an image `src` for inline `<img>` rendering (local `/images/...` or HTTPS)."""
+    if not isinstance(raw_url, str):
+        return None
+    local_path = _normalize_local_image_path(raw_url)
+    if local_path is not None:
+        return local_path
+    # Match `_headers` CSP (`img-src 'self' https: data:`): external images require HTTPS.
+    return safe_external_url(raw_url, https_only=True)
 
 
 def extract_display_host(url: str) -> str:
     """Return a compact, human-readable host preview (stripping leading `www.`)."""
-    parsed = urlparse(url)
-    host = (parsed.hostname or "").lower()
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower()
+    except ValueError:
+        return url
     if host.startswith("www.") and len(host) > 4:
         host = host[4:]
     return host or url
+
+
+def _is_table_separator_line(line: str) -> bool:
+    stripped = line.strip()
+    return "|" in stripped and _TABLE_SEP_RE.fullmatch(stripped) is not None
+
+
+def _strip_atx_heading_tail(text: str) -> str:
+    """Strip optional CommonMark closing `#` sequence deterministically in linear time."""
+    trimmed = text.rstrip(" \t")
+    if not trimmed.endswith("#"):
+        return trimmed
+    without_hashes = trimmed.rstrip("#")
+    if not without_hashes or without_hashes[-1] in (" ", "\t"):
+        return without_hashes.rstrip(" \t")
+    return trimmed
 
 
 def clean_description(markdown_text: str | None) -> str:
     """Strip Markdown/HTML formatting and truncate cleanly at <= 160 chars for meta/OG descriptions."""
     if not markdown_text:
         return "Awesome Snapmaker Resource"
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", str(markdown_text))
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
-    text = re.sub(r"(?m)^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$", " ", text)
+    # Drop GFM pipe-table separator lines line-by-line (linear time, zero multiline ReDoS).
+    raw_lines = str(markdown_text).replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    filtered = "\n".join(line for line in raw_lines if not _is_table_separator_line(line))
+
+    text = re.sub(r"!\[[^\]]{0,300}\]\([^)]{0,2000}\)", "", filtered)
+    text = re.sub(r"<[^<>]{1,2000}>", " ", text)
+    text = re.sub(r"\[([^\]]{1,500})\]\([^)]{0,2000}\)", r"\1", text)
     text = re.sub(r"[*_`#]{1,3}", "", text)
-    text = re.sub(r"\|", " ", text)
+    text = text.replace("|", " ")
     text = re.sub(r"\s+", " ", text.replace("\n", " ")).strip()
     if not text:
         return "Awesome Snapmaker Resource"
@@ -159,21 +224,11 @@ def clean_description(markdown_text: str | None) -> str:
 
 
 def _normalize_og_image_url(raw_url: str) -> str:
-    cleaned = raw_url.strip()
-    if not cleaned or ".." in cleaned or cleaned.startswith("//"):
-        return DEFAULT_IMAGE
-
-    lower = cleaned.lower()
-    if lower.startswith(("https://", "http://")):
-        valid = safe_external_url(cleaned)
-        return valid or DEFAULT_IMAGE
-    if lower.startswith("/images/"):
-        return f"{SITE_ORIGIN}{cleaned}"
-    if lower.startswith("./images/"):
-        return f"{SITE_ORIGIN}/{cleaned[2:]}"
-    if lower.startswith("images/"):
-        return f"{SITE_ORIGIN}/{cleaned}"
-    return DEFAULT_IMAGE
+    local_path = _normalize_local_image_path(raw_url)
+    if local_path is not None:
+        return f"{SITE_ORIGIN}{local_path}"
+    valid = safe_external_url(raw_url, https_only=True)
+    return valid or DEFAULT_IMAGE
 
 
 class _ImgTagParser(HTMLParser):
@@ -234,12 +289,12 @@ def _render_safe_img_from_raw_tag(raw_tag: str) -> tuple[str, bool]:
 
 
 def extract_image(markdown_text: str | None) -> str:
-    """Extract a safe absolute HTTPS/HTTP image URL from Markdown or HTML."""
+    """Extract a safe absolute HTTPS image URL from Markdown or HTML."""
     if not markdown_text:
         return DEFAULT_IMAGE
 
     text = str(markdown_text)
-    img_match = re.search(r"!\[[^\]]*\]\(([^)]+)\)", text)
+    img_match = re.search(r"!\[[^\]]{0,300}\]\(([^)]{1,2000})\)", text)
     if img_match:
         parts = img_match.group(1).split()
         if parts:
@@ -302,11 +357,7 @@ def _render_inline(text: str) -> str:
 
 
 def _split_table_row(line: str) -> list[str]:
-    stripped = line.strip()
-    if stripped.startswith("|"):
-        stripped = stripped[1:]
-    if stripped.endswith("|"):
-        stripped = stripped[:-1]
+    stripped = line.strip().removeprefix("|").removesuffix("|")
     return [cell.strip() for cell in stripped.split("|")]
 
 
@@ -379,12 +430,14 @@ def render_markdown_safe(markdown_text: str | None) -> str:
         heading_match = _ATX_HEADING_RE.match(stripped)
         if heading_match:
             level = min(2 + (len(heading_match.group(1)) - min_heading_depth), 6)
-            blocks.append(f"<h{level}>{_render_inline(heading_match.group(2))}</h{level}>")
+            heading_text = _strip_atx_heading_tail(heading_match.group(2))
+            if heading_text:
+                blocks.append(f"<h{level}>{_render_inline(heading_text)}</h{level}>")
             i += 1
             continue
 
         # GFM Pipe Tables.
-        if "|" in line and i + 1 < total and _TABLE_SEP_RE.match(lines[i + 1]):
+        if "|" in line and i + 1 < total and _is_table_separator_line(lines[i + 1]):
             header_line = line
             sep_line = lines[i + 1]
             i += 2
@@ -433,13 +486,15 @@ def render_markdown_safe(markdown_text: str | None) -> str:
                 or _ATX_HEADING_RE.match(cur_stripped)
                 or _UL_ITEM_RE.match(cur)
                 or _OL_ITEM_RE.match(cur)
-                or ("|" in cur and i + 1 < total and _TABLE_SEP_RE.match(lines[i + 1]))
+                or ("|" in cur and i + 1 < total and _is_table_separator_line(lines[i + 1]))
             ):
                 break
             para_lines.append(cur_stripped)
             i += 1
         if para_lines:
-            blocks.append(f"<p>{_render_inline(' '.join(para_lines))}</p>")
+            rendered_para = _render_inline(" ".join(para_lines)).strip()
+            if rendered_para:
+                blocks.append(f"<p>{rendered_para}</p>")
 
     return "\n".join(blocks)
 
@@ -511,7 +566,7 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
     """Validate `record['id']` and render its CSP-clean static HTML landing page."""
     rid = str(record.get("id") or "")
     if not RECORD_ID_RE.fullmatch(rid):
-        raise ValueError(f"Invalid record id {rid!r}; must match ^[a-z0-9-]+$")
+        raise ValueError(f"Invalid record id {rid!r}; must match ^[a-z0-9-]{{1,128}}$")
 
     title = str(record.get("title") or "Unknown Resource").strip() or "Unknown Resource"
     raw_desc = str(record.get("description") or "")
@@ -538,10 +593,10 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
         if author_url:
             meta_parts.append(
                 f'<span>By <a href="{html.escape(author_url, quote=True)}" '
-                f'target="_blank" rel="noopener noreferrer">{safe_author}</a></span>'
+                f'target="_blank" rel="noopener noreferrer"><bdi>{safe_author}</bdi></a></span>'
             )
         else:
-            meta_parts.append(f"<span>By {safe_author}</span>")
+            meta_parts.append(f"<span>By <bdi>{safe_author}</bdi></span>")
     if date_added:
         safe_date = html.escape(date_added, quote=True)
         if DATE_RE.fullmatch(date_added):
@@ -567,7 +622,7 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
         action_buttons.append(
             f'<a href="{safe_orig}" class="btn primary-btn record-primary-cta" '
             f'target="_blank" rel="noopener noreferrer">'
-            f'<span>Open on <bdi>{host_preview}</bdi></span>'
+            f"<span>Open on <bdi>{host_preview}</bdi></span>"
             f"{_EXTERNAL_ICON_SVG}</a>"
         )
     else:
@@ -591,7 +646,7 @@ def render_record_page(record: dict[str, Any]) -> tuple[str, str]:
             action_buttons.append(
                 f'<a href="{safe_extra_url}" class="btn secondary-btn record-extra-cta" '
                 f'target="_blank" rel="noopener noreferrer">'
-                f'<span>{safe_extra_label} <span class="cta-host-muted">({extra_host})</span></span>'
+                f'<span>{safe_extra_label} <span class="cta-host-muted">(<bdi>{extra_host}</bdi>)</span></span>'
                 f"{_EXTERNAL_ICON_SVG}</a>"
             )
 
@@ -748,7 +803,7 @@ def generate_record_pages(
     data = load_yaml(data_path)
     records = data.get("records") or []
     if not isinstance(records, list):
-        raise ValueError(f"Expected 'records' list in {data_path}")
+        raise TypeError(f"Expected 'records' list in {data_path}")
 
     r_dir.mkdir(parents=True, exist_ok=True)
     resolved_r_dir = r_dir.resolve()
