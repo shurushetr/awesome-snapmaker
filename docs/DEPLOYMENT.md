@@ -4,7 +4,7 @@ This repository deploys the static Awesome Snapmaker List directory and the same
 
 ## Architecture Overview
 
-- **Static Assets (`dist/`):** Built from `index.html`, `styles.css`, `app.js`, `_headers`, `data.yml`, `locales/*.yml`, and web images. Served directly from Cloudflare's asset CDN (`dist/_headers` applies automatically) at zero Worker invocations.
+- **Static Assets (`dist/`):** Built from `index.html`, `404.html`, `styles.css`, `app.js`, `favicon.svg`, `favicon.ico`, `_headers`, `data.yml`, `locales/*.yml`, per-record static landing pages under `/r/<id>/`, and web images. Served directly from Cloudflare's asset CDN (`dist/_headers` applies automatically; `not_found_handling = "404-page"` serves `404.html` for missing non-API paths) at zero Worker invocations.
 - **Same-Origin API (`src/index.ts`):** Triggered only on `/api/*` via `run_worker_first = ["/api/*"]` in `wrangler.toml`:
   - `POST /api/submit`: validates exact `Origin` and `Sec-Fetch-Site`, `Content-Type: application/json`, `<= 8192`-byte streamed payload cap, honeypot, strict allow-listed DTO keys (BOPLA defense), tags synced from `data.yml`, syntactic public URLs (zero outbound fetches to submitted URLs), and Markdown/HTML/BiDi/`@mention`/auto-close sanitization.
   - Verifies **Cloudflare Turnstile** server-side (`success`, `hostname`, `action`).

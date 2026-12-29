@@ -1,9 +1,9 @@
-"""Deterministic Cloudflare Pages static site builder (`./dist/`).
+"""Deterministic Cloudflare Workers Static Assets site builder (`./dist/`).
 
-Copies core web assets (`index.html`, `styles.css`, `app.js`, optional
-`_headers`, `data.yml`, `locales/*.yml`, and strictly the web-rendered subset
-of `images/`), then invokes `generate_localized_pages` and
-`generate_record_pages` directly into `./dist/`.
+Copies core web assets (`index.html`, `404.html`, `styles.css`, `app.js`,
+`favicon.svg`, `favicon.ico`, optional `_headers`, `data.yml`, `locales/*.yml`,
+and strictly the web-rendered subset of `images/`), then invokes
+`generate_localized_pages` and `generate_record_pages` directly into `./dist/`.
 """
 
 from __future__ import annotations
@@ -16,11 +16,17 @@ from generate_localized_pages import generate_pages
 from generate_record_pages import generate_record_pages
 from issue_parser import default_base_dir
 
-REQUIRED_ROOT_FILES: tuple[str, ...] = ("index.html", "styles.css", "app.js", "data.yml")
+REQUIRED_ROOT_FILES: tuple[str, ...] = (
+    "index.html",
+    "404.html",
+    "styles.css",
+    "app.js",
+    "data.yml",
+    "favicon.svg",
+    "favicon.ico",
+)
 OPTIONAL_ROOT_FILES: tuple[str, ...] = (
     "_headers",
-    "favicon.ico",
-    "favicon.svg",
     "favicon.png",
     "robots.txt",
     "sitemap.xml",
