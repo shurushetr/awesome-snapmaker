@@ -1,8 +1,11 @@
-"""Unit and security tests for static generators and Cloudflare Pages builder."""
+"""Unit and security tests for static generators and Cloudflare Workers Static Assets builder."""
 
 from __future__ import annotations
 
+from html.parser import HTMLParser
+import json
 from pathlib import Path
+import tomllib
 
 import pytest
 
@@ -12,6 +15,72 @@ import generate_localized_pages
 import generate_og_tags
 import generate_readme
 import generate_record_pages
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+class _ScriptAndMetaInspector(HTMLParser):
+    """Collect `<script>` tags (attrs + body) and `<meta>` refresh tags from HTML."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.scripts: list[tuple[dict[str, str], str]] = []
+        self.meta_refreshes: list[dict[str, str]] = []
+        self.h1_count: int = 0
+        self._in_script: bool = False
+        self._cur_script_attrs: dict[str, str] = {}
+        self._cur_script_chunks: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag_lower = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        if tag_lower == "script":
+            self._in_script = True
+            self._cur_script_attrs = attr_map
+            self._cur_script_chunks = []
+        elif tag_lower == "meta" and attr_map.get("http-equiv", "").lower() == "refresh":
+            self.meta_refreshes.append(attr_map)
+        elif tag_lower == "h1":
+            self.h1_count += 1
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag_lower = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        if tag_lower == "script":
+            self.scripts.append((attr_map, ""))
+        elif tag_lower == "meta" and attr_map.get("http-equiv", "").lower() == "refresh":
+            self.meta_refreshes.append(attr_map)
+
+    def handle_data(self, data: str) -> None:
+        if self._in_script:
+            self._cur_script_chunks.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "script" and self._in_script:
+            self.scripts.append((self._cur_script_attrs, "".join(self._cur_script_chunks)))
+            self._in_script = False
+            self._cur_script_attrs = {}
+            self._cur_script_chunks = []
+
+
+def _assert_zero_inline_executable_scripts(html_text: str, label: str) -> _ScriptAndMetaInspector:
+    inspector = _ScriptAndMetaInspector()
+    inspector.feed(html_text)
+    inspector.close()
+
+    for attrs, body in inspector.scripts:
+        script_type = attrs.get("type", "").strip().lower()
+        has_src = bool(attrs.get("src", "").strip())
+        if script_type == "application/ld+json":
+            assert not has_src, f"{label}: JSON-LD script must not carry src"
+            assert "<" not in body, f"{label}: raw '<' found inside JSON-LD script"
+            parsed = json.loads(body)
+            assert isinstance(parsed, dict), f"{label}: JSON-LD must be a JSON object"
+            continue
+        assert has_src, f"{label}: forbidden inline executable <script> found"
+        assert not body.strip(), f"{label}: external <script src=...> must not have inline body"
+
+    return inspector
 
 
 def test_generate_og_tags_escapes_html_and_is_idempotent(mini_repo: Path):
@@ -65,6 +134,8 @@ ui_search_placeholder: 'Suche "A" & <B>'
     assert "<script>xss()</script>" not in de_html
     assert 'content="https://awesome-sm-list.xyz/de/"' in de_html
     assert 'href="../styles.css"' in de_html
+    assert 'href="../favicon.svg"' in de_html
+    assert 'href="../favicon.ico"' in de_html
     assert 'src="../app.js"' in de_html
     # Nested <strong>/<span> inside original ui_filter_tips must be completely replaced!
     assert '<span data-i18n="ui_filter_tips">Nur Klartext-Tipps ohne kaputte Tags.</span>' in de_html
@@ -76,26 +147,117 @@ ui_search_placeholder: 'Suche "A" & <B>'
     assert 'content="https://awesome-sm-list.xyz/ar/"' in ar_html
 
 
-def test_generate_record_pages_security_and_absolute_og_image(mini_repo: Path):
+def test_generate_record_pages_security_seo_and_static_landing(mini_repo: Path):
     rid, html_out = generate_record_pages.render_record_page(
         {
             "id": "safe-mod-42",
-            "title": 'Mod "X" <script>alert(1)</script>',
-            "description": '<img src="images/Cards_Files/demo-card-1/1.jpg" /> Great mod!',
+            "title": 'Mod "X" </script><script>alert(1)</script>',
+            "description": (
+                '<img src="images/Cards_Files/demo-card-1/1.jpg" alt="Mug" class="float-right" onerror="alert(1)" />\n'
+                "Great **mod** with [safe link](https://forum.snapmaker.com/t/1) "
+                "and [evil](javascript:alert(1)) and <svg onload=alert(1)>.\n\n"
+                "| Pin | Signal |\n"
+                "| --- | --- |\n"
+                "| 1 | GND |\n\n"
+                "# Heading inside description\n"
+                "- Item one\n"
+                "- Item two\n"
+            ),
+            "author_name": "Maker <script>x</script>",
+            "author_link": "https://github.com/maker-x",
+            "original_link": "https://www.github.com/maker-x/snapmaker-mod",
+            "date_added": "2026-03-10",
+            "difficulty": "INTERMEDIATE",
+            "cost": "FREE",
+            "language": "EN",
+            "tags": {
+                "machine_type": ["SM_2.0"],
+                "machine_tool_type": ["ROTARY"],
+                "record_type": ["CREATE"],
+                "official_flag": ["UNOFFICIAL"],
+                "free_tags": ["<b>custom</b>"],
+            },
+            "extra_buttons": [
+                {"label": "Download STL", "link": "https://printables.com/model/42"},
+                {"label": "Evil JS", "link": "javascript:alert(1)"},
+            ],
         }
     )
     assert rid == "safe-mod-42"
     assert "<script>alert(1)</script>" not in html_out
+    assert "onerror=" not in html_out
+    assert "<svg onload" not in html_out
+    assert "&lt;svg onload=alert(1)&gt;" in html_out
+    assert "javascript:alert(1)" not in html_out
+    assert "window.location.replace" not in html_out
+
+    # Zero inline executable scripts, zero meta refresh, single H1.
+    inspector = _assert_zero_inline_executable_scripts(html_out, "safe-mod-42")
+    assert inspector.meta_refreshes == []
+    assert inspector.h1_count == 1
+
+    # SEO metadata, favicons, stylesheet, and absolute OG image.
+    assert '<link rel="canonical" href="https://awesome-sm-list.xyz/r/safe-mod-42/">' in html_out
+    assert '<meta name="description" content="' in html_out
+    assert '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' in html_out
+    assert '<link rel="icon" href="/favicon.ico" sizes="any">' in html_out
+    assert '<link rel="stylesheet" href="/styles.css">' in html_out
     assert (
         'content="https://awesome-sm-list.xyz/images/Cards_Files/demo-card-1/1.jpg"' in html_out
     )
-    assert 'window.location.replace("/#safe-mod-42");' in html_out
 
-    # Dangerous javascript: image src must fall back to DEFAULT_IMAGE.
+    # Host preview CTA, extra button (safe only), back link, sanitized Markdown/table/tags.
+    assert 'href="https://www.github.com/maker-x/snapmaker-mod"' in html_out
+    assert "Open on <bdi>github.com</bdi>" in html_out
+    assert "Download STL" in html_out
+    assert "(printables.com)" in html_out
+    assert "Evil JS" not in html_out
+    assert 'href="/#safe-mod-42"' in html_out
+    assert "Back to Awesome Snapmaker List" in html_out
+    assert 'class="float-right"' in html_out
+    assert "<strong>mod</strong>" in html_out
+    assert '<div class="table-scroll" tabindex="0" role="region"' in html_out
+    assert "<h2>Heading inside description</h2>" in html_out
+    assert "<ul><li>Item one</li><li>Item two</li></ul>" in html_out
+    assert "ROTARY ATTACHMENT" in html_out
+    assert "MAKE SOMETHING" in html_out
+    assert "&lt;b&gt;custom&lt;/b&gt;" in html_out
+
+    # JSON-LD payload validation.
+    ld_scripts = [
+        body for attrs, body in inspector.scripts if attrs.get("type") == "application/ld+json"
+    ]
+    assert len(ld_scripts) == 1
+    ld_data = json.loads(ld_scripts[0])
+    assert ld_data["@type"] == "WebPage"
+    assert ld_data["url"] == "https://awesome-sm-list.xyz/r/safe-mod-42/"
+    assert ld_data["mainEntity"]["@type"] == "CreativeWork"
+    assert ld_data["mainEntity"]["url"] == "https://www.github.com/maker-x/snapmaker-mod"
+    assert ld_data["mainEntity"]["datePublished"] == "2026-03-10"
+    assert ld_data["mainEntity"]["author"]["name"] == "Maker <script>x</script>"
+
+    # Dangerous javascript: image src must fall back to DEFAULT_IMAGE and drop inline <img>.
     assert (
         generate_record_pages.extract_image('<img src="javascript:alert(1)" />')
         == generate_record_pages.DEFAULT_IMAGE
     )
+    assert generate_record_pages.render_markdown_safe('<img src="javascript:alert(1)" />') == ""
+
+    # Unsafe original_link and author_link must not render hrefs.
+    _, fallback_html = generate_record_pages.render_record_page(
+        {
+            "id": "unsafe-links-test",
+            "title": "Fallback Test",
+            "description": "#### Reference notes\n\nDetails here.",
+            "original_link": "javascript:alert(1)",
+            "author_name": "Anon",
+            "author_link": "https://user:pass@example.com/profile",
+        }
+    )
+    assert "javascript:alert(1)" not in fallback_html
+    assert "user:pass@" not in fallback_html
+    assert 'href="/#unsafe-links-test"' in fallback_html
+    assert "<h2>Reference notes</h2>" in fallback_html
 
     # Path traversal and JS breakout IDs must be rejected.
     for bad_id in ("../../etc", 'foo");alert(1);//', "UpperCase-1", "bad_underscore", ""):
@@ -173,6 +335,9 @@ def test_build_site_is_deterministic_and_excludes_non_web_bloat(mini_repo: Path)
 
     assert not (dist / "stale.html").exists()
     assert (dist / "index.html").is_file()
+    assert (dist / "404.html").is_file()
+    assert (dist / "favicon.svg").is_file()
+    assert (dist / "favicon.ico").is_file()
     assert (dist / "_headers").is_file()
     assert (dist / "data.yml").is_file()
     assert (dist / "locales" / "en.yml").is_file()
@@ -185,3 +350,74 @@ def test_build_site_is_deterministic_and_excludes_non_web_bloat(mini_repo: Path)
     assert (dist / "de" / "index.html").is_file()
     assert (dist / "ar" / "index.html").is_file()
     assert (dist / "r" / "existing-mod-1" / "index.html").is_file()
+
+
+def test_real_dist_build_has_zero_inline_scripts_and_complete_static_contracts(tmp_path: Path):
+    """Build the real repository into tmp_path and enforce CSP/404/favicon/SEO invariants."""
+    dist = tmp_path / "dist"
+    build_site.build_site(root=REPO_ROOT, output_dir=dist)
+
+    # Core required static files enter dist/.
+    for rel in ("index.html", "404.html", "favicon.svg", "favicon.ico", "_headers", "styles.css"):
+        assert (dist / rel).is_file(), f"Missing built asset: {rel}"
+
+    html_files = sorted(dist.rglob("*.html"))
+    assert len(html_files) > 200, "Expected index.html, 404.html, locales, and /r/<id>/ pages"
+
+    record_pages_checked = 0
+    for html_file in html_files:
+        rel = html_file.relative_to(dist).as_posix()
+        content = html_file.read_text(encoding="utf-8")
+        inspector = _assert_zero_inline_executable_scripts(content, rel)
+        assert inspector.meta_refreshes == [], f"{rel}: unexpected meta refresh redirect"
+
+        if rel == "404.html":
+            assert '<link rel="stylesheet" href="/styles.css">' in content
+            assert '<link rel="icon" href="/favicon.svg"' in content
+            assert '<link rel="icon" href="/favicon.ico"' in content
+            assert 'href="/"' in content
+            assert inspector.h1_count == 1
+        elif rel.startswith("r/") and rel.endswith("/index.html"):
+            record_pages_checked += 1
+            assert '<link rel="canonical" href="https://awesome-sm-list.xyz/' in content
+            assert '<meta name="description" content="' in content
+            assert '<link rel="stylesheet" href="/styles.css">' in content
+            assert '<link rel="icon" href="/favicon.svg"' in content
+            assert '<link rel="icon" href="/favicon.ico"' in content
+            assert "Back to Awesome Snapmaker List" in content
+            assert inspector.h1_count == 1
+
+    assert record_pages_checked >= 200
+
+
+def test_wrangler_headers_and_spdx_license_contracts():
+    """Verify wrangler.toml 404-page routing, CSP analytics allow-list, and CC0-1.0 LICENSE."""
+    wrangler_cfg = tomllib.loads((REPO_ROOT / "wrangler.toml").read_text(encoding="utf-8"))
+    assets = wrangler_cfg.get("assets")
+    assert isinstance(assets, dict)
+    assert assets.get("directory") == "./dist"
+    assert assets.get("not_found_handling") == "404-page"
+    assert "/api/*" in (assets.get("run_worker_first") or [])
+
+    headers_text = (REPO_ROOT / "_headers").read_text(encoding="utf-8")
+    csp_lines = [
+        line.split(":", 1)[1].strip()
+        for line in headers_text.splitlines()
+        if line.strip().lower().startswith("content-security-policy:")
+    ]
+    assert len(csp_lines) == 1
+    directives: dict[str, list[str]] = {}
+    for directive in csp_lines[0].split(";"):
+        parts = directive.strip().split()
+        if parts:
+            directives[parts[0].lower()] = parts[1:]
+
+    script_src = directives.get("script-src", [])
+    connect_src = directives.get("connect-src", [])
+    assert "https://static.cloudflareinsights.com" in script_src
+    assert "'unsafe-inline'" not in script_src
+    assert "https://cloudflareinsights.com" in connect_src
+
+    license_text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert license_text.startswith("Creative Commons Legal Code\n\nCC0 1.0 Universal\n")
+    assert "[![" not in license_text

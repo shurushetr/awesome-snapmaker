@@ -205,6 +205,8 @@ tag_mods: "تعديلات"
     <meta charset="UTF-8">
     <title>Awesome Snapmaker List - 3D Printing, Laser, CNC</title>
     <meta name="description" content="Curated Snapmaker resources.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="stylesheet" href="styles.css">
     <meta property="og:title" content="Awesome Snapmaker List">
     <meta property="og:description" content="Curated Snapmaker resources.">
@@ -222,6 +224,19 @@ tag_mods: "تعديلات"
 """,
         encoding="utf-8",
     )
+    (tmp_path / "404.html").write_text(
+        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Not Found</title>'
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
+        '<link rel="icon" href="/favicon.ico" sizes="any">'
+        '<link rel="stylesheet" href="/styles.css"></head>'
+        '<body><h1>Page not found</h1><a href="/">Back to Awesome Snapmaker List</a></body></html>\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "favicon.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"></svg>\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "favicon.ico").write_bytes(b"\x00\x00\x01\x00")
     (tmp_path / "styles.css").write_text("body { margin: 0; }\n", encoding="utf-8")
     (tmp_path / "app.js").write_text("console.log('ok');\n", encoding="utf-8")
     (tmp_path / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n", encoding="utf-8")
