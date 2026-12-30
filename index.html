@@ -404,42 +404,44 @@
 
     <!-- Pull-Only Quick Guide Dialog -->
     <dialog id="help-modal" class="help-dialog" aria-labelledby="help-modal-title" closedby="any">
-        <div class="help-dialog-header">
-            <div class="help-dialog-heading">
-                <h2 id="help-modal-title" data-i18n="help_modal_title">Quick Guide</h2>
-                <p class="help-dialog-subtitle" data-i18n="help_modal_subtitle">Tips for searching, filtering, saving, and sharing Snapmaker resources.</p>
+        <div class="help-dialog-shell">
+            <div class="help-dialog-header">
+                <div class="help-dialog-heading">
+                    <h2 id="help-modal-title" data-i18n="help_modal_title">Quick Guide</h2>
+                    <p class="help-dialog-subtitle" data-i18n="help_modal_subtitle">Tips for searching, filtering, saving, and sharing Snapmaker resources.</p>
+                </div>
+                <button type="button" id="help-modal-close" class="dialog-close-btn" autofocus
+                    aria-label="Close dialog" data-i18n-aria-label="submit_modal_close" data-i18n-title="submit_modal_close" title="Close dialog">×</button>
             </div>
-            <button type="button" id="help-modal-close" class="dialog-close-btn"
-                aria-label="Close dialog" data-i18n-aria-label="submit_modal_close" data-i18n-title="submit_modal_close" title="Close dialog">×</button>
-        </div>
 
-        <div class="help-dialog-body">
-            <ul class="help-guide-list">
-                <li class="help-guide-item">
-                    <h3 data-i18n="help_search_title">Search by keyword</h3>
-                    <p data-i18n="help_search_desc">Type a machine, module, software name, or topic. Results update as you type and rank by relevance.</p>
-                </li>
-                <li class="help-guide-item">
-                    <h3 data-i18n="help_filter_title">Include or exclude tags</h3>
-                    <p data-i18n="help_filter_desc">Select any tag once to include matching items (green). Select it again to exclude them (red), or a third time to reset.</p>
-                </li>
-                <li class="help-guide-item">
-                    <h3 data-i18n="help_fav_title">Save favorites on this device</h3>
-                    <p data-i18n="help_fav_desc">Select the star (★) on any card to save it in your browser, then choose Show Favorites to view only saved items.</p>
-                </li>
-                <li class="help-guide-item">
-                    <h3 data-i18n="help_share_title">Share a view or resource</h3>
-                    <p data-i18n="help_share_desc">Choose Share View to copy a link with your active search and filters, or select a card's link icon to copy its direct page.</p>
-                </li>
-                <li class="help-guide-item">
-                    <h3 data-i18n="help_submit_title">Submit a resource</h3>
-                    <p data-i18n="help_submit_desc">Select Add New Record in the header to suggest a guide, mod, firmware, or tool without a GitHub account.</p>
-                </li>
-            </ul>
-        </div>
+            <div class="help-dialog-body">
+                <ul class="help-guide-list">
+                    <li class="help-guide-item">
+                        <h3 data-i18n="help_search_title">Search by keyword</h3>
+                        <p data-i18n="help_search_desc">Type a machine, module, software name, or topic. Results update as you type and rank by relevance.</p>
+                    </li>
+                    <li class="help-guide-item">
+                        <h3 data-i18n="help_filter_title">Include or exclude tags</h3>
+                        <p data-i18n="help_filter_desc">Select any tag once to include matching items (green). Select it again to exclude them (red), or a third time to reset.</p>
+                    </li>
+                    <li class="help-guide-item">
+                        <h3 data-i18n="help_fav_title">Save favorites on this device</h3>
+                        <p data-i18n="help_fav_desc">Select the star (★) on any card to save it in your browser, then choose Show Favorites to view only saved items.</p>
+                    </li>
+                    <li class="help-guide-item">
+                        <h3 data-i18n="help_share_title">Share a view or resource</h3>
+                        <p data-i18n="help_share_desc">Choose Share View to copy a link with your active search and filters, or select a card's link icon to copy its direct page.</p>
+                    </li>
+                    <li class="help-guide-item">
+                        <h3 data-i18n="help_submit_title">Submit a resource</h3>
+                        <p data-i18n="help_submit_desc">Select Add New Record in the header to suggest a guide, mod, firmware, or tool without a GitHub account.</p>
+                    </li>
+                </ul>
+            </div>
 
-        <div class="help-dialog-footer">
-            <button type="button" id="help-modal-done" class="btn primary-btn" data-i18n="help_btn_close">Got it</button>
+            <div class="help-dialog-footer">
+                <button type="button" id="help-modal-done" class="btn primary-btn" data-i18n="help_btn_close">Got it</button>
+            </div>
         </div>
     </dialog>
 

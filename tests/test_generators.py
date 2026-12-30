@@ -482,7 +482,7 @@ records:
     title: XSS Probe
     description: |
       # Inner Heading
-      Safe **bold** [link](https://example.com/guide) and [evil](javascript:alert(1)).
+      <script>pre()</script> Safe **bold** [link](https://example.com/guide) and [evil](javascript:alert(1)).
       <script>alert(1)</script><svg onload=alert(1)>
       <img src="/images/Cards_Files/demo-card-1/1.jpg" class="float-right evil" onerror="alert(1)" />
       <img src="/images/%2e%2e/data.yml" alt="traversal" />

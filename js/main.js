@@ -122,15 +122,20 @@ function queryDom() {
 
 let DOM = null;
 
-function commitUrlState(query, sortOrder, limitStr, showFavorites) {
+function commitCurrentUrlState() {
+    if (!DOM) return;
+    const query = DOM.searchInput.value.trim();
+    const sortOrder = !query && DOM.sortSelect.value === 'relevance' ? 'newest' : DOM.sortSelect.value;
+    const limitStr = DOM.limitInput.value.trim();
+    const showFavorites = Boolean(DOM.showFavoritesBtn && DOM.showFavoritesBtn.dataset.active === 'true');
     const qs = buildUrlSearch({ query, sortOrder, limitStr, showFavorites, filterState });
     const newUrl = window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash;
     safeReplaceHistoryState(newUrl);
 }
 
-const debouncedUrlCommit = createDebounce(commitUrlState, URL_DEBOUNCE_MS);
+const debouncedUrlCommit = createDebounce(commitCurrentUrlState, URL_DEBOUNCE_MS);
 
-function applyFiltersAndRender({ immediateUrl = false } = {}) {
+function applyFiltersAndRender({ immediateUrl = false, skipUrlSchedule = false } = {}) {
     const query = DOM.searchInput.value.trim();
     if (!query && DOM.sortSelect.value === 'relevance') {
         DOM.sortSelect.value = 'newest';
@@ -154,9 +159,9 @@ function applyFiltersAndRender({ immediateUrl = false } = {}) {
 
     if (immediateUrl) {
         debouncedUrlCommit.cancel();
-        commitUrlState(query, sortOrder, limitStr, showFavorites);
-    } else {
-        debouncedUrlCommit.call(query, sortOrder, limitStr, showFavorites);
+        commitCurrentUrlState();
+    } else if (!skipUrlSchedule) {
+        debouncedUrlCommit.call();
     }
 
     renderRecordsList({
@@ -169,7 +174,7 @@ function applyFiltersAndRender({ immediateUrl = false } = {}) {
     });
 }
 
-const debouncedRender = createDebounce(() => applyFiltersAndRender({ immediateUrl: false }), RENDER_DEBOUNCE_MS);
+const debouncedRender = createDebounce(() => applyFiltersAndRender({ skipUrlSchedule: true }), RENDER_DEBOUNCE_MS);
 
 function setupProjectInfo(info) {
     if (!info) return;
@@ -346,7 +351,9 @@ function setupEventListeners() {
             DOM.sortSelect.value = 'newest';
         }
         hadSearchQuery = hasQuery;
+        // WHY: Schedule render (150 ms) and URL sync (400 ms) concurrently from the keystroke.
         debouncedRender.call();
+        debouncedUrlCommit.call();
     });
 
     DOM.sortSelect.addEventListener('change', () => {
@@ -356,6 +363,7 @@ function setupEventListeners() {
 
     DOM.limitInput.addEventListener('input', () => {
         debouncedRender.call();
+        debouncedUrlCommit.call();
     });
 
     DOM.clearFiltersBtn.addEventListener('click', clearAllFilters);
