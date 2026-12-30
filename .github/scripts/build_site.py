@@ -253,6 +253,7 @@ def build_site(
         locales_dir=src_locales,
         index_file=repo_root / "index.html",
         dist_dir=dist_dir,
+        record_count=len(records),
     )
     generate_record_pages(
         data_file=repo_root / "data.yml",
