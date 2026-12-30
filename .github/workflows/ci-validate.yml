@@ -65,7 +65,12 @@ jobs:
           set -euo pipefail
           python .github/scripts/build_site.py --output "${RUNNER_TEMP}/dist-smoke"
           test -f "${RUNNER_TEMP}/dist-smoke/index.html"
+          test -f "${RUNNER_TEMP}/dist-smoke/data.json"
           test -f "${RUNNER_TEMP}/dist-smoke/data.yml"
+          test -f "${RUNNER_TEMP}/dist-smoke/locales/en.json"
+          test -f "${RUNNER_TEMP}/dist-smoke/js/main.js"
+          test -f "${RUNNER_TEMP}/dist-smoke/sitemap.xml"
+          test -f "${RUNNER_TEMP}/dist-smoke/robots.txt"
           test -f "${RUNNER_TEMP}/dist-smoke/de/index.html"
           test -d "${RUNNER_TEMP}/dist-smoke/r"
 

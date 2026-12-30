@@ -1,8 +1,6 @@
 name: "[System] Build & Deploy Cloudflare Workers"
 
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -44,7 +42,12 @@ jobs:
         run: |
           set -euo pipefail
           test -f dist/index.html
+          test -f dist/data.json
           test -f dist/data.yml
+          test -f dist/locales/en.json
+          test -f dist/js/main.js
+          test -f dist/sitemap.xml
+          test -f dist/robots.txt
           test -f dist/de/index.html
           test -d dist/r
           test ! -f _headers || test -f dist/_headers
