@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import re
 from pathlib import Path
 
+from markdown_safe import safe_json_ld
 from ruamel.yaml import YAML
 
 DEFAULT_SITE_URL = "https://awesome-sm-list.xyz/"
@@ -20,6 +22,11 @@ DEFAULT_OG_IMAGE = "https://awesome-sm-list.xyz/images/AwesomeList_TopImage.jpg"
 _OG_BLOCK_RE = re.compile(
     r"\s*<!-- Auto-Generated Open Graph Meta Tags -->[\s\S]*?"
     r"<!-- End Auto-Generated Meta Tags -->\s*"
+)
+_META_DESC_COUNT_RE = re.compile(r"(A curated list of )[0-9]+( awesome Snapmaker resources)")
+_JSON_LD_RE = re.compile(
+    r'(<script\s+type="application/ld\+json">)(.*?)(</script>)',
+    re.DOTALL | re.IGNORECASE,
 )
 
 
@@ -87,6 +94,25 @@ def generate_og_tags(
 
     if _OG_BLOCK_RE.search(html_content):
         html_content = _OG_BLOCK_RE.sub(lambda _: "\n", html_content, count=1)
+
+    html_content = _META_DESC_COUNT_RE.sub(
+        lambda m: f"{m.group(1)}{total_resources}{m.group(2)}",
+        html_content,
+        count=1,
+    )
+
+    def _refresh_website_json_ld(match: re.Match[str]) -> str:
+        try:
+            payload = json.loads(match.group(2))
+        except json.JSONDecodeError:
+            return match.group(0)
+        if isinstance(payload, dict) and payload.get("@type") == "WebSite":
+            payload["name"] = title
+            payload["description"] = dynamic_description
+            return f"{match.group(1)}{safe_json_ld(payload)}{match.group(3)}"
+        return match.group(0)
+
+    html_content = _JSON_LD_RE.sub(_refresh_website_json_ld, html_content, count=1)
 
     og_block = build_og_block(title, dynamic_description)
     updated_html = html_content.replace("</head>", og_block, 1)
