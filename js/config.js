@@ -18,12 +18,17 @@ export const LOCALE_MANIFEST = [
     { code: 'zh-hk', label: '繁體中文 (ZH-HK)', template: '13-submit-resource-zh-hk.yml', rtl: false }
 ];
 
-export const LOCALE_MAP = Object.fromEntries(LOCALE_MANIFEST.map(item => [item.code, item]));
+export const LOCALE_MAP = Object.assign(
+    Object.create(null),
+    Object.fromEntries(LOCALE_MANIFEST.map(item => [item.code, item]))
+);
 export const DEFAULT_REPO_URL = 'https://github.com/shurushetr/awesome-snapmaker';
 export const FILTER_CATEGORIES = ['machine', 'tool', 'type', 'official', 'difficulty', 'cost', 'language'];
 export const ALLOWED_IMG_CLASSES = new Set(['float-left', 'float-right']);
+const CONTROL_OR_BIDI_RE = /[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/;
+const DOT_SEGMENT_RE = /(^|\/)\.(\/|$)/;
 
-export const API_FIELD_TO_DOM = {
+export const API_FIELD_TO_DOM = Object.assign(Object.create(null), {
     title: { inputId: 'submit-title', errorId: 'submit-title-error' },
     description: { inputId: 'submit-description', errorId: 'submit-description-error' },
     original_link: { inputId: 'submit-original-link', errorId: 'submit-original-link-error' },
@@ -39,7 +44,7 @@ export const API_FIELD_TO_DOM = {
     cost: { inputId: 'submit-cost', errorId: 'submit-cost-error' },
     free_tags: { inputId: 'submit-free-tags', errorId: 'submit-free-tags-error' },
     turnstileToken: { errorId: 'submit-turnstile-error' }
-};
+});
 
 /**
  * Validate a public http(s) URL, blocking javascript:, data:, vbscript:, and credentials.
@@ -49,7 +54,7 @@ export const API_FIELD_TO_DOM = {
 export function safeExternalUrl(raw) {
     if (typeof raw !== 'string') return null;
     const trimmed = raw.trim();
-    if (!trimmed) return null;
+    if (!trimmed || CONTROL_OR_BIDI_RE.test(trimmed)) return null;
     try {
         const parsed = new URL(trimmed);
         if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
@@ -68,13 +73,13 @@ export function safeExternalUrl(raw) {
 export function safeMarkdownHref(raw) {
     if (typeof raw !== 'string') return null;
     const trimmed = raw.trim();
-    if (!trimmed) return null;
+    if (!trimmed || CONTROL_OR_BIDI_RE.test(trimmed)) return null;
     if (/^mailto:[^\s<>]+$/i.test(trimmed)) return trimmed;
     return safeExternalUrl(trimmed);
 }
 
 /**
- * Validate an inline image src (local `/images/...` without traversal, or public HTTPS/HTTP).
+ * Validate an inline image src (local `/images/...` without traversal, or public HTTPS).
  * @param {unknown} raw
  * @param {{ isFileProtocol?: boolean, isLocalized?: boolean }} [options]
  * @returns {string | null}
@@ -82,8 +87,14 @@ export function safeMarkdownHref(raw) {
 export function safeImageSrc(raw, options = {}) {
     if (typeof raw !== 'string') return null;
     const trimmed = raw.trim();
-    if (!trimmed) return null;
-    if (trimmed.startsWith('/images/') && !trimmed.includes('..') && !trimmed.includes('\\') && !trimmed.startsWith('//')) {
+    if (!trimmed || CONTROL_OR_BIDI_RE.test(trimmed)) return null;
+    if (
+        trimmed.startsWith('/images/') &&
+        !trimmed.includes('..') &&
+        !DOT_SEGMENT_RE.test(trimmed) &&
+        !trimmed.includes('\\') &&
+        !trimmed.startsWith('//')
+    ) {
         if (/[?#%]/.test(trimmed)) return null;
         const isFile = options.isFileProtocol ?? (typeof window !== 'undefined' && window.location?.protocol === 'file:');
         if (isFile) {
@@ -111,11 +122,11 @@ export function safeImageSrc(raw, options = {}) {
 export function normalizeLocaleCode(raw) {
     if (!raw || typeof raw !== 'string') return null;
     const lower = raw.trim().toLowerCase().replace(/_/g, '-');
-    if (LOCALE_MAP[lower]) return lower;
+    if (Object.hasOwn(LOCALE_MAP, lower)) return lower;
     if (lower === 'zh-tw' || lower === 'zh-mo' || lower.startsWith('zh-hant')) return 'zh-hk';
     if (lower === 'zh' || lower === 'zh-sg' || lower.startsWith('zh-hans')) return 'zh-cn';
     const base = lower.split('-')[0];
-    if (LOCALE_MAP[base]) return base;
+    if (Object.hasOwn(LOCALE_MAP, base)) return base;
     return null;
 }
 

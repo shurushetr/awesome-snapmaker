@@ -538,7 +538,7 @@ export function setupSubmitModal({ DOM, TAGS, getLang, getProjectInfo, t, getTra
             let firstServerField = null;
             if (body && body.fields && typeof body.fields === 'object') {
                 Object.entries(body.fields).forEach(([fieldKey, msg]) => {
-                    if (typeof msg === 'string' && API_FIELD_TO_DOM[fieldKey]) {
+                    if (typeof msg === 'string' && Object.hasOwn(API_FIELD_TO_DOM, fieldKey)) {
                         setFieldError(fieldKey, msg);
                         if (!firstServerField) firstServerField = fieldKey;
                     }

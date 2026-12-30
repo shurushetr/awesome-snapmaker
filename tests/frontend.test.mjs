@@ -227,6 +227,7 @@ describe("js/config.js — URL & Locale Hardening", () => {
     expect(safeExternalUrl("https://user:pass@example.com/")).toBeNull();
 
     expect(safeMarkdownHref("mailto:maker@example.com")).toBe("mailto:maker@example.com");
+    expect(safeMarkdownHref("mailto:a\x00@example.com")).toBeNull();
     expect(safeMarkdownHref("vbscript:msgbox(1)")).toBeNull();
 
     expect(safeImageSrc("/images/Cards_Files/a/1.jpg", { isFileProtocol: false })).toBe(
@@ -237,6 +238,8 @@ describe("js/config.js — URL & Locale Hardening", () => {
     ).toBe("../images/Cards_Files/a/1.jpg");
     expect(safeImageSrc("/images/%2e%2e/data.yml", { isFileProtocol: false })).toBeNull();
     expect(safeImageSrc("/images/../secret.jpg", { isFileProtocol: false })).toBeNull();
+    expect(safeImageSrc("/images/./secret.jpg", { isFileProtocol: false })).toBeNull();
+    expect(safeImageSrc("/images/a\u202e.jpg", { isFileProtocol: false })).toBeNull();
     expect(safeImageSrc("http://insecure.example.com/pic.jpg", { isFileProtocol: false })).toBeNull();
     expect(safeImageSrc("https://cdn.example.com/pic.jpg", { isFileProtocol: false })).toBe(
       "https://cdn.example.com/pic.jpg",
@@ -249,6 +252,9 @@ describe("js/config.js — URL & Locale Hardening", () => {
     expect(normalizeLocaleCode("de-AT")).toBe("de");
     expect(normalizeLocaleCode("EN-PIRATE")).toBe("en-pirate");
     expect(normalizeLocaleCode("xx-unknown")).toBeNull();
+    expect(normalizeLocaleCode("constructor")).toBeNull();
+    expect(normalizeLocaleCode("toString")).toBeNull();
+    expect(normalizeLocaleCode("__proto__")).toBeNull();
 
     expect(getLocalizedIssueTemplateUrl("de", null)).toContain("04-submit-resource-de.yml");
     expect(getLocalizedTranslateUrl("ar", null)).toContain("/blob/main/locales/ar.yml");
@@ -544,7 +550,7 @@ describe("js/i18n.js, js/render.js, js/help-modal.js & js/submit-modal.js", () =
       favoritesSet: new Set(["card-1"]),
       t,
       getTranslatedTag,
-      origin: "https://awesome-sm-list.xyz",
+      origin: "null",
       doc,
     });
 

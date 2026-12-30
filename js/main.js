@@ -407,13 +407,17 @@ function setupEventListeners() {
         onCopyLink: (copyBtn) => {
             const shareUrl = copyBtn.dataset.link;
             if (!shareUrl) return;
+            const defaultLabel = t('ui_aria_copy_link', 'Copy direct share link');
             copyTextToClipboard(shareUrl, () => {
                 copyBtn.replaceChildren();
                 const check = document.createElement('span');
                 check.className = 'copy-link-check';
+                check.setAttribute('aria-hidden', 'true');
                 check.textContent = '✓';
+                copyBtn.setAttribute('aria-label', t('ui_copied', 'Copied!'));
                 copyBtn.appendChild(check);
                 setTimeout(() => {
+                    copyBtn.setAttribute('aria-label', defaultLabel);
                     copyBtn.replaceChildren(createLinkIconSvg(document));
                 }, 2000);
             });
@@ -425,8 +429,11 @@ function setupEventListeners() {
         DOM.jumpTopBtn.classList.toggle('is-visible', visible);
     }, { passive: true });
 
+    const getScrollBehavior = () =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
     DOM.jumpTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     });
 
     if (DOM.themeToggleBtn) {
@@ -577,7 +584,8 @@ async function init() {
                     clearAllFilters();
                     const element = document.getElementById(targetId);
                     if (element) {
-                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                        element.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
                         element.classList.add('card-highlight');
                         setTimeout(() => element.classList.remove('card-highlight'), 2000);
                     }

@@ -69,9 +69,10 @@ export function renderRecordsList({
     favoritesSet,
     t,
     getTranslatedTag,
-    origin = globalThis.window?.location?.origin || 'https://awesome-sm-list.xyz',
+    origin = globalThis.window?.location?.origin,
     doc = globalThis.document
 }) {
+    const resolvedOrigin = origin && origin !== 'null' ? origin : 'https://awesome-sm-list.xyz';
     const itemsFoundTxt = t('ui_items_found', 'items found');
     const itemFoundTxt = t('ui_item_found', 'item found');
     const contentAuthorTxt = t('ui_content_author', 'Content Author:');
@@ -124,7 +125,7 @@ export function renderRecordsList({
         titleAnchor.textContent = String(record.title || '');
         h3.appendChild(titleAnchor);
 
-        const shareUrl = `${origin}/r/${encodeURIComponent(rid)}/`;
+        const shareUrl = `${resolvedOrigin}/r/${encodeURIComponent(rid)}/`;
         const copyBtn = doc.createElement('button');
         copyBtn.type = 'button';
         copyBtn.className = 'copy-link-btn';
