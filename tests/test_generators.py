@@ -136,7 +136,7 @@ ui_search_placeholder: 'Suche "A" & <B>'
     assert 'href="../styles.css"' in de_html
     assert 'href="../favicon.svg"' in de_html
     assert 'href="../favicon.ico"' in de_html
-    assert 'src="../app.js"' in de_html
+    assert 'src="../js/main.js"' in de_html
     # Nested <strong>/<span> inside original ui_filter_tips must be completely replaced!
     assert '<span data-i18n="ui_filter_tips">Nur Klartext-Tipps ohne kaputte Tags.</span>' in de_html
     assert "Include" not in de_html

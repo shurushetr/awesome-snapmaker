@@ -41,26 +41,9 @@
     <!-- CSS -->
     <link rel="stylesheet" href="styles.css">
 
-    <!-- Pinned JS & CSS Dependencies with Verified SHA-384 SRI -->
-    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"
-        integrity="sha384-+pxiN6T7yvpryuJmE1gM9PX7yQit15auDb+ZwwvJOd/4be2Cie5/IuVXgQb/S9du"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.2.0/dist/fuse.min.js"
+    <!-- Pinned Search Dependency with Verified SHA-384 SRI (deferred) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.2.0/dist/fuse.min.js"
         integrity="sha384-fjX7DeaZ/XFhVUVbuJ4tJCCRWoC6LtyhHqvsNRsJBcfs1VksovPjnUUGM3+Ii9st"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.js"
-        integrity="sha384-jNEnTuqSGgoM4cVRjeXME34uTqvv20hwdAqBzDjqmbTZwzOIJeKLFnuBpgC8yIYU"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.2/dist/purify.min.js"
-        integrity="sha384-Zde7GXYEqivtf6MDEdlJYlSvFw8HvMuFNe97MxA/ZaALvsMNSB/+vUheqcIZyTlL"
-        crossorigin="anonymous"></script>
-
-    <!-- Driver.js Tour Library -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css"
-        integrity="sha384-bovbcpDBo0pTIhd7ws6ebPh1PG31ubAHcX2pv8Tcu5EtFHNl5FBciYFtS/e2SN66"
-        crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"
-        integrity="sha384-yPK823YWGKpXfBT8wLqUXmrB5ejcI7sgGBIary/01UavNc1bD92AOUBCBzjXQS/s"
         crossorigin="anonymous"></script>
 
     <!-- Auto-Generated Open Graph Meta Tags -->
@@ -102,7 +85,13 @@
                 <button type="button" id="theme-toggle" class="btn secondary-btn submit-btn theme-btn"
                     aria-label="Toggle light and dark theme" data-i18n-aria-label="ui_aria_toggle_theme" data-i18n-title="ui_aria_toggle_theme" title="Toggle light and dark theme">🌓</button>
                 <button type="button" id="tour-btn" class="btn secondary-btn submit-btn theme-btn"
-                    title="Start interactive tour" aria-label="Start interactive tour" data-i18n-aria-label="ui_aria_replay_tour" data-i18n-title="ui_aria_replay_tour">❓</button>
+                    title="Open quick guide" aria-label="Open quick guide" data-i18n-aria-label="ui_aria_help" data-i18n-title="ui_aria_help">
+                    <svg class="help-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </button>
             </div>
         </div>
     </header>
@@ -413,24 +402,52 @@
         </div>
     </dialog>
 
-    <!-- Tour Prompt Overlay -->
-    <div id="tour-prompt-overlay" class="modal-overlay" hidden>
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tour-prompt-heading">
-            <h2 id="tour-prompt-heading" data-i18n="tour_prompt_title">Welcome to Awesome Snapmaker List!</h2>
-            <p data-i18n="tour_prompt_desc">It seems like you are accessing the website for the first time. Would you like a quick tour to learn how to find what you need?</p>
-            <p class="tour-prompt-note" data-i18n="tour_prompt_note">You can always start it later by pressing the ❓ button at the top.</p>
-            <div class="modal-actions">
-                <button type="button" id="tour-prompt-skip" class="btn secondary-btn" data-i18n="tour_btn_skip">Skip</button>
-                <button type="button" id="tour-prompt-take" class="btn primary-btn" data-i18n="tour_btn_take_tour">Take the tour</button>
+    <!-- Pull-Only Quick Guide Dialog -->
+    <dialog id="help-modal" class="help-dialog" aria-labelledby="help-modal-title" closedby="any">
+        <div class="help-dialog-header">
+            <div class="help-dialog-heading">
+                <h2 id="help-modal-title" data-i18n="help_modal_title">Quick Guide</h2>
+                <p class="help-dialog-subtitle" data-i18n="help_modal_subtitle">Tips for searching, filtering, saving, and sharing Snapmaker resources.</p>
             </div>
+            <button type="button" id="help-modal-close" class="dialog-close-btn"
+                aria-label="Close dialog" data-i18n-aria-label="submit_modal_close" data-i18n-title="submit_modal_close" title="Close dialog">×</button>
         </div>
-    </div>
+
+        <div class="help-dialog-body">
+            <ul class="help-guide-list">
+                <li class="help-guide-item">
+                    <h3 data-i18n="help_search_title">Search by keyword</h3>
+                    <p data-i18n="help_search_desc">Type a machine, module, software name, or topic. Results update as you type and rank by relevance.</p>
+                </li>
+                <li class="help-guide-item">
+                    <h3 data-i18n="help_filter_title">Include or exclude tags</h3>
+                    <p data-i18n="help_filter_desc">Select any tag once to include matching items (green). Select it again to exclude them (red), or a third time to reset.</p>
+                </li>
+                <li class="help-guide-item">
+                    <h3 data-i18n="help_fav_title">Save favorites on this device</h3>
+                    <p data-i18n="help_fav_desc">Select the star (★) on any card to save it in your browser, then choose Show Favorites to view only saved items.</p>
+                </li>
+                <li class="help-guide-item">
+                    <h3 data-i18n="help_share_title">Share a view or resource</h3>
+                    <p data-i18n="help_share_desc">Choose Share View to copy a link with your active search and filters, or select a card's link icon to copy its direct page.</p>
+                </li>
+                <li class="help-guide-item">
+                    <h3 data-i18n="help_submit_title">Submit a resource</h3>
+                    <p data-i18n="help_submit_desc">Select Add New Record in the header to suggest a guide, mod, firmware, or tool without a GitHub account.</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="help-dialog-footer">
+            <button type="button" id="help-modal-done" class="btn primary-btn" data-i18n="help_btn_close">Got it</button>
+        </div>
+    </dialog>
 
     <!-- Floating Action Button -->
     <button type="button" id="jump-top" aria-label="Back to top" title="Back to top" data-i18n-aria-label="ui_aria_jump_top" data-i18n-title="ui_aria_jump_top">↑</button>
 
-    <!-- App Logic -->
-    <script src="app.js"></script>
+    <!-- App Logic (Zero-Bundler Native ESM) -->
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

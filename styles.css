@@ -223,6 +223,11 @@ a {
     min-width: 44px;
 }
 
+.help-icon {
+    display: block;
+    flex-shrink: 0;
+}
+
 /* Main Container */
 .container {
     max-width: 1200px;
@@ -957,127 +962,136 @@ select {
     }
 }
 
-/* Driver.js Theme Overrides */
-.driver-popover-progress-text {
-    display: none !important;
+/* Pull-Only Quick Guide Dialog */
+dialog.help-dialog:modal {
+    overscroll-behavior: contain;
 }
 
-.driver-popover {
-    background-color: var(--card-bg) !important;
-    color: var(--text-color) !important;
-    border: 1px solid var(--card-border) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
-    border-radius: 8px !important;
-    position: relative;
-    overflow: hidden !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-    font-size: 1rem !important;
-    line-height: 1.5 !important;
-    min-width: min(360px, 92vw) !important;
+dialog.help-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.62);
+    overscroll-behavior: contain;
 }
 
-.driver-popover::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    inset-inline-start: 0;
-    height: 4px;
-    background-color: var(--primary-color);
-    width: var(--progress-width, 0%);
-    transition: width 0.25s ease;
-}
-
-.driver-popover-title {
-    color: var(--text-color) !important;
-    font-weight: 700 !important;
-    font-size: 1.2rem !important;
-}
-
-.driver-popover-description {
-    color: var(--text-color) !important;
-    font-size: 1rem !important;
-    margin-block-end: 0.5rem !important;
-}
-
-.driver-popover-footer button {
-    background-color: var(--bg-color) !important;
-    color: var(--text-color) !important;
-    border: 1px solid var(--card-border) !important;
-    text-shadow: none !important;
-    font-size: 0.95rem !important;
-    padding: 0.55rem 1.25rem !important;
-}
-
-.driver-popover-footer button:hover {
-    background-color: var(--secondary-bg) !important;
-}
-
-.driver-popover-navigation-btns {
-    gap: 0.5rem;
-}
-
-.driver-popover-arrow {
-    background-color: transparent !important;
-}
-
-.driver-popover-arrow::before {
-    border-color: var(--card-bg) !important;
-}
-
-/* RTL adjustments */
-[dir="rtl"] .driver-popover-title,
-[dir="rtl"] .driver-popover-description {
-    text-align: right;
-}
-
-[dir="rtl"] .driver-popover-footer {
-    flex-direction: row-reverse;
-}
-
-/* Tour Prompt Modal Overlay */
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 2000;
-    padding: 1rem;
-}
-
-.modal-overlay[hidden] {
-    display: none;
-}
-
-.modal-content {
-    background: var(--card-bg);
-    padding: 1.75rem;
-    border-radius: 10px;
-    max-width: 500px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+dialog.help-dialog {
+    margin: auto;
+    padding: 0;
     border: 1px solid var(--card-border);
-}
-
-.modal-content h2 {
-    margin-block-end: 0.75rem;
+    border-radius: 12px;
+    background-color: var(--card-bg);
     color: var(--text-color);
+    width: min(560px, calc(100% - 1.5rem));
+    max-height: min(90dvh, 720px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
 }
 
-.tour-prompt-note {
-    font-size: 0.9rem;
-    color: var(--secondary-text);
-    margin-block: 0.75rem 1.25rem;
-}
-
-.modal-actions {
+dialog.help-dialog[open] {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin-block-start: 1.25rem;
+    flex-direction: column;
+}
+
+.help-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--card-border);
+    flex-shrink: 0;
+}
+
+.help-dialog-heading {
+    min-width: 0;
+    flex: 1;
+}
+
+.help-dialog-heading h2 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    color: var(--text-color);
+    margin-block-end: 0.25rem;
+}
+
+.help-dialog-subtitle {
+    font-size: 0.92rem;
+    color: var(--secondary-text);
+}
+
+.help-dialog-body {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    min-height: 0;
+}
+
+.help-guide-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.help-guide-item {
+    padding-block-end: 0.85rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.help-guide-item:last-child {
+    padding-block-end: 0;
+    border-bottom: none;
+}
+
+.help-guide-item h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-block-end: 0.25rem;
+}
+
+.help-guide-item p {
+    font-size: 0.94rem;
+    color: var(--secondary-text);
+    line-height: 1.55;
+    max-width: 60ch;
+}
+
+.help-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.9rem 1.5rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    flex-shrink: 0;
+}
+
+.help-dialog-footer .btn {
+    min-height: 44px;
+    padding-inline: 1.5rem;
+}
+
+@media (max-width: 600px) {
+    .help-dialog-header,
+    .help-dialog-body,
+    .help-dialog-footer {
+        padding-inline: 1rem;
+    }
+
+    .help-dialog-footer .btn {
+        width: 100%;
+    }
+}
+
+@media (max-height: 680px) {
+    dialog.help-dialog[open] {
+        overflow-y: auto;
+        max-height: 94dvh;
+    }
+
+    .help-dialog-body {
+        overflow-y: visible;
+        flex: 0 0 auto;
+    }
 }
 
 /* Visually hidden accessible utility */
@@ -1550,6 +1564,7 @@ dialog.submit-dialog[open] {
     .btn,
     .filter-btn,
     dialog.submit-dialog,
+    dialog.help-dialog,
     .checkbox-pill,
     .static-topbar,
     .static-back-link,
@@ -1746,7 +1761,7 @@ body.static-page {
     margin-block-start: 0;
 }
 
-.record-detail-description .table-scroll {
+.card-description .table-scroll {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
@@ -1757,7 +1772,7 @@ body.static-page {
     background-color: var(--bg-color);
 }
 
-.record-detail-description .table-scroll table {
+.card-description .table-scroll table {
     display: table;
     width: max-content;
     min-width: 100%;
@@ -1768,11 +1783,11 @@ body.static-page {
     font-variant-numeric: tabular-nums;
 }
 
-.record-detail-description .table-scroll th {
+.card-description .table-scroll th {
     white-space: nowrap;
 }
 
-.record-detail-description .table-scroll td {
+.card-description .table-scroll td {
     max-width: 34ch;
     overflow-wrap: break-word;
 }

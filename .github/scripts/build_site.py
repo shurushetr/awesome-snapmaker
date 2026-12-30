@@ -34,7 +34,6 @@ REQUIRED_ROOT_FILES: tuple[str, ...] = (
 )
 OPTIONAL_ROOT_FILES: tuple[str, ...] = (
     "_headers",
-    "app.js",
     "favicon.png",
 )
 WEB_IMAGE_FILES: tuple[str, ...] = ("AwesomeList_TopImage.jpg", "Cropped_Lineup.jpg")
@@ -218,13 +217,14 @@ def build_site(
         if src.is_file():
             shutil.copy2(src, dist_dir / fname)
 
-    # Copy native ESM modules (`js/*.js`) when present.
+    # Copy native ESM modules (`js/*.js`); `js/main.js` is required.
     src_js = repo_root / "js"
-    if src_js.is_dir():
-        dst_js = dist_dir / "js"
-        dst_js.mkdir(parents=True, exist_ok=True)
-        for js_file in sorted(src_js.glob("*.js")):
-            shutil.copy2(js_file, dst_js / js_file.name)
+    if not src_js.is_dir() or not (src_js / "main.js").is_file():
+        raise FileNotFoundError(f"Required native ESM entry missing: {src_js / 'main.js'}")
+    dst_js = dist_dir / "js"
+    dst_js.mkdir(parents=True, exist_ok=True)
+    for js_file in sorted(src_js.glob("*.js")):
+        shutil.copy2(js_file, dst_js / js_file.name)
 
     # Compile `data.yml` -> minified `dist/data.json` (with pre-compiled sanitized `description_html`).
     compiled_data = compile_data_json(repo_root / "data.yml", dist_dir / "data.json")
