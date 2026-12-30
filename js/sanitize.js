@@ -2,8 +2,8 @@
  * Defense-in-depth strict DOM fragment parser for pre-compiled `description_html`.
  *
  * Parses HTML inside an inert `DOMParser` document and rebuilds only explicitly
- * allow-listed tags and attributes into a clean `DocumentFragment` using DOM
- * node APIs (zero `innerHTML`, `outerHTML`, `insertAdjacentHTML`, or `document.write`).
+ * allow-listed tags and attributes into a clean `DocumentFragment` using safe
+ * DOM node creation APIs (zero raw HTML injection sinks).
  */
 
 import { ALLOWED_IMG_CLASSES, safeImageSrc, safeMarkdownHref } from './config.js';

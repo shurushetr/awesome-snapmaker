@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
+from xml.parsers import expat
 
 import build_site
 import generate_i18n_status
@@ -14,7 +16,9 @@ import generate_localized_pages
 import generate_og_tags
 import generate_readme
 import generate_record_pages
+import markdown_safe
 import pytest
+from ruamel.yaml import YAML
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -399,7 +403,13 @@ def test_build_site_is_deterministic_and_excludes_non_web_bloat(mini_repo: Path)
     assert (dist / "favicon.svg").is_file()
     assert (dist / "favicon.ico").is_file()
     assert (dist / "_headers").is_file()
+    assert (dist / "robots.txt").is_file()
+    assert (dist / "sitemap.xml").is_file()
+    assert (dist / "js" / "main.js").is_file()
+    assert (dist / "data.json").is_file()
     assert (dist / "data.yml").is_file()
+    assert (dist / "locales" / "en.json").is_file()
+    assert (dist / "locales" / "de.json").is_file()
     assert (dist / "locales" / "en.yml").is_file()
     assert (dist / "locales" / "de.yml").is_file()
     assert not (dist / "locales" / "screenshots").exists()
@@ -412,26 +422,252 @@ def test_build_site_is_deterministic_and_excludes_non_web_bloat(mini_repo: Path)
     assert (dist / "r" / "existing-mod-1" / "index.html").is_file()
 
 
+def _parse_sitemap_xml(xml_text: str) -> list[dict[str, object]]:
+    """Parse sitemap.xml using stdlib expat (strict XML 1.0, external entities disabled)."""
+    urls: list[dict[str, object]] = []
+    current_url: dict[str, object] | None = None
+    current_tag: str | None = None
+    text_chunks: list[str] = []
+
+    def start_element(name: str, attrs: dict[str, str]) -> None:
+        nonlocal current_url, current_tag, text_chunks
+        if name == "url":
+            current_url = {"loc": "", "lastmod": "", "links": []}
+        elif current_url is not None and name in ("loc", "lastmod"):
+            current_tag = name
+            text_chunks = []
+        elif current_url is not None and name.endswith(":link"):
+            links = current_url["links"]
+            assert isinstance(links, list)
+            links.append(dict(attrs))
+
+    def char_data(data: str) -> None:
+        if current_tag is not None:
+            text_chunks.append(data)
+
+    def end_element(name: str) -> None:
+        nonlocal current_url, current_tag, text_chunks
+        if current_url is not None and name == current_tag:
+            current_url[current_tag] = "".join(text_chunks).strip()
+            current_tag = None
+            text_chunks = []
+        elif name == "url" and current_url is not None:
+            urls.append(current_url)
+            current_url = None
+
+    parser = expat.ParserCreate()
+    parser.StartElementHandler = start_element
+    parser.CharacterDataHandler = char_data
+    parser.EndElementHandler = end_element
+    parser.Parse(xml_text.encode("utf-8"), True)
+    return urls
+
+
+def test_compile_data_json_xss_safety_and_locale_json_parity(mini_repo: Path):
+    """Verify build_site compiles minified XSS-safe data.json and 100%-parity locales/*.json."""
+    (mini_repo / "data.yml").write_text(
+        """project_info:
+  title: Awesome Snapmaker List
+  description: Curated Snapmaker resources.
+allowed_tags:
+  machine_type: [U1]
+  machine_tool_type: [FDM]
+  record_type: [MODS]
+  official_flag: [UNOFFICIAL]
+  difficulty: [BEGINNER]
+  cost: [FREE]
+  language: [EN]
+records:
+  - id: xss-probe-1
+    title: XSS Probe
+    description: |
+      # Inner Heading
+      Safe **bold** [link](https://example.com/guide) and [evil](javascript:alert(1)).
+      <script>alert(1)</script><svg onload=alert(1)>
+      <img src="/images/Cards_Files/demo-card-1/1.jpg" class="float-right evil" onerror="alert(1)" />
+      <img src="/images/%2e%2e/data.yml" alt="traversal" />
+    author_name: Tester
+    original_link: https://example.com/xss-probe
+    date_added: '2026-03-11'
+    difficulty: BEGINNER
+    cost: FREE
+    language: EN
+    tags:
+      machine_type: [U1]
+      machine_tool_type: [FDM]
+      record_type: [MODS]
+      official_flag: [UNOFFICIAL]
+""",
+        encoding="utf-8",
+    )
+
+    dist = mini_repo / "dist-p1"
+    build_site.build_site(root=mini_repo, output_dir=dist)
+
+    raw_json_text = (dist / "data.json").read_text(encoding="utf-8")
+    assert "\n" not in raw_json_text, "data.json must be minified"
+    compiled = json.loads(raw_json_text)
+    assert len(compiled["records"]) == 1
+    rec = compiled["records"][0]
+    desc_html = rec["description_html"]
+    assert "<h4>Inner Heading</h4>" in desc_html
+    assert "<strong>bold</strong>" in desc_html
+    assert 'href="https://example.com/guide"' in desc_html
+    assert 'class="float-right"' in desc_html
+    assert "float-right evil" not in desc_html
+    assert "<script>" not in desc_html
+    assert "<svg" not in desc_html
+    assert "onerror=" not in desc_html
+    assert "javascript:alert" not in desc_html
+    assert "%2e%2e" not in desc_html
+    # Raw description preserved for Fuse.js search & fallback.
+    assert "Inner Heading" in rec["description"]
+    # Backwards-compatible YAML preserved.
+    assert (dist / "data.yml").is_file()
+
+    # Locales JSON parity against source YAML.
+    yaml = YAML(typ="safe")
+    for yml_path in sorted((mini_repo / "locales").glob("*.yml")):
+        json_path = dist / "locales" / f"{yml_path.stem}.json"
+        assert json_path.is_file()
+        assert json.loads(json_path.read_text(encoding="utf-8")) == yaml.load(
+            yml_path.read_text(encoding="utf-8")
+        )
+
+
+def test_localized_ssr_translates_title_aria_canonical_jsonld_and_record_count():
+    """Verify localized HTML rewriting translates title/aria-label, canonical, JSON-LD, and counts."""
+    template = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Awesome Snapmaker List</title>
+    <meta name="description" content="Base EN description.">
+    <link rel="canonical" href="https://awesome-sm-list.xyz/">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Awesome Snapmaker List","url":"https://awesome-sm-list.xyz/","description":"Base","inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://awesome-sm-list.xyz/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+    <meta property="og:description" content="Base. Currently tracking 227 awesome mods, tools, and guides.">
+    <meta name="twitter:description" content="Base. Currently tracking 227 awesome mods, tools, and guides.">
+</head>
+<body>
+    <button id="tour-btn" title="Open quick guide" aria-label="Open quick guide" data-i18n-title="ui_aria_help" data-i18n-aria-label="ui_aria_help">?</button>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>"""
+
+    out = generate_localized_pages.rewrite_localized_html(
+        template,
+        "de",
+        {
+            "ui_title": 'Liste "DE" </script><script>x</script>',
+            "ui_subtitle": "Kuratierte Snapmaker-Ressourcen.",
+            "ui_meta_count": "{count} kuratierte Ressourcen",
+            "ui_aria_help": 'Kurzanleitung "öffnen"',
+        },
+        record_count=227,
+    )
+    assert '<link rel="canonical" href="https://awesome-sm-list.xyz/de/">' in out
+    assert 'content="Kuratierte Snapmaker-Ressourcen. (227 kuratierte Ressourcen)"' in out
+    assert 'title="Kurzanleitung &quot;öffnen&quot;"' in out
+    assert 'aria-label="Kurzanleitung &quot;öffnen&quot;"' in out
+    assert 'src="../js/main.js"' in out
+    assert "</script><script>x</script>" not in out
+
+    inspector = _assert_zero_inline_executable_scripts(out, "de-ssr-test")
+    ld_bodies = [b for attrs, b in inspector.scripts if attrs.get("type") == "application/ld+json"]
+    assert len(ld_bodies) == 1
+    ld = json.loads(ld_bodies[0])
+    assert ld["url"] == "https://awesome-sm-list.xyz/de/"
+    assert ld["inLanguage"] == "de"
+    assert "(227 kuratierte Ressourcen)" in ld["description"]
+    assert ld["potentialAction"]["target"]["urlTemplate"] == "https://awesome-sm-list.xyz/de/?q={search_term_string}"
+
+    # Shared module exports remain intact.
+    assert markdown_safe.render_markdown_safe("# T", base_heading_level=4) == "<h4>T</h4>"
+
+
 def test_real_dist_build_has_zero_inline_scripts_and_complete_static_contracts(tmp_path: Path):
-    """Build the real repository into tmp_path and enforce CSP/404/favicon/SEO invariants."""
+    """Build the real repository into tmp_path and enforce Phase 0 + Phase 1 dist contracts."""
     dist = tmp_path / "dist"
     build_site.build_site(root=REPO_ROOT, output_dir=dist)
 
     # Core required static files enter dist/.
-    for rel in ("index.html", "404.html", "favicon.svg", "favicon.ico", "_headers", "styles.css"):
+    for rel in (
+        "index.html",
+        "404.html",
+        "favicon.svg",
+        "favicon.ico",
+        "_headers",
+        "styles.css",
+        "robots.txt",
+        "sitemap.xml",
+        "data.json",
+        "data.yml",
+        "js/main.js",
+        "locales/en.json",
+    ):
         assert (dist / rel).is_file(), f"Missing built asset: {rel}"
 
+    # Verify robots.txt references canonical sitemap.
+    robots_txt = (dist / "robots.txt").read_text(encoding="utf-8")
+    assert "Sitemap: https://awesome-sm-list.xyz/sitemap.xml" in robots_txt
+
+    # Verify compiled data.json & locales/*.json parity on real repo.
+    compiled_data = json.loads((dist / "data.json").read_text(encoding="utf-8"))
+    record_count = len(compiled_data["records"])
+    assert record_count == 227
+    for rec in compiled_data["records"]:
+        assert isinstance(rec.get("description_html"), str)
+        assert "<script" not in rec["description_html"].lower()
+
+    yaml = YAML(typ="safe")
+    locale_files = sorted((REPO_ROOT / "locales").glob("*.yml"))
+    assert len(locale_files) == 13
+    for loc_yml in locale_files:
+        loc_json_path = dist / "locales" / f"{loc_yml.stem}.json"
+        assert loc_json_path.is_file()
+        assert json.loads(loc_json_path.read_text(encoding="utf-8")) == yaml.load(
+            loc_yml.read_text(encoding="utf-8")
+        )
+
+    # Verify sitemap.xml has 240 valid canonical URLs (1 root + 12 locales + 227 records).
+    sitemap_urls = _parse_sitemap_xml((dist / "sitemap.xml").read_text(encoding="utf-8"))
+    locs = [str(u["loc"]) for u in sitemap_urls]
+    assert len(locs) == 1 + (len(locale_files) - 1) + record_count == 240
+    assert len(set(locs)) == 240
+    assert locs[0] == "https://awesome-sm-list.xyz/"
+    for entry in sitemap_urls[: len(locale_files)]:
+        links = entry["links"]
+        assert isinstance(links, list)
+        hreflangs = [lnk["hreflang"] for lnk in links]
+        assert len(hreflangs) == 14
+        assert "x-default" in hreflangs
+        assert "en" in hreflangs
+
+    # Verify zero removed CDN references and zero inline executable scripts across ALL HTML files.
+    banned_cdn_tokens = ("js-yaml", "marked.umd", "dompurify", "driver.js", "driver.css")
     html_files = sorted(dist.rglob("*.html"))
-    assert len(html_files) > 200, "Expected index.html, 404.html, locales, and /r/<id>/ pages"
+    assert len(html_files) == 241  # index + 404 + 12 localized + 227 records
 
     record_pages_checked = 0
+    localized_pages_checked = 0
     for html_file in html_files:
         rel = html_file.relative_to(dist).as_posix()
         content = html_file.read_text(encoding="utf-8")
         inspector = _assert_zero_inline_executable_scripts(content, rel)
         assert inspector.meta_refreshes == [], f"{rel}: unexpected meta refresh redirect"
+        lower_content = content.lower()
+        for token in banned_cdn_tokens:
+            assert token not in lower_content, f"{rel}: banned CDN reference {token!r} still present"
 
-        if rel == "404.html":
+        if rel == "index.html":
+            assert '<link rel="canonical" href="https://awesome-sm-list.xyz/">' in content
+            assert content.count('rel="alternate" hreflang="') == 14
+            assert 'rel="preload" as="image" href="/images/Cropped_Lineup.jpg" fetchpriority="high"' in content
+            assert '<script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.2.0/dist/fuse.min.js"' in content
+            assert '<script type="module" src="js/main.js"></script>' in content
+            assert 'id="help-modal"' in content
+            assert 'id="tour-prompt-overlay"' not in content
+        elif rel == "404.html":
             assert '<link rel="stylesheet" href="/styles.css">' in content
             assert '<link rel="icon" href="/favicon.svg"' in content
             assert '<link rel="icon" href="/favicon.ico"' in content
@@ -446,8 +682,37 @@ def test_real_dist_build_has_zero_inline_scripts_and_complete_static_contracts(t
             assert '<link rel="icon" href="/favicon.ico"' in content
             assert "Back to Awesome Snapmaker List" in content
             assert inspector.h1_count == 1
+        elif rel.endswith("/index.html"):
+            localized_pages_checked += 1
+            lang_slug = rel.split("/", 1)[0]
+            assert f'<link rel="canonical" href="https://awesome-sm-list.xyz/{lang_slug}/">' in content
+            assert content.count('rel="alternate" hreflang="') == 14
+            assert f"({record_count}" in content or f"{record_count} " in content
+            assert '<script type="module" src="../js/main.js"></script>' in content
+            assert 'id="help-modal"' in content
 
-    assert record_pages_checked >= 200
+    assert localized_pages_checked == 12
+    assert record_pages_checked == 227
+
+
+def test_frontend_esm_has_zero_raw_html_sinks_and_workflows_are_deduplicated():
+    """Verify js/*.js has zero innerHTML sinks and deploy-pages.yml is workflow_dispatch-only."""
+    js_files = sorted((REPO_ROOT / "js").glob("*.js"))
+    assert len(js_files) >= 6
+    forbidden_sink_re = re.compile(
+        r"\.(?:innerHTML|outerHTML|insertAdjacentHTML)\b|\bdocument\.write\b|\beval\s*\("
+    )
+    for js_file in js_files:
+        text = js_file.read_text(encoding="utf-8")
+        assert not forbidden_sink_re.search(text), f"Forbidden DOM/eval sink found in {js_file.name}"
+
+    deploy_wf = YAML(typ="safe").load(
+        (REPO_ROOT / ".github" / "workflows" / "deploy-pages.yml").read_text(encoding="utf-8")
+    )
+    triggers = deploy_wf.get("on") or deploy_wf.get(True)
+    assert isinstance(triggers, dict)
+    assert "workflow_dispatch" in triggers
+    assert "push" not in triggers
 
 
 def test_wrangler_headers_and_spdx_license_contracts():
@@ -474,10 +739,13 @@ def test_wrangler_headers_and_spdx_license_contracts():
             directives[parts[0].lower()] = parts[1:]
 
     script_src = directives.get("script-src", [])
+    style_src = directives.get("style-src", [])
     connect_src = directives.get("connect-src", [])
     assert "https://static.cloudflareinsights.com" in script_src
     assert "'unsafe-inline'" not in script_src
+    assert "https://cdn.jsdelivr.net" not in style_src
     assert "https://cloudflareinsights.com" in connect_src
+    assert "/data.json\n  Cache-Control: public, max-age=300, stale-while-revalidate=3600" in headers_text
 
     license_text = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8")
     assert license_text.startswith("Creative Commons Legal Code\n\nCC0 1.0 Universal\n")
