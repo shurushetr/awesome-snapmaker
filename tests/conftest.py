@@ -239,6 +239,10 @@ tag_mods: "تعديلات"
     (tmp_path / "favicon.ico").write_bytes(b"\x00\x00\x01\x00")
     (tmp_path / "styles.css").write_text("body { margin: 0; }\n", encoding="utf-8")
     (tmp_path / "app.js").write_text("console.log('ok');\n", encoding="utf-8")
+    (tmp_path / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: https://awesome-sm-list.xyz/sitemap.xml\n",
+        encoding="utf-8",
+    )
     (tmp_path / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n", encoding="utf-8")
     (tmp_path / "images" / "AwesomeList_TopImage.jpg").write_bytes(b"img-top")
     (tmp_path / "images" / "Cropped_Lineup.jpg").write_bytes(b"img-hero")
